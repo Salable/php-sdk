@@ -48,7 +48,18 @@ $salable = new Salable('your-api-key');
 
 Your API key is sent as a `Bearer` token on every request. Keep it out of source control.
 
-Use named arguments when you need another origin or your own Guzzle client. A client passed as `httpClient` replaces the default timeout, retries, and User-Agent, so set those on that client if you still want them.
+The default version is `v1`, the release pin. Every request sends that value on the `version` header, and the client reports it on `apiVersion`. Moving the pin is a new release.
+
+Pass `version` with the version string you want. The client sends that string on the `version` header of every request. The server answers with that version's routes, or falls back to any version it determines to be stable when the version is unknown or not yet live. The same call works for any later version identifier. No SDK change is required when a new version ships.
+
+```php
+$salable = new Salable(apiKey: 'your-api-key', version: 'version number');
+// e.g. v1, v2, v3, or any version the server supports
+```
+
+Before you switch, read the OpenAPI description for the version you are passing. The published spec is `https://salable.app/openapi.yaml`. Use that spec, or the spec for a later version once it is published, and confirm the routes and behaviour match what you need.
+
+Use named arguments when you need another origin or your own Guzzle client. A client passed as `httpClient` replaces the default timeout, retries, and User-Agent, so set those on that client if you still want them. It still sends the version header. The client you pass is not modified.
 
 ```php
 use GuzzleHttp\Client;
