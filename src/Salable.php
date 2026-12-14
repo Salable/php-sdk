@@ -11,6 +11,7 @@ use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware as GuzzleMiddleware;
 use GuzzleHttp\Utils;
 use InvalidArgumentException;
+use Microsoft\Kiota\Abstractions\ApiClientBuilder;
 use Microsoft\Kiota\Abstractions\Authentication\BaseBearerTokenAuthenticationProvider;
 use Microsoft\Kiota\Http\GuzzleRequestAdapter;
 use Microsoft\Kiota\Http\Middleware\HeadersInspectionHandler;
@@ -21,6 +22,7 @@ use Microsoft\Kiota\Http\Middleware\UserAgentHandler;
 use Microsoft\Kiota\Http\Middleware\Options\UserAgentHandlerOption;
 use OutOfBoundsException;
 use Psr\Http\Message\RequestInterface;
+use Salable\Serialization\CrLfMultipartSerializationWriterFactory;
 use Salable\SDK\Api\ApiRequestBuilder;
 use Salable\SDK\Salable as SalableClient;
 
@@ -84,6 +86,9 @@ final class Salable
         $adapter->setBaseUrl($origin);
 
         $client = new SalableClient($adapter);
+        // The generated client registers Kiota's multipart writer, which uses LF.
+        // Replace it after construction so regeneration of src/SDK does not drop the CRLF writer.
+        ApiClientBuilder::registerDefaultSerializer(CrLfMultipartSerializationWriterFactory::class);
         $this->api = $client->api();
     }
 

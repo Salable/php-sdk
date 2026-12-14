@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Salable\Tests;
 
 use GuzzleHttp\Client;
+use Microsoft\Kiota\Abstractions\MultiPartBody;
+use Microsoft\Kiota\Abstractions\Serialization\SerializationWriterFactoryRegistry;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Psr7\Response;
 use InvalidArgumentException;
@@ -148,6 +150,26 @@ final class SalableTest extends TestCase
         self::assertSame($handler, $custom->getConfig('handler'));
         self::assertSame('v2', $request->getHeaderLine('version'));
         self::assertSame('Bearer secret-key', $request->getHeaderLine('Authorization'));
+    }
+
+    public function testMultipartBodyUsesCarriageReturnLineFeeds(): void
+    {
+        $body = new MultiPartBody();
+        $boundary = new ReflectionProperty(MultiPartBody::class, 'boundary');
+        $boundary->setValue($body, 'beta-sdk-boundary');
+        $body->addOrReplacePart('file', 'application/yaml', "name: beta-sdk\n");
+
+        new Salable('secret-key', handler: new MockHandler([
+            new Response(204),
+        ]));
+        $writer = SerializationWriterFactoryRegistry::getDefaultInstance()->getSerializationWriter('multipart/form-data');
+        $body->serialize($writer);
+        $raw = (string) $writer->getSerializedContent();
+
+        self::assertSame(
+            "--beta-sdk-boundary\r\nContent-Type: application/yaml\r\nContent-Disposition: form-data; name=\"file\"\r\n\r\nname: beta-sdk\n\r\n\r\n--beta-sdk-boundary--\r\n",
+            $raw,
+        );
     }
 
     public function testVersionFallsBackForDevCheckout(): void
