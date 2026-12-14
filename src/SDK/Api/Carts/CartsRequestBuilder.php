@@ -44,7 +44,7 @@ class CartsRequestBuilder extends BaseRequestBuilder
      * @param RequestAdapter $requestAdapter The request adapter to use to execute the requests.
     */
     public function __construct($pathParametersOrRawUrl, RequestAdapter $requestAdapter) {
-        parent::__construct($requestAdapter, [], '{+baseurl}/api/carts{?after*,before*,expand,limit*,owner,ownerId,search*,status}');
+        parent::__construct($requestAdapter, [], '{+baseurl}/api/carts{?after*,before*,expand,limit*,owner,ownerId,search*,sort*,status}');
         if (is_array($pathParametersOrRawUrl)) {
             $this->pathParameters = $pathParametersOrRawUrl;
         } else {
@@ -53,7 +53,7 @@ class CartsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns a list of active carts in reverse chronological order by creation date.
+     * Returns a list of active carts. By default, carts are sorted by creation date in descending order.
      * @param CartsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<GetCartListSchema|null>
      * @throws Exception
@@ -94,7 +94,7 @@ class CartsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns a list of active carts in reverse chronological order by creation date.
+     * Returns a list of active carts. By default, carts are sorted by creation date in descending order.
      * @param CartsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

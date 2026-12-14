@@ -34,7 +34,7 @@ class EventsRequestBuilder extends BaseRequestBuilder
      * @param RequestAdapter $requestAdapter The request adapter to use to execute the requests.
     */
     public function __construct($pathParametersOrRawUrl, RequestAdapter $requestAdapter) {
-        parent::__construct($requestAdapter, [], '{+baseurl}/api/events{?after*,before*,limit*,types}');
+        parent::__construct($requestAdapter, [], '{+baseurl}/api/events{?after*,before*,limit*,sort*,types}');
         if (is_array($pathParametersOrRawUrl)) {
             $this->pathParameters = $pathParametersOrRawUrl;
         } else {
@@ -43,7 +43,7 @@ class EventsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Response is sorted by createdAt in descending order.
+     * By default, the response is sorted by createdAt in descending order.
      * @param EventsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<GetEventListSchema|null>
      * @throws Exception
@@ -63,7 +63,7 @@ class EventsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Response is sorted by createdAt in descending order.
+     * By default, the response is sorted by createdAt in descending order.
      * @param EventsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

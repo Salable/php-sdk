@@ -34,10 +34,11 @@ class ProductsRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
      * @param bool|null $includeArchived When set to `true`, includes archived products in the results. Defaults to `false`.
      * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $search Filter products by name.
+     * @param string|null $sort Sort results by a field and direction. Supported values: name:asc, name:desc, id:asc, id:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
      * @return ProductsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?bool $includeArchived = null, ?int $limit = null, ?string $search = null): ProductsRequestBuilderGetQueryParameters {
-        return new ProductsRequestBuilderGetQueryParameters($after, $before, $expand, $includeArchived, $limit, $search);
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?bool $includeArchived = null, ?int $limit = null, ?string $search = null, ?string $sort = null): ProductsRequestBuilderGetQueryParameters {
+        return new ProductsRequestBuilderGetQueryParameters($after, $before, $expand, $includeArchived, $limit, $search, $sort);
     }
 
 }

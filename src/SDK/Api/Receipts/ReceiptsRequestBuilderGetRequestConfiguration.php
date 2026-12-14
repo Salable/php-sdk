@@ -35,7 +35,7 @@ class ReceiptsRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
      * @param array<string>|null $lineItems Filter by line item ID. Accepts a comma-separated list of line item IDs.
      * @param array<string>|null $owner Filter by owner ID. Accepts a comma-separated list of owner IDs.
      * @param string|null $search Search by receipt ID, owner ID or value, receipt item ID, or line item ID or name.
-     * @param string|null $sort 
+     * @param string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc.
      * @param string|null $subscription Returns only receipts linked to this subscription ID.
      * @param string|null $subscriptionId Deprecated: use `subscription` instead.
      * @return ReceiptsRequestBuilderGetQueryParameters

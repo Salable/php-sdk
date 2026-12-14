@@ -73,6 +73,11 @@ class PlansRequestBuilderGetQueryParameters
     public ?string $search = null;
     
     /**
+     * @var string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, product:asc, product:desc, status:asc, status:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+    */
+    public ?string $sort = null;
+    
+    /**
      * Instantiates a new PlansRequestBuilderGetQueryParameters and sets the default values.
      * @param string|null $after 
      * @param string|null $before 
@@ -87,8 +92,9 @@ class PlansRequestBuilderGetQueryParameters
      * @param array<string>|null $product Accepts a comma-separated list of product IDs. Returns plans belonging to any of the specified product IDs.
      * @param array<string>|null $productId Deprecated: use `product` instead.
      * @param string|null $search 
+     * @param string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, product:asc, product:desc, status:asc, status:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
     */
-    public function __construct(?string $after = null, ?string $before = null, ?GetCurrencyQueryParameterType $currency = null, ?array $expand = null, ?bool $includeArchived = null, ?GetIncludeFilterOptionsQueryParameterType $includeFilterOptions = null, ?GetIntervalQueryParameterType $interval = null, ?string $intervalCount = null, ?string $isActive = null, ?int $limit = null, ?array $product = null, ?array $productId = null, ?string $search = null) {
+    public function __construct(?string $after = null, ?string $before = null, ?GetCurrencyQueryParameterType $currency = null, ?array $expand = null, ?bool $includeArchived = null, ?GetIncludeFilterOptionsQueryParameterType $includeFilterOptions = null, ?GetIntervalQueryParameterType $interval = null, ?string $intervalCount = null, ?string $isActive = null, ?int $limit = null, ?array $product = null, ?array $productId = null, ?string $search = null, ?string $sort = null) {
         $this->after = $after;
         $this->before = $before;
         $this->currency = $currency;
@@ -102,6 +108,7 @@ class PlansRequestBuilderGetQueryParameters
         $this->product = $product;
         $this->productId = $productId;
         $this->search = $search;
+        $this->sort = $sort;
     }
 
 }

@@ -38,6 +38,11 @@ class GroupsRequestBuilderGetQueryParameters
     public ?string $search = null;
     
     /**
+     * @var string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+    */
+    public ?string $sort = null;
+    
+    /**
      * Instantiates a new GroupsRequestBuilderGetQueryParameters and sets the default values.
      * @param string|null $after 
      * @param string|null $before 
@@ -45,14 +50,16 @@ class GroupsRequestBuilderGetQueryParameters
      * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $owner Filter by owner ID or value.
      * @param string|null $search Search by group name.
+     * @param string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
     */
-    public function __construct(?string $after = null, ?string $before = null, ?array $expand = null, ?int $limit = null, ?string $owner = null, ?string $search = null) {
+    public function __construct(?string $after = null, ?string $before = null, ?array $expand = null, ?int $limit = null, ?string $owner = null, ?string $search = null, ?string $sort = null) {
         $this->after = $after;
         $this->before = $before;
         $this->expand = $expand?? [];
         $this->limit = $limit;
         $this->owner = $owner;
         $this->search = $search;
+        $this->sort = $sort;
     }
 
 }

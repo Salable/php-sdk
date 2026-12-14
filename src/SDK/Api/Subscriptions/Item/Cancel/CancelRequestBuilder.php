@@ -8,6 +8,7 @@ use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
+use Salable\SDK\Models\CancelSubscriptionRequestSchema;
 use Salable\SDK\Models\ErrorResponseBody;
 
 /**
@@ -30,13 +31,14 @@ class CancelRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe with proration. For perpetual subscriptions, this updates the local status to canceled.
+     * Cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe and optionally creates a prorated refund. For perpetual subscriptions, this updates the local status to canceled.
+     * @param CancelSubscriptionRequestSchema $body The request body
      * @param CancelRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<void|null>
      * @throws Exception
     */
-    public function post(?CancelRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
-        $requestInfo = $this->toPostRequestInformation($requestConfiguration);
+    public function post(CancelSubscriptionRequestSchema $body, ?CancelRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
+        $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '400' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '401' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
@@ -50,11 +52,12 @@ class CancelRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe with proration. For perpetual subscriptions, this updates the local status to canceled.
+     * Cancels a subscription but keeps the record. For recurring subscriptions, this cancels the subscription on Stripe and optionally creates a prorated refund. For perpetual subscriptions, this updates the local status to canceled.
+     * @param CancelSubscriptionRequestSchema $body The request body
      * @param CancelRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
-    public function toPostRequestInformation(?CancelRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
+    public function toPostRequestInformation(CancelSubscriptionRequestSchema $body, ?CancelRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
         $requestInfo = new RequestInformation();
         $requestInfo->urlTemplate = $this->urlTemplate;
         $requestInfo->pathParameters = $this->pathParameters;
@@ -64,6 +67,7 @@ class CancelRequestBuilder extends BaseRequestBuilder
             $requestInfo->addRequestOptions(...$requestConfiguration->options);
         }
         $requestInfo->tryAddHeader('Accept', "application/json");
+        $requestInfo->setContentFromParsable($this->requestAdapter, "application/json", $body);
         return $requestInfo;
     }
 

@@ -40,6 +40,11 @@ class GetOwnerDetailSchemaData implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
+     * @var string|null $name The name property
+    */
+    private ?string $name = null;
+    
+    /**
      * @var string|null $organisation The organisation property
     */
     private ?string $organisation = null;
@@ -129,6 +134,7 @@ class GetOwnerDetailSchemaData implements AdditionalDataHolder, Parsable
             'emailAddress' => fn(ParseNode $n) => $o->setEmailAddress($n->getStringValue()),
             'groups' => fn(ParseNode $n) => $o->setGroups($n->getObjectValue([GroupsList::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
             'receipts' => fn(ParseNode $n) => $o->setReceipts($n->getObjectValue([GetOwnerDetailSchemaDataReceiptsList::class, 'createFromDiscriminatorValue'])),
             'stripeCustomerId' => fn(ParseNode $n) => $o->setStripeCustomerId($n->getStringValue()),
@@ -152,6 +158,14 @@ class GetOwnerDetailSchemaData implements AdditionalDataHolder, Parsable
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the name property value. The name property
+     * @return string|null
+    */
+    public function getName(): ?string {
+        return $this->name;
     }
 
     /**
@@ -212,6 +226,7 @@ class GetOwnerDetailSchemaData implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('emailAddress', $this->getEmailAddress());
         $writer->writeObjectValue('groups', $this->getGroups());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('organisation', $this->getOrganisation());
         $writer->writeObjectValue('receipts', $this->getReceipts());
         $writer->writeStringValue('stripeCustomerId', $this->getStripeCustomerId());
@@ -267,6 +282,14 @@ class GetOwnerDetailSchemaData implements AdditionalDataHolder, Parsable
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the name property value. The name property
+     * @param string|null $value Value to set for the name property.
+    */
+    public function setName(?string $value): void {
+        $this->name = $value;
     }
 
     /**

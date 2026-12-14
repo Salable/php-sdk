@@ -36,7 +36,7 @@ class WebhooksRequestBuilder extends BaseRequestBuilder
      * @param RequestAdapter $requestAdapter The request adapter to use to execute the requests.
     */
     public function __construct($pathParametersOrRawUrl, RequestAdapter $requestAdapter) {
-        parent::__construct($requestAdapter, [], '{+baseurl}/api/webhooks{?expand}');
+        parent::__construct($requestAdapter, [], '{+baseurl}/api/webhooks{?after*,before*,expand,limit*,sort*}');
         if (is_array($pathParametersOrRawUrl)) {
             $this->pathParameters = $pathParametersOrRawUrl;
         } else {
@@ -45,7 +45,7 @@ class WebhooksRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Response is sorted by createdAt in descending order. The pagination is cursor based.
+     * Response defaults to createdAt in descending order. The pagination is cursor based.
      * @param WebhooksRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<GetWebhookListSchema|null>
      * @throws Exception
@@ -86,7 +86,7 @@ class WebhooksRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Response is sorted by createdAt in descending order. The pagination is cursor based.
+     * Response defaults to createdAt in descending order. The pagination is cursor based.
      * @param WebhooksRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

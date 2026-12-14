@@ -38,6 +38,11 @@ class EntitlementsRequestBuilderGetQueryParameters
     public ?string $search = null;
     
     /**
+     * @var string|null $sort Sort results by a field and direction. Supported values: name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+    */
+    public ?string $sort = null;
+    
+    /**
      * Instantiates a new EntitlementsRequestBuilderGetQueryParameters and sets the default values.
      * @param string|null $after 
      * @param string|null $before 
@@ -45,14 +50,16 @@ class EntitlementsRequestBuilderGetQueryParameters
      * @param string|null $plan Returns only entitlements linked to this plan ID.
      * @param string|null $planId Deprecated: use `plan` instead.
      * @param string|null $search 
+     * @param string|null $sort Sort results by a field and direction. Supported values: name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
     */
-    public function __construct(?string $after = null, ?string $before = null, ?int $limit = null, ?string $plan = null, ?string $planId = null, ?string $search = null) {
+    public function __construct(?string $after = null, ?string $before = null, ?int $limit = null, ?string $plan = null, ?string $planId = null, ?string $search = null, ?string $sort = null) {
         $this->after = $after;
         $this->before = $before;
         $this->limit = $limit;
         $this->plan = $plan;
         $this->planId = $planId;
         $this->search = $search;
+        $this->sort = $sort;
     }
 
 }

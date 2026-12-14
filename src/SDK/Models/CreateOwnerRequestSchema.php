@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CreateOwnerRequestSchema implements Parsable 
 {
     /**
-     * @var string|null $name The name property
+     * @var string|null $name A readable name to identify the owner.
     */
     private ?string $name = null;
     
@@ -40,7 +40,7 @@ class CreateOwnerRequestSchema implements Parsable
     }
 
     /**
-     * Gets the name property value. The name property
+     * Gets the name property value. A readable name to identify the owner.
      * @return string|null
     */
     public function getName(): ?string {
@@ -65,7 +65,7 @@ class CreateOwnerRequestSchema implements Parsable
     }
 
     /**
-     * Sets the name property value. The name property
+     * Sets the name property value. A readable name to identify the owner.
      * @param string|null $value Value to set for the name property.
     */
     public function setName(?string $value): void {

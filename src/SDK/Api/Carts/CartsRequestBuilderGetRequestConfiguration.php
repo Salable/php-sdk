@@ -35,11 +35,12 @@ class CartsRequestBuilderGetRequestConfiguration extends BaseRequestConfiguratio
      * @param array<string>|null $owner Filter by owner ID. Accepts a comma-separated list of owner IDs.
      * @param array<string>|null $ownerId Deprecated: use `owner` instead.
      * @param string|null $search Search carts by ID.
+     * @param string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc, status:asc, status:desc.
      * @param array<GetStatusQueryParameterType>|null $status Filter by cart status. Accepts a comma-separated list. One of `active`, `abandoned`, `complete`.
      * @return CartsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?int $limit = null, ?array $owner = null, ?array $ownerId = null, ?string $search = null, ?array $status = null): CartsRequestBuilderGetQueryParameters {
-        return new CartsRequestBuilderGetQueryParameters($after, $before, $expand, $limit, $owner, $ownerId, $search, $status);
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?int $limit = null, ?array $owner = null, ?array $ownerId = null, ?string $search = null, ?string $sort = null, ?array $status = null): CartsRequestBuilderGetQueryParameters {
+        return new CartsRequestBuilderGetQueryParameters($after, $before, $expand, $limit, $owner, $ownerId, $search, $sort, $status);
     }
 
 }

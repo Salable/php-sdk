@@ -36,10 +36,11 @@ class GranteesRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
      * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $owner Returns only grantees with a membership belonging to this owner ID or value.
      * @param string|null $search 
+     * @param string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, granteeId:asc, granteeId:desc, name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
      * @return GranteesRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?string $entitlement = null, ?string $group = null, ?string $groupId = null, ?int $limit = null, ?string $owner = null, ?string $search = null): GranteesRequestBuilderGetQueryParameters {
-        return new GranteesRequestBuilderGetQueryParameters($after, $before, $entitlement, $group, $groupId, $limit, $owner, $search);
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?string $entitlement = null, ?string $group = null, ?string $groupId = null, ?int $limit = null, ?string $owner = null, ?string $search = null, ?string $sort = null): GranteesRequestBuilderGetQueryParameters {
+        return new GranteesRequestBuilderGetQueryParameters($after, $before, $entitlement, $group, $groupId, $limit, $owner, $search, $sort);
     }
 
 }

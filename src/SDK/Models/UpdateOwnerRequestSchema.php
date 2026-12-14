@@ -14,6 +14,11 @@ class UpdateOwnerRequestSchema implements Parsable
     private ?string $email = null;
     
     /**
+     * @var string|null $name A readable name to identify the owner.
+    */
+    private ?string $name = null;
+    
+    /**
      * @var string|null $owner Deprecated: use `value` instead.
     */
     private ?string $owner = null;
@@ -48,9 +53,18 @@ class UpdateOwnerRequestSchema implements Parsable
         $o = $this;
         return  [
             'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
+            'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'owner' => fn(ParseNode $n) => $o->setOwner($n->getStringValue()),
             'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the name property value. A readable name to identify the owner.
+     * @return string|null
+    */
+    public function getName(): ?string {
+        return $this->name;
     }
 
     /**
@@ -75,6 +89,7 @@ class UpdateOwnerRequestSchema implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('email', $this->getEmail());
+        $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('owner', $this->getOwner());
         $writer->writeStringValue('value', $this->getValue());
     }
@@ -85,6 +100,14 @@ class UpdateOwnerRequestSchema implements Parsable
     */
     public function setEmail(?string $value): void {
         $this->email = $value;
+    }
+
+    /**
+     * Sets the name property value. A readable name to identify the owner.
+     * @param string|null $value Value to set for the name property.
+    */
+    public function setName(?string $value): void {
+        $this->name = $value;
     }
 
     /**

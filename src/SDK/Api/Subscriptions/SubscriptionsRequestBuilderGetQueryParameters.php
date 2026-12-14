@@ -3,7 +3,7 @@
 namespace Salable\SDK\Api\Subscriptions;
 
 /**
- * Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+ * Returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
 */
 class SubscriptionsRequestBuilderGetQueryParameters 
 {
@@ -63,7 +63,7 @@ class SubscriptionsRequestBuilderGetQueryParameters
     public ?string $search = null;
     
     /**
-     * @var string|null $sort Sort results by a field and direction. Format: `field:direction` (eg `createdAt:asc`).
+     * @var string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, stripeSubscriptionId:asc, stripeSubscriptionId:desc, owner:asc, owner:desc, status:asc, status:desc, cancelAtPeriodEnd:asc, cancelAtPeriodEnd:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
     */
     public ?string $sort = null;
     
@@ -95,7 +95,7 @@ class SubscriptionsRequestBuilderGetQueryParameters
      * @param string|null $priceId Deprecated: use `price` instead.
      * @param array<string>|null $products Accepts a comma-separated list of product IDs. Returns subscriptions that include a plan belonging to any of the specified product IDs.
      * @param string|null $search Search across subscription IDs, Stripe subscription IDs, owner values, plan IDs, plan names, product IDs, product names, price IDs, and Stripe price IDs.
-     * @param string|null $sort Sort results by a field and direction. Format: `field:direction` (eg `createdAt:asc`).
+     * @param string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, stripeSubscriptionId:asc, stripeSubscriptionId:desc, owner:asc, owner:desc, status:asc, status:desc, cancelAtPeriodEnd:asc, cancelAtPeriodEnd:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
      * @param string|null $status Accepts a comma-separated list of statuses (eg `active,canceled`).
      * @param string|null $stripePrice Returns subscriptions that include a subscription plan line item with this Stripe price ID.
      * @param string|null $stripePriceId Deprecated: use `stripePrice` instead.

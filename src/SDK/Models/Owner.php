@@ -24,6 +24,11 @@ class Owner implements Parsable
     private ?string $id = null;
     
     /**
+     * @var Owner_name|null $name The name property
+    */
+    private ?Owner_name $name = null;
+    
+    /**
      * @var string|null $organisation The organisation property
     */
     private ?string $organisation = null;
@@ -78,6 +83,7 @@ class Owner implements Parsable
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'emailAddress' => fn(ParseNode $n) => $o->setEmailAddress($n->getObjectValue([Owner_emailAddress::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'name' => fn(ParseNode $n) => $o->setName($n->getObjectValue([Owner_name::class, 'createFromDiscriminatorValue'])),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
             'stripeCustomerId' => fn(ParseNode $n) => $o->setStripeCustomerId($n->getObjectValue([Owner_stripeCustomerId::class, 'createFromDiscriminatorValue'])),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
@@ -91,6 +97,14 @@ class Owner implements Parsable
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the name property value. The name property
+     * @return Owner_name|null
+    */
+    public function getName(): ?Owner_name {
+        return $this->name;
     }
 
     /**
@@ -133,6 +147,7 @@ class Owner implements Parsable
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeObjectValue('emailAddress', $this->getEmailAddress());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeObjectValue('name', $this->getName());
         $writer->writeStringValue('organisation', $this->getOrganisation());
         $writer->writeObjectValue('stripeCustomerId', $this->getStripeCustomerId());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
@@ -161,6 +176,14 @@ class Owner implements Parsable
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the name property value. The name property
+     * @param Owner_name|null $value Value to set for the name property.
+    */
+    public function setName(?Owner_name $value): void {
+        $this->name = $value;
     }
 
     /**

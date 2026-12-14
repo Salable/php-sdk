@@ -53,7 +53,7 @@ class SubscriptionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+     * Returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
      * @param SubscriptionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<GetSubscriptionListSchema|null>
      * @throws Exception
@@ -87,6 +87,7 @@ class SubscriptionsRequestBuilder extends BaseRequestBuilder
                 '403' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '404' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '405' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
+                '409' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '429' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '500' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
         ];
@@ -94,7 +95,7 @@ class SubscriptionsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+     * Returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
      * @param SubscriptionsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

@@ -32,7 +32,7 @@ class BatchRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Perform batch actions on multiple subscriptions. Supports cancel, enable-auto-renew, disable-auto-renew, and delete (test mode only).
+     * Perform batch actions on multiple subscriptions. Supports cancel with optional prorated refunds, enable-auto-renew, disable-auto-renew, and delete (test mode only).
      * @param BatchSubscriptionActionsRequestSchema $body The request body
      * @param BatchRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<BatchSubscriptionActionsResponseSchema|null>
@@ -53,7 +53,7 @@ class BatchRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Perform batch actions on multiple subscriptions. Supports cancel, enable-auto-renew, disable-auto-renew, and delete (test mode only).
+     * Perform batch actions on multiple subscriptions. Supports cancel with optional prorated refunds, enable-auto-renew, disable-auto-renew, and delete (test mode only).
      * @param BatchSubscriptionActionsRequestSchema $body The request body
      * @param BatchRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation

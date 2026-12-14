@@ -15,10 +15,22 @@ class BatchSubscriptionActionsRequestSchema implements Parsable
     private ?BatchSubscriptionActionsRequestSchema_action $action = null;
     
     /**
+     * @var bool|null $prorate For cancel actions, whether Stripe should create prorated refunds for the subscriptions. Not applicable for Salable Only and Perpetual Subscriptions.
+    */
+    private ?bool $prorate = null;
+    
+    /**
      * @var array<string>|null $subscriptionIds The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
     */
     private ?array $subscriptionIds = null;
     
+    /**
+     * Instantiates a new BatchSubscriptionActionsRequestSchema and sets the default values.
+    */
+    public function __construct() {
+        $this->setProrate(true);
+    }
+
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
@@ -44,6 +56,7 @@ class BatchSubscriptionActionsRequestSchema implements Parsable
         $o = $this;
         return  [
             'action' => fn(ParseNode $n) => $o->setAction($n->getEnumValue(BatchSubscriptionActionsRequestSchema_action::class)),
+            'prorate' => fn(ParseNode $n) => $o->setProrate($n->getBooleanValue()),
             'subscriptionIds' => function (ParseNode $n) {
                 $val = $n->getCollectionOfPrimitiveValues();
                 if (is_array($val)) {
@@ -53,6 +66,14 @@ class BatchSubscriptionActionsRequestSchema implements Parsable
                 $this->setSubscriptionIds($val);
             },
         ];
+    }
+
+    /**
+     * Gets the prorate property value. For cancel actions, whether Stripe should create prorated refunds for the subscriptions. Not applicable for Salable Only and Perpetual Subscriptions.
+     * @return bool|null
+    */
+    public function getProrate(): ?bool {
+        return $this->prorate;
     }
 
     /**
@@ -69,6 +90,7 @@ class BatchSubscriptionActionsRequestSchema implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeEnumValue('action', $this->getAction());
+        $writer->writeBooleanValue('prorate', $this->getProrate());
         $writer->writeCollectionOfPrimitiveValues('subscriptionIds', $this->getSubscriptionIds());
     }
 
@@ -78,6 +100,14 @@ class BatchSubscriptionActionsRequestSchema implements Parsable
     */
     public function setAction(?BatchSubscriptionActionsRequestSchema_action $value): void {
         $this->action = $value;
+    }
+
+    /**
+     * Sets the prorate property value. For cancel actions, whether Stripe should create prorated refunds for the subscriptions. Not applicable for Salable Only and Perpetual Subscriptions.
+     * @param bool|null $value Value to set for the prorate property.
+    */
+    public function setProrate(?bool $value): void {
+        $this->prorate = $value;
     }
 
     /**

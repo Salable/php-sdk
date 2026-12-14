@@ -60,7 +60,7 @@ class ProductsRequestBuilder extends BaseRequestBuilder
      * @param RequestAdapter $requestAdapter The request adapter to use to execute the requests.
     */
     public function __construct($pathParametersOrRawUrl, RequestAdapter $requestAdapter) {
-        parent::__construct($requestAdapter, [], '{+baseurl}/api/products{?after*,before*,expand,includeArchived*,limit*,search*}');
+        parent::__construct($requestAdapter, [], '{+baseurl}/api/products{?after*,before*,expand,includeArchived*,limit*,search*,sort*}');
         if (is_array($pathParametersOrRawUrl)) {
             $this->pathParameters = $pathParametersOrRawUrl;
         } else {
@@ -69,7 +69,7 @@ class ProductsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.
+     * Returns a list of your products. By default, products are sorted by `createdAt` in descending order.
      * @param ProductsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<GetProductListSchema|null>
      * @throws Exception
@@ -110,7 +110,7 @@ class ProductsRequestBuilder extends BaseRequestBuilder
     }
 
     /**
-     * Returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.
+     * Returns a list of your products. By default, products are sorted by `createdAt` in descending order.
      * @param ProductsRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
