@@ -1,3 +1,10 @@
+# [1.0.0-beta.4](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2026-12-14)
+
+
+### Features
+
+* send the API version on every request ([4f678aa](https://github.com/Salable/php-sdk/commit/4f678aa0758e38ce386d16b500491f6a6dd39a0d))
+
 # [1.0.0-beta.3](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2026-12-14)
 
 
