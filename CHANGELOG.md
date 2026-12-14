@@ -1,3 +1,10 @@
+# [1.0.0-beta.5](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* send multipart bodies with CRLF line endings ([e4b90f3](https://github.com/Salable/php-sdk/commit/e4b90f378adfff0426e333f3bd5b0c65ca86225a))
+
 # [1.0.0-beta.4](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2026-12-14)
 
 
