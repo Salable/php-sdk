@@ -1,3 +1,10 @@
+# [1.0.0-beta.3](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* prepare the OpenAPI spec before generating the PHP client ([3eddd80](https://github.com/Salable/php-sdk/commit/3eddd8012263649ee3fb91a85ae91dfed254116f))
+
 # [1.0.0-beta.2](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2026-11-23)
 
 
