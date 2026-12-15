@@ -1,3 +1,10 @@
+# [1.0.0-beta.6](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2026-12-15)
+
+
+### Bug Fixes
+
+* pin the OpenAPI spec from salable-two main ([2039824](https://github.com/Salable/php-sdk/commit/20398242ff9461df7889676bff28b4a32a14bbcf))
+
 # [1.0.0-beta.5](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2026-12-14)
 
 
