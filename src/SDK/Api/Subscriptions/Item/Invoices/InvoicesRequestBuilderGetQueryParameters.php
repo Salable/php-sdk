@@ -13,18 +13,11 @@ class InvoicesRequestBuilderGetQueryParameters
     public array $expand;
     
     /**
-     * @var string|null $id 
-    */
-    public ?string $id = null;
-    
-    /**
      * Instantiates a new InvoicesRequestBuilderGetQueryParameters and sets the default values.
      * @param array<GetExpandQueryParameterType>|null $expand 
-     * @param string|null $id 
     */
-    public function __construct(?array $expand = null, ?string $id = null) {
+    public function __construct(?array $expand = null) {
         $this->expand = $expand?? [];
-        $this->id = $id;
     }
 
 }

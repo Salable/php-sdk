@@ -29,11 +29,10 @@ class InvoicesRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
     /**
      * Instantiates a new InvoicesRequestBuilderGetQueryParameters.
      * @param array<GetExpandQueryParameterType>|null $expand 
-     * @param string|null $id 
      * @return InvoicesRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?array $expand = null, ?string $id = null): InvoicesRequestBuilderGetQueryParameters {
-        return new InvoicesRequestBuilderGetQueryParameters($expand, $id);
+    public static function createQueryParameters(?array $expand = null): InvoicesRequestBuilderGetQueryParameters {
+        return new InvoicesRequestBuilderGetQueryParameters($expand);
     }
 
 }

@@ -22,7 +22,7 @@ class InvoicesRequestBuilder extends BaseRequestBuilder
      * @param RequestAdapter $requestAdapter The request adapter to use to execute the requests.
     */
     public function __construct($pathParametersOrRawUrl, RequestAdapter $requestAdapter) {
-        parent::__construct($requestAdapter, [], '{+baseurl}/api/subscriptions/{id}/invoices?id={id}{&expand}');
+        parent::__construct($requestAdapter, [], '{+baseurl}/api/subscriptions/{id}/invoices{?expand}');
         if (is_array($pathParametersOrRawUrl)) {
             $this->pathParameters = $pathParametersOrRawUrl;
         } else {
