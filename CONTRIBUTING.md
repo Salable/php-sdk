@@ -47,7 +47,7 @@ Publish the preview from the `beta` branch. semantic-release tags that branch as
 composer require salable/sdk:^1.0@beta
 ```
 
-Merge `beta` into `main` only after the OpenAPI names have settled. A push to `main` tags the stable `v1.0.0` line, which is the compatibility promise. Until that merge, do not push these commits to `main`.
+`v1.0.0` is published from `main`. A push to `main` tags the next stable version. The `beta` branch remains the prerelease line.
 
 semantic-release tags the release and writes `CHANGELOG.md`. It authenticates with a GitHub App token, the same way the Ruby SDK does. The app needs repository permissions **Contents**, **Issues**, and **Pull requests** set to read and write. Leave the webhook inactive.
 
