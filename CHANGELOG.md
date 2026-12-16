@@ -1,1 +1,49 @@
+# [1.0.0-beta.6](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.5...v1.0.0-beta.6) (2026-12-15)
+
+
+### Bug Fixes
+
+* pin the OpenAPI spec from salable-two main ([2039824](https://github.com/Salable/php-sdk/commit/20398242ff9461df7889676bff28b4a32a14bbcf))
+
+# [1.0.0-beta.5](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* send multipart bodies with CRLF line endings ([e4b90f3](https://github.com/Salable/php-sdk/commit/e4b90f378adfff0426e333f3bd5b0c65ca86225a))
+
+# [1.0.0-beta.4](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2026-12-14)
+
+
+### Features
+
+* send the API version on every request ([4f678aa](https://github.com/Salable/php-sdk/commit/4f678aa0758e38ce386d16b500491f6a6dd39a0d))
+
+# [1.0.0-beta.3](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* prepare the OpenAPI spec before generating the PHP client ([3eddd80](https://github.com/Salable/php-sdk/commit/3eddd8012263649ee3fb91a85ae91dfed254116f))
+
+# [1.0.0-beta.2](https://github.com/Salable/php-sdk/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2026-11-23)
+
+
+### Bug Fixes
+
+* regenerate the client when a release is dispatched ([3137a0c](https://github.com/Salable/php-sdk/commit/3137a0c93650e4f0d099347fef783f80d927cfbe))
+
+# 1.0.0-beta.1 (2026-11-20)
+
+
+### Bug Fixes
+
+* read the GitHub App client id for releases ([c7c435e](https://github.com/Salable/php-sdk/commit/c7c435ece4f8f200b6729df39636459c1db0c3d5))
+
+
+### Features
+
+* add the first public beta of the PHP SDK ([27e0d8f](https://github.com/Salable/php-sdk/commit/27e0d8fd343874bbbed56f1ef49c5920b781fa83))
+* refresh the pinned OpenAPI description ([4d15d68](https://github.com/Salable/php-sdk/commit/4d15d6881ba9cc9aa2925d221567f30dedfa9c43))
+
 # Changelog
