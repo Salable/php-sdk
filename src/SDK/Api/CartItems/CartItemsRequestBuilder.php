@@ -10,8 +10,8 @@ use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Salable\SDK\Api\CartItems\Item\CartItemsItemRequestBuilder;
 use Salable\SDK\Models\CreateCartItemRequestSchema;
+use Salable\SDK\Models\CreateCartItemResponseSchema;
 use Salable\SDK\Models\ErrorResponseBody;
-use Salable\SDK\Models\PostObject;
 
 /**
  * Builds and executes requests for operations under /api/cart-items
@@ -47,7 +47,7 @@ class CartItemsRequestBuilder extends BaseRequestBuilder
      * Adds a plan to an existing cart. Each cart item represents one plan a customer intends to purchase.
      * @param CreateCartItemRequestSchema $body The request body
      * @param CartItemsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<PostObject|null>
+     * @return Promise<CreateCartItemResponseSchema|null>
      * @throws Exception
     */
     public function post(CreateCartItemRequestSchema $body, ?CartItemsRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
@@ -61,7 +61,7 @@ class CartItemsRequestBuilder extends BaseRequestBuilder
                 '429' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '500' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [PostObject::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [CreateCartItemResponseSchema::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

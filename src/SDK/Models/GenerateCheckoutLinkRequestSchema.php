@@ -39,7 +39,7 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
     private ?bool $collectShippingAddress = null;
     
     /**
-     * @var array<Discounts>|null $discounts A single Stripe coupon or promotion code to apply to the checkout session.
+     * @var array<GenerateCheckoutLinkRequestSchemaDiscounts>|null $discounts A single Stripe coupon or promotion code to apply to the checkout session.
     */
     private ?array $discounts = null;
     
@@ -122,7 +122,7 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Gets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-     * @return array<Discounts>|null
+     * @return array<GenerateCheckoutLinkRequestSchemaDiscounts>|null
     */
     public function getDiscounts(): ?array {
         return $this->discounts;
@@ -149,7 +149,7 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
             'cardPrefillPreference' => fn(ParseNode $n) => $o->setCardPrefillPreference($n->getEnumValue(GenerateCheckoutLinkRequestSchema_cardPrefillPreference::class)),
             'collectBillingAddress' => fn(ParseNode $n) => $o->setCollectBillingAddress($n->getBooleanValue()),
             'collectShippingAddress' => fn(ParseNode $n) => $o->setCollectShippingAddress($n->getBooleanValue()),
-            'discounts' => fn(ParseNode $n) => $o->setDiscounts($n->getCollectionOfObjectValues([Discounts::class, 'createFromDiscriminatorValue'])),
+            'discounts' => fn(ParseNode $n) => $o->setDiscounts($n->getCollectionOfObjectValues([GenerateCheckoutLinkRequestSchemaDiscounts::class, 'createFromDiscriminatorValue'])),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
             'paymentMethodCollection' => fn(ParseNode $n) => $o->setPaymentMethodCollection($n->getEnumValue(GenerateCheckoutLinkRequestSchema_paymentMethodCollection::class)),
             'successUrl' => fn(ParseNode $n) => $o->setSuccessUrl($n->getStringValue()),
@@ -249,7 +249,7 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Sets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-     * @param array<Discounts>|null $value Value to set for the discounts property.
+     * @param array<GenerateCheckoutLinkRequestSchemaDiscounts>|null $value Value to set for the discounts property.
     */
     public function setDiscounts(?array $value): void {
         $this->discounts = $value;

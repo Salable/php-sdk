@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Salable\SDK\Models\ErrorResponseBody;
-use Salable\SDK\Models\Put;
+use Salable\SDK\Models\UpdateSubscriptionPlanSeatsRequestSchema;
 
 /**
  * Builds and executes requests for operations under /api/subscription-plans/{id}/seats
@@ -32,12 +32,12 @@ class SeatsRequestBuilder extends BaseRequestBuilder
 
     /**
      * Updates the seat quantity on a per-seat subscription plan. The new quantity must be within the line item's minimum and maximum limits and cannot be less than the number of current grantees on the group.
-     * @param Put $body The request body
+     * @param UpdateSubscriptionPlanSeatsRequestSchema $body The request body
      * @param SeatsRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<void|null>
      * @throws Exception
     */
-    public function put(Put $body, ?SeatsRequestBuilderPutRequestConfiguration $requestConfiguration = null): Promise {
+    public function put(UpdateSubscriptionPlanSeatsRequestSchema $body, ?SeatsRequestBuilderPutRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPutRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '400' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
@@ -53,11 +53,11 @@ class SeatsRequestBuilder extends BaseRequestBuilder
 
     /**
      * Updates the seat quantity on a per-seat subscription plan. The new quantity must be within the line item's minimum and maximum limits and cannot be less than the number of current grantees on the group.
-     * @param Put $body The request body
+     * @param UpdateSubscriptionPlanSeatsRequestSchema $body The request body
      * @param SeatsRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
-    public function toPutRequestInformation(Put $body, ?SeatsRequestBuilderPutRequestConfiguration $requestConfiguration = null): RequestInformation {
+    public function toPutRequestInformation(UpdateSubscriptionPlanSeatsRequestSchema $body, ?SeatsRequestBuilderPutRequestConfiguration $requestConfiguration = null): RequestInformation {
         $requestInfo = new RequestInformation();
         $requestInfo->urlTemplate = $this->urlTemplate;
         $requestInfo->pathParameters = $this->pathParameters;

@@ -165,9 +165,9 @@ class GetSubscriptionInvoicesSchemaData implements AdditionalDataHolder, Parsabl
     private ?bool $livemode = null;
     
     /**
-     * @var DataMetadata|null $metadata The metadata property
+     * @var GetSubscriptionInvoicesSchemaDataMetadata|null $metadata The metadata property
     */
-    private ?DataMetadata $metadata = null;
+    private ?GetSubscriptionInvoicesSchemaDataMetadata $metadata = null;
     
     /**
      * @var string|null $number The number property
@@ -517,7 +517,7 @@ class GetSubscriptionInvoicesSchemaData implements AdditionalDataHolder, Parsabl
             'issuer' => fn(ParseNode $n) => $o->setIssuer($n->getObjectValue([Issuer::class, 'createFromDiscriminatorValue'])),
             'lines' => fn(ParseNode $n) => $o->setLines($n->getObjectValue([Lines::class, 'createFromDiscriminatorValue'])),
             'livemode' => fn(ParseNode $n) => $o->setLivemode($n->getBooleanValue()),
-            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([DataMetadata::class, 'createFromDiscriminatorValue'])),
+            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([GetSubscriptionInvoicesSchemaDataMetadata::class, 'createFromDiscriminatorValue'])),
             'number' => fn(ParseNode $n) => $o->setNumber($n->getStringValue()),
             'paid' => fn(ParseNode $n) => $o->setPaid($n->getBooleanValue()),
             'paid_out_of_band' => fn(ParseNode $n) => $o->setPaidOutOfBand($n->getBooleanValue()),
@@ -590,9 +590,9 @@ class GetSubscriptionInvoicesSchemaData implements AdditionalDataHolder, Parsabl
 
     /**
      * Gets the metadata property value. The metadata property
-     * @return DataMetadata|null
+     * @return GetSubscriptionInvoicesSchemaDataMetadata|null
     */
-    public function getMetadata(): ?DataMetadata {
+    public function getMetadata(): ?GetSubscriptionInvoicesSchemaDataMetadata {
         return $this->metadata;
     }
 
@@ -1056,9 +1056,9 @@ class GetSubscriptionInvoicesSchemaData implements AdditionalDataHolder, Parsabl
 
     /**
      * Sets the metadata property value. The metadata property
-     * @param DataMetadata|null $value Value to set for the metadata property.
+     * @param GetSubscriptionInvoicesSchemaDataMetadata|null $value Value to set for the metadata property.
     */
-    public function setMetadata(?DataMetadata $value): void {
+    public function setMetadata(?GetSubscriptionInvoicesSchemaDataMetadata $value): void {
         $this->metadata = $value;
     }
 

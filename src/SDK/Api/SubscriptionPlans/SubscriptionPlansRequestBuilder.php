@@ -10,7 +10,7 @@ use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Salable\SDK\Api\SubscriptionPlans\Item\SubscriptionPlansItemRequestBuilder;
 use Salable\SDK\Models\ErrorResponseBody;
-use Salable\SDK\Models\GetList;
+use Salable\SDK\Models\GetSubscriptionPlanListSchema;
 
 /**
  * Builds and executes requests for operations under /api/subscription-plans
@@ -45,7 +45,7 @@ class SubscriptionPlansRequestBuilder extends BaseRequestBuilder
     /**
      * Returns a list of subscription plans. Each subscription plan represents a plan that a subscription is currently enrolled in. Subscription plans are returned sorted by creation date, with the most recently created appearing first.
      * @param SubscriptionPlansRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<GetList|null>
+     * @return Promise<GetSubscriptionPlanListSchema|null>
      * @throws Exception
     */
     public function get(?SubscriptionPlansRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
@@ -59,7 +59,7 @@ class SubscriptionPlansRequestBuilder extends BaseRequestBuilder
                 '429' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '500' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [GetList::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [GetSubscriptionPlanListSchema::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

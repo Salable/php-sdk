@@ -8,9 +8,9 @@ use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
-use Salable\SDK\Models\ApiCheckoutPostObject;
 use Salable\SDK\Models\ErrorResponseBody;
-use Salable\SDK\Models\Post;
+use Salable\SDK\Models\GenerateQuickCheckoutLinkRequestSchema;
+use Salable\SDK\Models\GenerateQuickCheckoutLinkResponseSchema;
 
 /**
  * Builds and executes requests for operations under /api/checkout
@@ -33,12 +33,12 @@ class CheckoutRequestBuilder extends BaseRequestBuilder
 
     /**
      * Generate Quick Checkout Link
-     * @param Post $body The request body
+     * @param GenerateQuickCheckoutLinkRequestSchema $body The request body
      * @param CheckoutRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<ApiCheckoutPostObject|null>
+     * @return Promise<GenerateQuickCheckoutLinkResponseSchema|null>
      * @throws Exception
     */
-    public function post(Post $body, ?CheckoutRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
+    public function post(GenerateQuickCheckoutLinkRequestSchema $body, ?CheckoutRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '400' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
@@ -49,16 +49,16 @@ class CheckoutRequestBuilder extends BaseRequestBuilder
                 '429' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '500' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [ApiCheckoutPostObject::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [GenerateQuickCheckoutLinkResponseSchema::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
      * Generate Quick Checkout Link
-     * @param Post $body The request body
+     * @param GenerateQuickCheckoutLinkRequestSchema $body The request body
      * @param CheckoutRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
-    public function toPostRequestInformation(Post $body, ?CheckoutRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
+    public function toPostRequestInformation(GenerateQuickCheckoutLinkRequestSchema $body, ?CheckoutRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
         $requestInfo = new RequestInformation();
         $requestInfo->urlTemplate = $this->urlTemplate;
         $requestInfo->pathParameters = $this->pathParameters;

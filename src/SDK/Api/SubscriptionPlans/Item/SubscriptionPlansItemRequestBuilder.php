@@ -10,7 +10,7 @@ use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Salable\SDK\Api\SubscriptionPlans\Item\Seats\SeatsRequestBuilder;
 use Salable\SDK\Models\ErrorResponseBody;
-use Salable\SDK\Models\GetObject;
+use Salable\SDK\Models\GetSubscriptionPlanDetailSchema;
 
 /**
  * Builds and executes requests for operations under /api/subscription-plans/{id}
@@ -41,7 +41,7 @@ class SubscriptionPlansItemRequestBuilder extends BaseRequestBuilder
     /**
      * Retrieves the details of an existing subscription plan.
      * @param SubscriptionPlansItemRequestBuilderGetRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<GetObject|null>
+     * @return Promise<GetSubscriptionPlanDetailSchema|null>
      * @throws Exception
     */
     public function get(?SubscriptionPlansItemRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
@@ -55,7 +55,7 @@ class SubscriptionPlansItemRequestBuilder extends BaseRequestBuilder
                 '429' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '500' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [GetObject::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [GetSubscriptionPlanDetailSchema::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**

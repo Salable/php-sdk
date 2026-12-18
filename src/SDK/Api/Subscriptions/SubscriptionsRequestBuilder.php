@@ -10,8 +10,8 @@ use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Salable\SDK\Api\Subscriptions\Batch\BatchRequestBuilder;
 use Salable\SDK\Api\Subscriptions\Item\SubscriptionsItemRequestBuilder;
-use Salable\SDK\Models\ApiSubscriptionsPost;
-use Salable\SDK\Models\ApiSubscriptionsPostObject;
+use Salable\SDK\Models\CreateSalableOnlySubscriptionRequestSchema;
+use Salable\SDK\Models\CreateSalableOnlySubscriptionResponseSchema;
 use Salable\SDK\Models\ErrorResponseBody;
 use Salable\SDK\Models\GetSubscriptionListSchema;
 
@@ -74,12 +74,12 @@ class SubscriptionsRequestBuilder extends BaseRequestBuilder
 
     /**
      * Creates a Salable Only Subscription
-     * @param ApiSubscriptionsPost $body The request body
+     * @param CreateSalableOnlySubscriptionRequestSchema $body The request body
      * @param SubscriptionsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<ApiSubscriptionsPostObject|null>
+     * @return Promise<CreateSalableOnlySubscriptionResponseSchema|null>
      * @throws Exception
     */
-    public function post(ApiSubscriptionsPost $body, ?SubscriptionsRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
+    public function post(CreateSalableOnlySubscriptionRequestSchema $body, ?SubscriptionsRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '400' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
@@ -91,7 +91,7 @@ class SubscriptionsRequestBuilder extends BaseRequestBuilder
                 '429' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '500' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendAsync($requestInfo, [ApiSubscriptionsPostObject::class, 'createFromDiscriminatorValue'], $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [CreateSalableOnlySubscriptionResponseSchema::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
@@ -117,11 +117,11 @@ class SubscriptionsRequestBuilder extends BaseRequestBuilder
 
     /**
      * Creates a Salable Only Subscription
-     * @param ApiSubscriptionsPost $body The request body
+     * @param CreateSalableOnlySubscriptionRequestSchema $body The request body
      * @param SubscriptionsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
-    public function toPostRequestInformation(ApiSubscriptionsPost $body, ?SubscriptionsRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
+    public function toPostRequestInformation(CreateSalableOnlySubscriptionRequestSchema $body, ?SubscriptionsRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
         $requestInfo = new RequestInformation();
         $requestInfo->urlTemplate = $this->urlTemplate;
         $requestInfo->pathParameters = $this->pathParameters;

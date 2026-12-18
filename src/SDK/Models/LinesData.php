@@ -65,9 +65,9 @@ class LinesData implements AdditionalDataHolder, Parsable
     private ?bool $livemode = null;
     
     /**
-     * @var Metadata|null $metadata The metadata property
+     * @var DataMetadata|null $metadata The metadata property
     */
-    private ?Metadata $metadata = null;
+    private ?DataMetadata $metadata = null;
     
     /**
      * @var Parent|null $parent The parent property
@@ -218,7 +218,7 @@ class LinesData implements AdditionalDataHolder, Parsable
             'invoice' => fn(ParseNode $n) => $o->setInvoice($n->getStringValue()),
             'invoice_item' => fn(ParseNode $n) => $o->setInvoiceItem($n->getStringValue()),
             'livemode' => fn(ParseNode $n) => $o->setLivemode($n->getBooleanValue()),
-            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([Metadata::class, 'createFromDiscriminatorValue'])),
+            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([DataMetadata::class, 'createFromDiscriminatorValue'])),
             'parent' => fn(ParseNode $n) => $o->setParent($n->getObjectValue([Parent::class, 'createFromDiscriminatorValue'])),
             'period' => fn(ParseNode $n) => $o->setPeriod($n->getObjectValue([Period::class, 'createFromDiscriminatorValue'])),
             'plan' => fn(ParseNode $n) => $o->setPlan($n->getObjectValue([LinesDataPlan::class, 'createFromDiscriminatorValue'])),
@@ -268,9 +268,9 @@ class LinesData implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the metadata property value. The metadata property
-     * @return Metadata|null
+     * @return DataMetadata|null
     */
-    public function getMetadata(): ?Metadata {
+    public function getMetadata(): ?DataMetadata {
         return $this->metadata;
     }
 
@@ -491,9 +491,9 @@ class LinesData implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the metadata property value. The metadata property
-     * @param Metadata|null $value Value to set for the metadata property.
+     * @param DataMetadata|null $value Value to set for the metadata property.
     */
-    public function setMetadata(?Metadata $value): void {
+    public function setMetadata(?DataMetadata $value): void {
         $this->metadata = $value;
     }
 
