@@ -11,7 +11,7 @@ use Microsoft\Kiota\Abstractions\RequestInformation;
 use Salable\SDK\Api\Plans\Item\Archive\ArchiveRequestBuilder;
 use Salable\SDK\Models\ErrorResponseBody;
 use Salable\SDK\Models\GetPlanDetailSchema;
-use Salable\SDK\Models\PlanRequestSchema;
+use Salable\SDK\Models\UpdatePlanRequestSchema;
 use Salable\SDK\Models\UpdatePlanResponseSchema;
 
 /**
@@ -82,12 +82,12 @@ class PlansItemRequestBuilder extends BaseRequestBuilder
 
     /**
      * Update Plan
-     * @param PlanRequestSchema $body The request body
+     * @param UpdatePlanRequestSchema $body The request body
      * @param PlansItemRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<UpdatePlanResponseSchema|null>
      * @throws Exception
     */
-    public function put(PlanRequestSchema $body, ?PlansItemRequestBuilderPutRequestConfiguration $requestConfiguration = null): Promise {
+    public function put(UpdatePlanRequestSchema $body, ?PlansItemRequestBuilderPutRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPutRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '400' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
@@ -142,11 +142,11 @@ class PlansItemRequestBuilder extends BaseRequestBuilder
 
     /**
      * Update Plan
-     * @param PlanRequestSchema $body The request body
+     * @param UpdatePlanRequestSchema $body The request body
      * @param PlansItemRequestBuilderPutRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
-    public function toPutRequestInformation(PlanRequestSchema $body, ?PlansItemRequestBuilderPutRequestConfiguration $requestConfiguration = null): RequestInformation {
+    public function toPutRequestInformation(UpdatePlanRequestSchema $body, ?PlansItemRequestBuilderPutRequestConfiguration $requestConfiguration = null): RequestInformation {
         $requestInfo = new RequestInformation();
         $requestInfo->urlTemplate = $this->urlTemplate;
         $requestInfo->pathParameters = $this->pathParameters;

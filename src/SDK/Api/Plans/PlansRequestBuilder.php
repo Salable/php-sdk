@@ -10,10 +10,10 @@ use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Salable\SDK\Api\Plans\Item\PlansItemRequestBuilder;
 use Salable\SDK\Api\Plans\Save\SaveRequestBuilder;
+use Salable\SDK\Models\CreatePlanRequestSchema;
 use Salable\SDK\Models\CreatePlanResponseSchema;
 use Salable\SDK\Models\ErrorResponseBody;
 use Salable\SDK\Models\GetPlanListSchema;
-use Salable\SDK\Models\PlanRequestSchema;
 
 /**
  * Builds and executes requests for operations under /api/plans
@@ -74,12 +74,12 @@ class PlansRequestBuilder extends BaseRequestBuilder
 
     /**
      * Create Plan
-     * @param PlanRequestSchema $body The request body
+     * @param CreatePlanRequestSchema $body The request body
      * @param PlansRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<CreatePlanResponseSchema|null>
      * @throws Exception
     */
-    public function post(PlanRequestSchema $body, ?PlansRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
+    public function post(CreatePlanRequestSchema $body, ?PlansRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '400' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
@@ -116,11 +116,11 @@ class PlansRequestBuilder extends BaseRequestBuilder
 
     /**
      * Create Plan
-     * @param PlanRequestSchema $body The request body
+     * @param CreatePlanRequestSchema $body The request body
      * @param PlansRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
-    public function toPostRequestInformation(PlanRequestSchema $body, ?PlansRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
+    public function toPostRequestInformation(CreatePlanRequestSchema $body, ?PlansRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
         $requestInfo = new RequestInformation();
         $requestInfo->urlTemplate = $this->urlTemplate;
         $requestInfo->pathParameters = $this->pathParameters;

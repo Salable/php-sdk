@@ -3,7 +3,7 @@
 namespace Salable\SDK\Api\Entitlements\Check;
 
 /**
- * Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
+ * This endpoint accepts publishable API keys. Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
 */
 class CheckRequestBuilderGetQueryParameters 
 {

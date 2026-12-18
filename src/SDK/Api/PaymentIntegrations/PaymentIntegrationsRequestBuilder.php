@@ -9,7 +9,8 @@ use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
 use Salable\SDK\Api\PaymentIntegrations\Item\PaymentIntegrationsItemRequestBuilder;
-use Salable\SDK\Models\ApiPaymentIntegrationsPost;
+use Salable\SDK\Models\CreatePaymentIntegrationRequestSchema;
+use Salable\SDK\Models\CreatePaymentIntegrationResponseSchema;
 use Salable\SDK\Models\ErrorResponseBody;
 use Salable\SDK\Models\GetPaymentIntegrationListSchema;
 
@@ -65,12 +66,12 @@ class PaymentIntegrationsRequestBuilder extends BaseRequestBuilder
 
     /**
      * Create a new Stripe standard account for the organisation
-     * @param ApiPaymentIntegrationsPost $body The request body
+     * @param CreatePaymentIntegrationRequestSchema $body The request body
      * @param PaymentIntegrationsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return Promise<void|null>
+     * @return Promise<CreatePaymentIntegrationResponseSchema|null>
      * @throws Exception
     */
-    public function post(ApiPaymentIntegrationsPost $body, ?PaymentIntegrationsRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
+    public function post(CreatePaymentIntegrationRequestSchema $body, ?PaymentIntegrationsRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '400' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
@@ -81,7 +82,7 @@ class PaymentIntegrationsRequestBuilder extends BaseRequestBuilder
                 '429' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '500' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
         ];
-        return $this->requestAdapter->sendNoContentAsync($requestInfo, $errorMappings);
+        return $this->requestAdapter->sendAsync($requestInfo, [CreatePaymentIntegrationResponseSchema::class, 'createFromDiscriminatorValue'], $errorMappings);
     }
 
     /**
@@ -107,11 +108,11 @@ class PaymentIntegrationsRequestBuilder extends BaseRequestBuilder
 
     /**
      * Create a new Stripe standard account for the organisation
-     * @param ApiPaymentIntegrationsPost $body The request body
+     * @param CreatePaymentIntegrationRequestSchema $body The request body
      * @param PaymentIntegrationsRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
-    public function toPostRequestInformation(ApiPaymentIntegrationsPost $body, ?PaymentIntegrationsRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
+    public function toPostRequestInformation(CreatePaymentIntegrationRequestSchema $body, ?PaymentIntegrationsRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
         $requestInfo = new RequestInformation();
         $requestInfo->urlTemplate = $this->urlTemplate;
         $requestInfo->pathParameters = $this->pathParameters;

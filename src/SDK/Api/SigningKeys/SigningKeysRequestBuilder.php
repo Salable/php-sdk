@@ -39,6 +39,7 @@ class SigningKeysRequestBuilder extends BaseRequestBuilder
     public function get(?SigningKeysRequestBuilderGetRequestConfiguration $requestConfiguration = null): Promise {
         $requestInfo = $this->toGetRequestInformation($requestConfiguration);
         $errorMappings = [
+                '400' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '401' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '404' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],

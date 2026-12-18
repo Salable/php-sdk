@@ -6,7 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class PlanRequestSchema implements Parsable 
+class CreatePlanRequestSchema implements Parsable 
 {
     /**
      * @var bool|null $isActive The isActive property
@@ -41,10 +41,10 @@ class PlanRequestSchema implements Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return PlanRequestSchema
+     * @return CreatePlanRequestSchema
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): PlanRequestSchema {
-        return new PlanRequestSchema();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): CreatePlanRequestSchema {
+        return new CreatePlanRequestSchema();
     }
 
     /**

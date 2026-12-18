@@ -8,6 +8,7 @@ use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
+use Salable\SDK\Models\CreateOnboardingLinkRequestSchema;
 use Salable\SDK\Models\ErrorResponseBody;
 use Salable\SDK\Models\GenerateOnboardingLinkResponseSchema;
 
@@ -32,12 +33,13 @@ class OnboardingRequestBuilder extends BaseRequestBuilder
 
     /**
      * Generate a new Stripe onboarding link for an existing payment integration
+     * @param CreateOnboardingLinkRequestSchema $body The request body
      * @param OnboardingRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<GenerateOnboardingLinkResponseSchema|null>
      * @throws Exception
     */
-    public function post(?OnboardingRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
-        $requestInfo = $this->toPostRequestInformation($requestConfiguration);
+    public function post(CreateOnboardingLinkRequestSchema $body, ?OnboardingRequestBuilderPostRequestConfiguration $requestConfiguration = null): Promise {
+        $requestInfo = $this->toPostRequestInformation($body, $requestConfiguration);
         $errorMappings = [
                 '400' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '401' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
@@ -52,10 +54,11 @@ class OnboardingRequestBuilder extends BaseRequestBuilder
 
     /**
      * Generate a new Stripe onboarding link for an existing payment integration
+     * @param CreateOnboardingLinkRequestSchema $body The request body
      * @param OnboardingRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */
-    public function toPostRequestInformation(?OnboardingRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
+    public function toPostRequestInformation(CreateOnboardingLinkRequestSchema $body, ?OnboardingRequestBuilderPostRequestConfiguration $requestConfiguration = null): RequestInformation {
         $requestInfo = new RequestInformation();
         $requestInfo->urlTemplate = $this->urlTemplate;
         $requestInfo->pathParameters = $this->pathParameters;
@@ -65,6 +68,7 @@ class OnboardingRequestBuilder extends BaseRequestBuilder
             $requestInfo->addRequestOptions(...$requestConfiguration->options);
         }
         $requestInfo->tryAddHeader('Accept', "application/json");
+        $requestInfo->setContentFromParsable($this->requestAdapter, "application/json", $body);
         return $requestInfo;
     }
 
