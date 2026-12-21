@@ -15,9 +15,9 @@ class CreateSubscriptionPortalResponseSchema implements AdditionalDataHolder, Pa
     private ?array $additionalData = null;
     
     /**
-     * @var CreateSubscriptionPortalResponseSchemaData|null $data The data property
+     * @var SubscriptionPortalLink|null $data The data property
     */
-    private ?CreateSubscriptionPortalResponseSchemaData $data = null;
+    private ?SubscriptionPortalLink $data = null;
     
     /**
      * @var string|null $message The message property
@@ -55,9 +55,9 @@ class CreateSubscriptionPortalResponseSchema implements AdditionalDataHolder, Pa
 
     /**
      * Gets the data property value. The data property
-     * @return CreateSubscriptionPortalResponseSchemaData|null
+     * @return SubscriptionPortalLink|null
     */
-    public function getData(): ?CreateSubscriptionPortalResponseSchemaData {
+    public function getData(): ?SubscriptionPortalLink {
         return $this->data;
     }
 
@@ -68,7 +68,7 @@ class CreateSubscriptionPortalResponseSchema implements AdditionalDataHolder, Pa
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreateSubscriptionPortalResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([SubscriptionPortalLink::class, 'createFromDiscriminatorValue'])),
             'message' => fn(ParseNode $n) => $o->setMessage($n->getStringValue()),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
@@ -111,9 +111,9 @@ class CreateSubscriptionPortalResponseSchema implements AdditionalDataHolder, Pa
 
     /**
      * Sets the data property value. The data property
-     * @param CreateSubscriptionPortalResponseSchemaData|null $value Value to set for the data property.
+     * @param SubscriptionPortalLink|null $value Value to set for the data property.
     */
-    public function setData(?CreateSubscriptionPortalResponseSchemaData $value): void {
+    public function setData(?SubscriptionPortalLink $value): void {
         $this->data = $value;
     }
 

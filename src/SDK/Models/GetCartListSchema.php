@@ -15,7 +15,7 @@ class GetCartListSchema implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var array<GetCartListSchemaData>|null $data The data property
+     * @var array<CartWithOwner>|null $data The data property
     */
     private ?array $data = null;
     
@@ -65,7 +65,7 @@ class GetCartListSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetCartListSchemaData>|null
+     * @return array<CartWithOwner>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -78,7 +78,7 @@ class GetCartListSchema implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetCartListSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([CartWithOwner::class, 'createFromDiscriminatorValue'])),
             'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
             'nextCursor' => fn(ParseNode $n) => $o->setNextCursor($n->getStringValue()),
             'previousCursor' => fn(ParseNode $n) => $o->setPreviousCursor($n->getStringValue()),
@@ -141,7 +141,7 @@ class GetCartListSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetCartListSchemaData>|null $value Value to set for the data property.
+     * @param array<CartWithOwner>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetApiKeyListSchema implements Parsable 
 {
     /**
-     * @var array<GetApiKeyListSchemaData>|null $data The data property
+     * @var array<ApiKey>|null $data The data property
     */
     private ?array $data = null;
     
@@ -44,7 +44,7 @@ class GetApiKeyListSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetApiKeyListSchemaData>|null
+     * @return array<ApiKey>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -57,7 +57,7 @@ class GetApiKeyListSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetApiKeyListSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([ApiKey::class, 'createFromDiscriminatorValue'])),
             'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
             'nextCursor' => fn(ParseNode $n) => $o->setNextCursor($n->getStringValue()),
             'previousCursor' => fn(ParseNode $n) => $o->setPreviousCursor($n->getStringValue()),
@@ -111,7 +111,7 @@ class GetApiKeyListSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetApiKeyListSchemaData>|null $value Value to set for the data property.
+     * @param array<ApiKey>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

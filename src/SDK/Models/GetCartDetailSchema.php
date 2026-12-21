@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetCartDetailSchema implements Parsable 
 {
     /**
-     * @var GetCartDetailSchemaData|null $data The data property
+     * @var CartExpanded|null $data The data property
     */
-    private ?GetCartDetailSchemaData $data = null;
+    private ?CartExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetCartDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetCartDetailSchemaData|null
+     * @return CartExpanded|null
     */
-    public function getData(): ?GetCartDetailSchemaData {
+    public function getData(): ?CartExpanded {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetCartDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetCartDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CartExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetCartDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetCartDetailSchemaData|null $value Value to set for the data property.
+     * @param CartExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetCartDetailSchemaData $value): void {
+    public function setData(?CartExpanded $value): void {
         $this->data = $value;
     }
 

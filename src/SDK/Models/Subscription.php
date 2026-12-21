@@ -2,18 +2,12 @@
 
 namespace Salable\SDK\Models;
 
-use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class Subscription implements AdditionalDataHolder, Parsable 
+class Subscription implements Parsable 
 {
-    /**
-     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    */
-    private ?array $additionalData = null;
-    
     /**
      * @var bool|null $cancelAtPeriodEnd The cancelAtPeriodEnd property
     */
@@ -65,11 +59,6 @@ class Subscription implements AdditionalDataHolder, Parsable
     private ?string $organisation = null;
     
     /**
-     * @var Owner|null $owner The owner property
-    */
-    private ?Owner $owner = null;
-    
-    /**
      * @var string|null $ownerId The ownerId property
     */
     private ?string $ownerId = null;
@@ -95,27 +84,12 @@ class Subscription implements AdditionalDataHolder, Parsable
     private ?string $updatedAt = null;
     
     /**
-     * Instantiates a new Subscription and sets the default values.
-    */
-    public function __construct() {
-        $this->setAdditionalData([]);
-    }
-
-    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return Subscription
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): Subscription {
         return new Subscription();
-    }
-
-    /**
-     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     * @return array<string, mixed>|null
-    */
-    public function getAdditionalData(): ?array {
-        return $this->additionalData;
     }
 
     /**
@@ -175,7 +149,6 @@ class Subscription implements AdditionalDataHolder, Parsable
             'isPerpetual' => fn(ParseNode $n) => $o->setIsPerpetual($n->getBooleanValue()),
             'isSalableOnly' => fn(ParseNode $n) => $o->setIsSalableOnly($n->getBooleanValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
-            'owner' => fn(ParseNode $n) => $o->setOwner($n->getObjectValue([Owner::class, 'createFromDiscriminatorValue'])),
             'ownerId' => fn(ParseNode $n) => $o->setOwnerId($n->getStringValue()),
             'startDate' => fn(ParseNode $n) => $o->setStartDate($n->getStringValue()),
             'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
@@ -222,14 +195,6 @@ class Subscription implements AdditionalDataHolder, Parsable
     */
     public function getOrganisation(): ?string {
         return $this->organisation;
-    }
-
-    /**
-     * Gets the owner property value. The owner property
-     * @return Owner|null
-    */
-    public function getOwner(): ?Owner {
-        return $this->owner;
     }
 
     /**
@@ -287,21 +252,11 @@ class Subscription implements AdditionalDataHolder, Parsable
         $writer->writeBooleanValue('isPerpetual', $this->getIsPerpetual());
         $writer->writeBooleanValue('isSalableOnly', $this->getIsSalableOnly());
         $writer->writeStringValue('organisation', $this->getOrganisation());
-        $writer->writeObjectValue('owner', $this->getOwner());
         $writer->writeStringValue('ownerId', $this->getOwnerId());
         $writer->writeStringValue('startDate', $this->getStartDate());
         $writer->writeStringValue('status', $this->getStatus());
         $writer->writeStringValue('stripeSubscriptionId', $this->getStripeSubscriptionId());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
-        $writer->writeAdditionalData($this->getAdditionalData());
-    }
-
-    /**
-     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     * @param array<string,mixed> $value Value to set for the AdditionalData property.
-    */
-    public function setAdditionalData(?array $value): void {
-        $this->additionalData = $value;
     }
 
     /**
@@ -382,14 +337,6 @@ class Subscription implements AdditionalDataHolder, Parsable
     */
     public function setOrganisation(?string $value): void {
         $this->organisation = $value;
-    }
-
-    /**
-     * Sets the owner property value. The owner property
-     * @param Owner|null $value Value to set for the owner property.
-    */
-    public function setOwner(?Owner $value): void {
-        $this->owner = $value;
     }
 
     /**

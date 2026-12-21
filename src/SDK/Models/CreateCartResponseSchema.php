@@ -15,9 +15,9 @@ class CreateCartResponseSchema implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var CreateCartResponseSchemaData|null $data The data property
+     * @var Cart|null $data The data property
     */
-    private ?CreateCartResponseSchemaData $data = null;
+    private ?Cart $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class CreateCartResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return CreateCartResponseSchemaData|null
+     * @return Cart|null
     */
-    public function getData(): ?CreateCartResponseSchemaData {
+    public function getData(): ?Cart {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class CreateCartResponseSchema implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreateCartResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Cart::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class CreateCartResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param CreateCartResponseSchemaData|null $value Value to set for the data property.
+     * @param Cart|null $value Value to set for the data property.
     */
-    public function setData(?CreateCartResponseSchemaData $value): void {
+    public function setData(?Cart $value): void {
         $this->data = $value;
     }
 

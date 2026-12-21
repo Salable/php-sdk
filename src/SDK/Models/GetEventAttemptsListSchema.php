@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetEventAttemptsListSchema implements Parsable 
 {
     /**
-     * @var array<GetEventAttemptsListSchemaData>|null $data The data property
+     * @var array<EventAttempt>|null $data The data property
     */
     private ?array $data = null;
     
@@ -44,7 +44,7 @@ class GetEventAttemptsListSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetEventAttemptsListSchemaData>|null
+     * @return array<EventAttempt>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -57,7 +57,7 @@ class GetEventAttemptsListSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetEventAttemptsListSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([EventAttempt::class, 'createFromDiscriminatorValue'])),
             'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
             'nextCursor' => fn(ParseNode $n) => $o->setNextCursor($n->getStringValue()),
             'previousCursor' => fn(ParseNode $n) => $o->setPreviousCursor($n->getStringValue()),
@@ -111,7 +111,7 @@ class GetEventAttemptsListSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetEventAttemptsListSchemaData>|null $value Value to set for the data property.
+     * @param array<EventAttempt>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

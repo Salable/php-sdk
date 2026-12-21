@@ -2,42 +2,21 @@
 
 namespace Salable\SDK\Models;
 
-use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class Price implements AdditionalDataHolder, Parsable 
+class Price implements Parsable 
 {
     /**
-     * @var bool|null $active The active property
+     * @var string|null $archivedAt The archivedAt property
     */
-    private ?bool $active = null;
+    private ?string $archivedAt = null;
     
     /**
-     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @var string|null $createdAt The createdAt property
     */
-    private ?array $additionalData = null;
-    
-    /**
-     * @var string|null $billing_scheme The billing_scheme property
-    */
-    private ?string $billing_scheme = null;
-    
-    /**
-     * @var int|null $created The created property
-    */
-    private ?int $created = null;
-    
-    /**
-     * @var string|null $currency The currency property
-    */
-    private ?string $currency = null;
-    
-    /**
-     * @var string|null $escapedObject The object property
-    */
-    private ?string $escapedObject = null;
+    private ?string $createdAt = null;
     
     /**
      * @var string|null $id The id property
@@ -45,57 +24,30 @@ class Price implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
-     * @var bool|null $livemode The livemode property
+     * @var int|null $intervalCount The intervalCount property
     */
-    private ?bool $livemode = null;
+    private ?int $intervalCount = null;
     
     /**
-     * @var PriceMetadata|null $metadata The metadata property
+     * @var string|null $lineItemId The lineItemId property
     */
-    private ?PriceMetadata $metadata = null;
+    private ?string $lineItemId = null;
     
     /**
-     * @var string|null $nickname The nickname property
+     * @var string|null $organisation The organisation property
     */
-    private ?string $nickname = null;
+    private ?string $organisation = null;
     
     /**
-     * @var string|null $product The product property
+     * @var string|null $stripePriceId The stripePriceId property
     */
-    private ?string $product = null;
+    private ?string $stripePriceId = null;
     
     /**
-     * @var Recurring|null $recurring The recurring property
+     * @var string|null $updatedAt The updatedAt property
     */
-    private ?Recurring $recurring = null;
+    private ?string $updatedAt = null;
     
-    /**
-     * @var string|null $tax_behavior The tax_behavior property
-    */
-    private ?string $tax_behavior = null;
-    
-    /**
-     * @var string|null $type The type property
-    */
-    private ?string $type = null;
-    
-    /**
-     * @var int|null $unit_amount The unit_amount property
-    */
-    private ?int $unit_amount = null;
-    
-    /**
-     * @var string|null $unit_amount_decimal The unit_amount_decimal property
-    */
-    private ?string $unit_amount_decimal = null;
-    
-    /**
-     * Instantiates a new Price and sets the default values.
-    */
-    public function __construct() {
-        $this->setAdditionalData([]);
-    }
-
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
@@ -106,51 +58,19 @@ class Price implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the active property value. The active property
-     * @return bool|null
-    */
-    public function getActive(): ?bool {
-        return $this->active;
-    }
-
-    /**
-     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     * @return array<string, mixed>|null
-    */
-    public function getAdditionalData(): ?array {
-        return $this->additionalData;
-    }
-
-    /**
-     * Gets the billing_scheme property value. The billing_scheme property
+     * Gets the archivedAt property value. The archivedAt property
      * @return string|null
     */
-    public function getBillingScheme(): ?string {
-        return $this->billing_scheme;
+    public function getArchivedAt(): ?string {
+        return $this->archivedAt;
     }
 
     /**
-     * Gets the created property value. The created property
-     * @return int|null
-    */
-    public function getCreated(): ?int {
-        return $this->created;
-    }
-
-    /**
-     * Gets the currency property value. The currency property
+     * Gets the createdAt property value. The createdAt property
      * @return string|null
     */
-    public function getCurrency(): ?string {
-        return $this->currency;
-    }
-
-    /**
-     * Gets the object property value. The object property
-     * @return string|null
-    */
-    public function getEscapedObject(): ?string {
-        return $this->escapedObject;
+    public function getCreatedAt(): ?string {
+        return $this->createdAt;
     }
 
     /**
@@ -160,21 +80,14 @@ class Price implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'active' => fn(ParseNode $n) => $o->setActive($n->getBooleanValue()),
-            'billing_scheme' => fn(ParseNode $n) => $o->setBillingScheme($n->getStringValue()),
-            'created' => fn(ParseNode $n) => $o->setCreated($n->getIntegerValue()),
-            'currency' => fn(ParseNode $n) => $o->setCurrency($n->getStringValue()),
-            'object' => fn(ParseNode $n) => $o->setEscapedObject($n->getStringValue()),
+            'archivedAt' => fn(ParseNode $n) => $o->setArchivedAt($n->getStringValue()),
+            'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'livemode' => fn(ParseNode $n) => $o->setLivemode($n->getBooleanValue()),
-            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([PriceMetadata::class, 'createFromDiscriminatorValue'])),
-            'nickname' => fn(ParseNode $n) => $o->setNickname($n->getStringValue()),
-            'product' => fn(ParseNode $n) => $o->setProduct($n->getStringValue()),
-            'recurring' => fn(ParseNode $n) => $o->setRecurring($n->getObjectValue([Recurring::class, 'createFromDiscriminatorValue'])),
-            'tax_behavior' => fn(ParseNode $n) => $o->setTaxBehavior($n->getStringValue()),
-            'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
-            'unit_amount' => fn(ParseNode $n) => $o->setUnitAmount($n->getIntegerValue()),
-            'unit_amount_decimal' => fn(ParseNode $n) => $o->setUnitAmountDecimal($n->getStringValue()),
+            'intervalCount' => fn(ParseNode $n) => $o->setIntervalCount($n->getIntegerValue()),
+            'lineItemId' => fn(ParseNode $n) => $o->setLineItemId($n->getStringValue()),
+            'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
+            'stripePriceId' => fn(ParseNode $n) => $o->setStripePriceId($n->getStringValue()),
+            'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
     }
 
@@ -187,75 +100,43 @@ class Price implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the livemode property value. The livemode property
-     * @return bool|null
-    */
-    public function getLivemode(): ?bool {
-        return $this->livemode;
-    }
-
-    /**
-     * Gets the metadata property value. The metadata property
-     * @return PriceMetadata|null
-    */
-    public function getMetadata(): ?PriceMetadata {
-        return $this->metadata;
-    }
-
-    /**
-     * Gets the nickname property value. The nickname property
-     * @return string|null
-    */
-    public function getNickname(): ?string {
-        return $this->nickname;
-    }
-
-    /**
-     * Gets the product property value. The product property
-     * @return string|null
-    */
-    public function getProduct(): ?string {
-        return $this->product;
-    }
-
-    /**
-     * Gets the recurring property value. The recurring property
-     * @return Recurring|null
-    */
-    public function getRecurring(): ?Recurring {
-        return $this->recurring;
-    }
-
-    /**
-     * Gets the tax_behavior property value. The tax_behavior property
-     * @return string|null
-    */
-    public function getTaxBehavior(): ?string {
-        return $this->tax_behavior;
-    }
-
-    /**
-     * Gets the type property value. The type property
-     * @return string|null
-    */
-    public function getType(): ?string {
-        return $this->type;
-    }
-
-    /**
-     * Gets the unit_amount property value. The unit_amount property
+     * Gets the intervalCount property value. The intervalCount property
      * @return int|null
     */
-    public function getUnitAmount(): ?int {
-        return $this->unit_amount;
+    public function getIntervalCount(): ?int {
+        return $this->intervalCount;
     }
 
     /**
-     * Gets the unit_amount_decimal property value. The unit_amount_decimal property
+     * Gets the lineItemId property value. The lineItemId property
      * @return string|null
     */
-    public function getUnitAmountDecimal(): ?string {
-        return $this->unit_amount_decimal;
+    public function getLineItemId(): ?string {
+        return $this->lineItemId;
+    }
+
+    /**
+     * Gets the organisation property value. The organisation property
+     * @return string|null
+    */
+    public function getOrganisation(): ?string {
+        return $this->organisation;
+    }
+
+    /**
+     * Gets the stripePriceId property value. The stripePriceId property
+     * @return string|null
+    */
+    public function getStripePriceId(): ?string {
+        return $this->stripePriceId;
+    }
+
+    /**
+     * Gets the updatedAt property value. The updatedAt property
+     * @return string|null
+    */
+    public function getUpdatedAt(): ?string {
+        return $this->updatedAt;
     }
 
     /**
@@ -263,70 +144,30 @@ class Price implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeBooleanValue('active', $this->getActive());
-        $writer->writeStringValue('billing_scheme', $this->getBillingScheme());
-        $writer->writeIntegerValue('created', $this->getCreated());
-        $writer->writeStringValue('currency', $this->getCurrency());
-        $writer->writeStringValue('object', $this->getEscapedObject());
+        $writer->writeStringValue('archivedAt', $this->getArchivedAt());
+        $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeBooleanValue('livemode', $this->getLivemode());
-        $writer->writeObjectValue('metadata', $this->getMetadata());
-        $writer->writeStringValue('nickname', $this->getNickname());
-        $writer->writeStringValue('product', $this->getProduct());
-        $writer->writeObjectValue('recurring', $this->getRecurring());
-        $writer->writeStringValue('tax_behavior', $this->getTaxBehavior());
-        $writer->writeStringValue('type', $this->getType());
-        $writer->writeIntegerValue('unit_amount', $this->getUnitAmount());
-        $writer->writeStringValue('unit_amount_decimal', $this->getUnitAmountDecimal());
-        $writer->writeAdditionalData($this->getAdditionalData());
+        $writer->writeIntegerValue('intervalCount', $this->getIntervalCount());
+        $writer->writeStringValue('lineItemId', $this->getLineItemId());
+        $writer->writeStringValue('organisation', $this->getOrganisation());
+        $writer->writeStringValue('stripePriceId', $this->getStripePriceId());
+        $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
     }
 
     /**
-     * Sets the active property value. The active property
-     * @param bool|null $value Value to set for the active property.
+     * Sets the archivedAt property value. The archivedAt property
+     * @param string|null $value Value to set for the archivedAt property.
     */
-    public function setActive(?bool $value): void {
-        $this->active = $value;
+    public function setArchivedAt(?string $value): void {
+        $this->archivedAt = $value;
     }
 
     /**
-     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     * @param array<string,mixed> $value Value to set for the AdditionalData property.
+     * Sets the createdAt property value. The createdAt property
+     * @param string|null $value Value to set for the createdAt property.
     */
-    public function setAdditionalData(?array $value): void {
-        $this->additionalData = $value;
-    }
-
-    /**
-     * Sets the billing_scheme property value. The billing_scheme property
-     * @param string|null $value Value to set for the billing_scheme property.
-    */
-    public function setBillingScheme(?string $value): void {
-        $this->billing_scheme = $value;
-    }
-
-    /**
-     * Sets the created property value. The created property
-     * @param int|null $value Value to set for the created property.
-    */
-    public function setCreated(?int $value): void {
-        $this->created = $value;
-    }
-
-    /**
-     * Sets the currency property value. The currency property
-     * @param string|null $value Value to set for the currency property.
-    */
-    public function setCurrency(?string $value): void {
-        $this->currency = $value;
-    }
-
-    /**
-     * Sets the object property value. The object property
-     * @param string|null $value Value to set for the object property.
-    */
-    public function setEscapedObject(?string $value): void {
-        $this->escapedObject = $value;
+    public function setCreatedAt(?string $value): void {
+        $this->createdAt = $value;
     }
 
     /**
@@ -338,75 +179,43 @@ class Price implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the livemode property value. The livemode property
-     * @param bool|null $value Value to set for the livemode property.
+     * Sets the intervalCount property value. The intervalCount property
+     * @param int|null $value Value to set for the intervalCount property.
     */
-    public function setLivemode(?bool $value): void {
-        $this->livemode = $value;
+    public function setIntervalCount(?int $value): void {
+        $this->intervalCount = $value;
     }
 
     /**
-     * Sets the metadata property value. The metadata property
-     * @param PriceMetadata|null $value Value to set for the metadata property.
+     * Sets the lineItemId property value. The lineItemId property
+     * @param string|null $value Value to set for the lineItemId property.
     */
-    public function setMetadata(?PriceMetadata $value): void {
-        $this->metadata = $value;
+    public function setLineItemId(?string $value): void {
+        $this->lineItemId = $value;
     }
 
     /**
-     * Sets the nickname property value. The nickname property
-     * @param string|null $value Value to set for the nickname property.
+     * Sets the organisation property value. The organisation property
+     * @param string|null $value Value to set for the organisation property.
     */
-    public function setNickname(?string $value): void {
-        $this->nickname = $value;
+    public function setOrganisation(?string $value): void {
+        $this->organisation = $value;
     }
 
     /**
-     * Sets the product property value. The product property
-     * @param string|null $value Value to set for the product property.
+     * Sets the stripePriceId property value. The stripePriceId property
+     * @param string|null $value Value to set for the stripePriceId property.
     */
-    public function setProduct(?string $value): void {
-        $this->product = $value;
+    public function setStripePriceId(?string $value): void {
+        $this->stripePriceId = $value;
     }
 
     /**
-     * Sets the recurring property value. The recurring property
-     * @param Recurring|null $value Value to set for the recurring property.
+     * Sets the updatedAt property value. The updatedAt property
+     * @param string|null $value Value to set for the updatedAt property.
     */
-    public function setRecurring(?Recurring $value): void {
-        $this->recurring = $value;
-    }
-
-    /**
-     * Sets the tax_behavior property value. The tax_behavior property
-     * @param string|null $value Value to set for the tax_behavior property.
-    */
-    public function setTaxBehavior(?string $value): void {
-        $this->tax_behavior = $value;
-    }
-
-    /**
-     * Sets the type property value. The type property
-     * @param string|null $value Value to set for the type property.
-    */
-    public function setType(?string $value): void {
-        $this->type = $value;
-    }
-
-    /**
-     * Sets the unit_amount property value. The unit_amount property
-     * @param int|null $value Value to set for the unit_amount property.
-    */
-    public function setUnitAmount(?int $value): void {
-        $this->unit_amount = $value;
-    }
-
-    /**
-     * Sets the unit_amount_decimal property value. The unit_amount_decimal property
-     * @param string|null $value Value to set for the unit_amount_decimal property.
-    */
-    public function setUnitAmountDecimal(?string $value): void {
-        $this->unit_amount_decimal = $value;
+    public function setUpdatedAt(?string $value): void {
+        $this->updatedAt = $value;
     }
 
 }

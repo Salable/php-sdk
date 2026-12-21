@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CreatePaymentIntegrationResponseSchema implements Parsable 
 {
     /**
-     * @var CreatePaymentIntegrationResponseSchemaData|null $data The data property
+     * @var PaymentIntegration|null $data The data property
     */
-    private ?CreatePaymentIntegrationResponseSchemaData $data = null;
+    private ?PaymentIntegration $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class CreatePaymentIntegrationResponseSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return CreatePaymentIntegrationResponseSchemaData|null
+     * @return PaymentIntegration|null
     */
-    public function getData(): ?CreatePaymentIntegrationResponseSchemaData {
+    public function getData(): ?PaymentIntegration {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class CreatePaymentIntegrationResponseSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreatePaymentIntegrationResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([PaymentIntegration::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class CreatePaymentIntegrationResponseSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param CreatePaymentIntegrationResponseSchemaData|null $value Value to set for the data property.
+     * @param PaymentIntegration|null $value Value to set for the data property.
     */
-    public function setData(?CreatePaymentIntegrationResponseSchemaData $value): void {
+    public function setData(?PaymentIntegration $value): void {
         $this->data = $value;
     }
 

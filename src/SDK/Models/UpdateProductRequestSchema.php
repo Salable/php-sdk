@@ -19,9 +19,9 @@ class UpdateProductRequestSchema implements Parsable
     private ?string $name = null;
     
     /**
-     * @var UpdateProductRequestSchemaSettings|null $settings Product settings to update.
+     * @var UpdateProductSettings|null $settings Product settings to update.
     */
-    private ?UpdateProductRequestSchemaSettings $settings = null;
+    private ?UpdateProductSettings $settings = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -41,7 +41,7 @@ class UpdateProductRequestSchema implements Parsable
         return  [
             'isActive' => fn(ParseNode $n) => $o->setIsActive($n->getBooleanValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
-            'settings' => fn(ParseNode $n) => $o->setSettings($n->getObjectValue([UpdateProductRequestSchemaSettings::class, 'createFromDiscriminatorValue'])),
+            'settings' => fn(ParseNode $n) => $o->setSettings($n->getObjectValue([UpdateProductSettings::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -63,9 +63,9 @@ class UpdateProductRequestSchema implements Parsable
 
     /**
      * Gets the settings property value. Product settings to update.
-     * @return UpdateProductRequestSchemaSettings|null
+     * @return UpdateProductSettings|null
     */
-    public function getSettings(): ?UpdateProductRequestSchemaSettings {
+    public function getSettings(): ?UpdateProductSettings {
         return $this->settings;
     }
 
@@ -97,9 +97,9 @@ class UpdateProductRequestSchema implements Parsable
 
     /**
      * Sets the settings property value. Product settings to update.
-     * @param UpdateProductRequestSchemaSettings|null $value Value to set for the settings property.
+     * @param UpdateProductSettings|null $value Value to set for the settings property.
     */
-    public function setSettings(?UpdateProductRequestSchemaSettings $value): void {
+    public function setSettings(?UpdateProductSettings $value): void {
         $this->settings = $value;
     }
 

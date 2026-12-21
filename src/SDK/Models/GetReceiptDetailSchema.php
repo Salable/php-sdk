@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetReceiptDetailSchema implements Parsable 
 {
     /**
-     * @var GetReceiptDetailSchemaData|null $data The data property
+     * @var ReceiptExpanded|null $data The data property
     */
-    private ?GetReceiptDetailSchemaData $data = null;
+    private ?ReceiptExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetReceiptDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetReceiptDetailSchemaData|null
+     * @return ReceiptExpanded|null
     */
-    public function getData(): ?GetReceiptDetailSchemaData {
+    public function getData(): ?ReceiptExpanded {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetReceiptDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetReceiptDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([ReceiptExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetReceiptDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetReceiptDetailSchemaData|null $value Value to set for the data property.
+     * @param ReceiptExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetReceiptDetailSchemaData $value): void {
+    public function setData(?ReceiptExpanded $value): void {
         $this->data = $value;
     }
 

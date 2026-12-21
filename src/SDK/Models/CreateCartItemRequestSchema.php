@@ -19,9 +19,9 @@ class CreateCartItemRequestSchema implements Parsable
     private ?string $grantee = null;
     
     /**
-     * @var CreateCartItemRequestSchema_interval|null $interval The billing interval for this cart item. One of `day`, `week`, `month`, `year`. If the cart already has an interval set, this value must match it.
+     * @var BillingInterval|null $interval The billing interval for this cart item. One of `day`, `week`, `month`, `year`. If the cart already has an interval set, this value must match it.
     */
-    private ?CreateCartItemRequestSchema_interval $interval = null;
+    private ?BillingInterval $interval = null;
     
     /**
      * @var float|null $intervalCount The number of intervals between billing cycles. If the cart already has an interval count set, this value must match it.
@@ -29,9 +29,9 @@ class CreateCartItemRequestSchema implements Parsable
     private ?float $intervalCount = null;
     
     /**
-     * @var CreateCartItemRequestSchemaMetadata2|null $metadata Optional per-line-item configuration, keyed by line item slug. Use this to set the quantity for per-seat line items. Not applicable to metered line items or per-seat line items with a flat-rate billing scheme.
+     * @var CartItemMetadata|null $metadata Optional per-line-item configuration, keyed by line item slug. Use this to set the quantity for per-seat line items. Not applicable to metered line items or per-seat line items with a flat-rate billing scheme.
     */
-    private ?CreateCartItemRequestSchemaMetadata2 $metadata = null;
+    private ?CartItemMetadata $metadata = null;
     
     /**
      * @var string|null $planId The ID of the plan to add to the cart. Each plan can only appear once per cart.
@@ -64,9 +64,9 @@ class CreateCartItemRequestSchema implements Parsable
         return  [
             'cartId' => fn(ParseNode $n) => $o->setCartId($n->getStringValue()),
             'grantee' => fn(ParseNode $n) => $o->setGrantee($n->getStringValue()),
-            'interval' => fn(ParseNode $n) => $o->setInterval($n->getObjectValue([CreateCartItemRequestSchema_interval::class, 'createFromDiscriminatorValue'])),
+            'interval' => fn(ParseNode $n) => $o->setInterval($n->getEnumValue(BillingInterval::class)),
             'intervalCount' => fn(ParseNode $n) => $o->setIntervalCount($n->getFloatValue()),
-            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([CreateCartItemRequestSchemaMetadata2::class, 'createFromDiscriminatorValue'])),
+            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([CartItemMetadata::class, 'createFromDiscriminatorValue'])),
             'planId' => fn(ParseNode $n) => $o->setPlanId($n->getStringValue()),
         ];
     }
@@ -81,9 +81,9 @@ class CreateCartItemRequestSchema implements Parsable
 
     /**
      * Gets the interval property value. The billing interval for this cart item. One of `day`, `week`, `month`, `year`. If the cart already has an interval set, this value must match it.
-     * @return CreateCartItemRequestSchema_interval|null
+     * @return BillingInterval|null
     */
-    public function getInterval(): ?CreateCartItemRequestSchema_interval {
+    public function getInterval(): ?BillingInterval {
         return $this->interval;
     }
 
@@ -97,9 +97,9 @@ class CreateCartItemRequestSchema implements Parsable
 
     /**
      * Gets the metadata property value. Optional per-line-item configuration, keyed by line item slug. Use this to set the quantity for per-seat line items. Not applicable to metered line items or per-seat line items with a flat-rate billing scheme.
-     * @return CreateCartItemRequestSchemaMetadata2|null
+     * @return CartItemMetadata|null
     */
-    public function getMetadata(): ?CreateCartItemRequestSchemaMetadata2 {
+    public function getMetadata(): ?CartItemMetadata {
         return $this->metadata;
     }
 
@@ -118,7 +118,7 @@ class CreateCartItemRequestSchema implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('cartId', $this->getCartId());
         $writer->writeStringValue('grantee', $this->getGrantee());
-        $writer->writeObjectValue('interval', $this->getInterval());
+        $writer->writeEnumValue('interval', $this->getInterval());
         $writer->writeFloatValue('intervalCount', $this->getIntervalCount());
         $writer->writeObjectValue('metadata', $this->getMetadata());
         $writer->writeStringValue('planId', $this->getPlanId());
@@ -142,9 +142,9 @@ class CreateCartItemRequestSchema implements Parsable
 
     /**
      * Sets the interval property value. The billing interval for this cart item. One of `day`, `week`, `month`, `year`. If the cart already has an interval set, this value must match it.
-     * @param CreateCartItemRequestSchema_interval|null $value Value to set for the interval property.
+     * @param BillingInterval|null $value Value to set for the interval property.
     */
-    public function setInterval(?CreateCartItemRequestSchema_interval $value): void {
+    public function setInterval(?BillingInterval $value): void {
         $this->interval = $value;
     }
 
@@ -158,9 +158,9 @@ class CreateCartItemRequestSchema implements Parsable
 
     /**
      * Sets the metadata property value. Optional per-line-item configuration, keyed by line item slug. Use this to set the quantity for per-seat line items. Not applicable to metered line items or per-seat line items with a flat-rate billing scheme.
-     * @param CreateCartItemRequestSchemaMetadata2|null $value Value to set for the metadata property.
+     * @param CartItemMetadata|null $value Value to set for the metadata property.
     */
-    public function setMetadata(?CreateCartItemRequestSchemaMetadata2 $value): void {
+    public function setMetadata(?CartItemMetadata $value): void {
         $this->metadata = $value;
     }
 

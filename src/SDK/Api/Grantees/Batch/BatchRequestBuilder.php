@@ -8,8 +8,8 @@ use Microsoft\Kiota\Abstractions\BaseRequestBuilder;
 use Microsoft\Kiota\Abstractions\HttpMethod;
 use Microsoft\Kiota\Abstractions\RequestAdapter;
 use Microsoft\Kiota\Abstractions\RequestInformation;
-use Salable\SDK\Models\BatchCreateGranteesRequestSchema2;
 use Salable\SDK\Models\BatchCreateGranteesResponseSchema;
+use Salable\SDK\Models\BatchGranteeInput;
 use Salable\SDK\Models\ErrorResponseBody;
 
 /**
@@ -33,7 +33,7 @@ class BatchRequestBuilder extends BaseRequestBuilder
 
     /**
      * Creates up to 500 grantees in a single request. Duplicate granteeIds in the request, grantees that already exist in the organisation, and grantees created concurrently are skipped. For repeated request entries, the first occurrence is used for creation.
-     * @param array<BatchCreateGranteesRequestSchema2> $body The request body
+     * @param array<BatchGranteeInput> $body The request body
      * @param BatchRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return Promise<BatchCreateGranteesResponseSchema|null>
      * @throws Exception
@@ -54,7 +54,7 @@ class BatchRequestBuilder extends BaseRequestBuilder
 
     /**
      * Creates up to 500 grantees in a single request. Duplicate granteeIds in the request, grantees that already exist in the organisation, and grantees created concurrently are skipped. For repeated request entries, the first occurrence is used for creation.
-     * @param array<BatchCreateGranteesRequestSchema2> $body The request body
+     * @param array<BatchGranteeInput> $body The request body
      * @param BatchRequestBuilderPostRequestConfiguration|null $requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return RequestInformation
     */

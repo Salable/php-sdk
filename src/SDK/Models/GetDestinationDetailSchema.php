@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetDestinationDetailSchema implements Parsable 
 {
     /**
-     * @var GetDestinationDetailSchemaData|null $data The data property
+     * @var DestinationExpanded|null $data The data property
     */
-    private ?GetDestinationDetailSchemaData $data = null;
+    private ?DestinationExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetDestinationDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetDestinationDetailSchemaData|null
+     * @return DestinationExpanded|null
     */
-    public function getData(): ?GetDestinationDetailSchemaData {
+    public function getData(): ?DestinationExpanded {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetDestinationDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetDestinationDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([DestinationExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetDestinationDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetDestinationDetailSchemaData|null $value Value to set for the data property.
+     * @param DestinationExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetDestinationDetailSchemaData $value): void {
+    public function setData(?DestinationExpanded $value): void {
         $this->data = $value;
     }
 

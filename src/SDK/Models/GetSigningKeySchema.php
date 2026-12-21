@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetSigningKeySchema implements Parsable 
 {
     /**
-     * @var GetSigningKeySchemaData|null $data The data property
+     * @var SigningKey|null $data The data property
     */
-    private ?GetSigningKeySchemaData $data = null;
+    private ?SigningKey $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetSigningKeySchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetSigningKeySchemaData|null
+     * @return SigningKey|null
     */
-    public function getData(): ?GetSigningKeySchemaData {
+    public function getData(): ?SigningKey {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetSigningKeySchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetSigningKeySchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([SigningKey::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetSigningKeySchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetSigningKeySchemaData|null $value Value to set for the data property.
+     * @param SigningKey|null $value Value to set for the data property.
     */
-    public function setData(?GetSigningKeySchemaData $value): void {
+    public function setData(?SigningKey $value): void {
         $this->data = $value;
     }
 

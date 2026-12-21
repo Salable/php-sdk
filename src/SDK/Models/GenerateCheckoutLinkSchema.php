@@ -15,9 +15,9 @@ class GenerateCheckoutLinkSchema implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var GenerateCheckoutLinkSchemaData|null $data The data property
+     * @var CheckoutLink|null $data The data property
     */
-    private ?GenerateCheckoutLinkSchemaData $data = null;
+    private ?CheckoutLink $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class GenerateCheckoutLinkSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GenerateCheckoutLinkSchemaData|null
+     * @return CheckoutLink|null
     */
-    public function getData(): ?GenerateCheckoutLinkSchemaData {
+    public function getData(): ?CheckoutLink {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class GenerateCheckoutLinkSchema implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GenerateCheckoutLinkSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CheckoutLink::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class GenerateCheckoutLinkSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GenerateCheckoutLinkSchemaData|null $value Value to set for the data property.
+     * @param CheckoutLink|null $value Value to set for the data property.
     */
-    public function setData(?GenerateCheckoutLinkSchemaData $value): void {
+    public function setData(?CheckoutLink $value): void {
         $this->data = $value;
     }
 

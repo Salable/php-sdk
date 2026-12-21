@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetReceiptListSchema implements Parsable 
 {
     /**
-     * @var array<GetReceiptListSchemaData>|null $data The data property
+     * @var array<ReceiptWithOwner>|null $data The data property
     */
     private ?array $data = null;
     
@@ -44,7 +44,7 @@ class GetReceiptListSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetReceiptListSchemaData>|null
+     * @return array<ReceiptWithOwner>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -57,7 +57,7 @@ class GetReceiptListSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetReceiptListSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([ReceiptWithOwner::class, 'createFromDiscriminatorValue'])),
             'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
             'nextCursor' => fn(ParseNode $n) => $o->setNextCursor($n->getStringValue()),
             'previousCursor' => fn(ParseNode $n) => $o->setPreviousCursor($n->getStringValue()),
@@ -111,7 +111,7 @@ class GetReceiptListSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetReceiptListSchemaData>|null $value Value to set for the data property.
+     * @param array<ReceiptWithOwner>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

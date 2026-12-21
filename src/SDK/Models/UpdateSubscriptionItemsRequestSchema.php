@@ -14,9 +14,9 @@ class UpdateSubscriptionItemsRequestSchema implements Parsable
     private ?array $items = null;
     
     /**
-     * @var UpdateSubscriptionItemsRequestSchema_proration|null $proration Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
+     * @var Proration|null $proration Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
     */
-    private ?UpdateSubscriptionItemsRequestSchema_proration $proration = null;
+    private ?Proration $proration = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -35,7 +35,7 @@ class UpdateSubscriptionItemsRequestSchema implements Parsable
         $o = $this;
         return  [
             'items' => fn(ParseNode $n) => $o->setItems($n->getCollectionOfObjectValues([UpdateSubscriptionItemsRequestSchema_items::class, 'createFromDiscriminatorValue'])),
-            'proration' => fn(ParseNode $n) => $o->setProration($n->getEnumValue(UpdateSubscriptionItemsRequestSchema_proration::class)),
+            'proration' => fn(ParseNode $n) => $o->setProration($n->getEnumValue(Proration::class)),
         ];
     }
 
@@ -49,9 +49,9 @@ class UpdateSubscriptionItemsRequestSchema implements Parsable
 
     /**
      * Gets the proration property value. Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
-     * @return UpdateSubscriptionItemsRequestSchema_proration|null
+     * @return Proration|null
     */
-    public function getProration(): ?UpdateSubscriptionItemsRequestSchema_proration {
+    public function getProration(): ?Proration {
         return $this->proration;
     }
 
@@ -74,9 +74,9 @@ class UpdateSubscriptionItemsRequestSchema implements Parsable
 
     /**
      * Sets the proration property value. Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
-     * @param UpdateSubscriptionItemsRequestSchema_proration|null $value Value to set for the proration property.
+     * @param Proration|null $value Value to set for the proration property.
     */
-    public function setProration(?UpdateSubscriptionItemsRequestSchema_proration $value): void {
+    public function setProration(?Proration $value): void {
         $this->proration = $value;
     }
 

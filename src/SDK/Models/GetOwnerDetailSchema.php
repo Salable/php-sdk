@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetOwnerDetailSchema implements Parsable 
 {
     /**
-     * @var GetOwnerDetailSchemaData|null $data The data property
+     * @var OwnerExpanded|null $data The data property
     */
-    private ?GetOwnerDetailSchemaData $data = null;
+    private ?OwnerExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetOwnerDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetOwnerDetailSchemaData|null
+     * @return OwnerExpanded|null
     */
-    public function getData(): ?GetOwnerDetailSchemaData {
+    public function getData(): ?OwnerExpanded {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetOwnerDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetOwnerDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([OwnerExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetOwnerDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetOwnerDetailSchemaData|null $value Value to set for the data property.
+     * @param OwnerExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetOwnerDetailSchemaData $value): void {
+    public function setData(?OwnerExpanded $value): void {
         $this->data = $value;
     }
 

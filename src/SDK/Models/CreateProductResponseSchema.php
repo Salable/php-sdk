@@ -15,9 +15,9 @@ class CreateProductResponseSchema implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var Data|null $data The data property
+     * @var Product|null $data The data property
     */
-    private ?Data $data = null;
+    private ?Product $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class CreateProductResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return Data|null
+     * @return Product|null
     */
-    public function getData(): ?Data {
+    public function getData(): ?Product {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class CreateProductResponseSchema implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Data::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Product::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class CreateProductResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param Data|null $value Value to set for the data property.
+     * @param Product|null $value Value to set for the data property.
     */
-    public function setData(?Data $value): void {
+    public function setData(?Product $value): void {
         $this->data = $value;
     }
 

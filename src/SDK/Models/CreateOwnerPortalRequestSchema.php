@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CreateOwnerPortalRequestSchema implements Parsable 
 {
     /**
-     * @var CreateOwnerPortalRequestSchemaFeatures|null $features The portal features to enable for this session.
+     * @var OwnerPortalFeatures|null $features The portal features to enable for this session.
     */
-    private ?CreateOwnerPortalRequestSchemaFeatures $features = null;
+    private ?OwnerPortalFeatures $features = null;
     
     /**
      * @var string|null $returnUrl The URL to redirect customers to after they have finished managing their subscription in the portal.
@@ -29,9 +29,9 @@ class CreateOwnerPortalRequestSchema implements Parsable
 
     /**
      * Gets the features property value. The portal features to enable for this session.
-     * @return CreateOwnerPortalRequestSchemaFeatures|null
+     * @return OwnerPortalFeatures|null
     */
-    public function getFeatures(): ?CreateOwnerPortalRequestSchemaFeatures {
+    public function getFeatures(): ?OwnerPortalFeatures {
         return $this->features;
     }
 
@@ -42,7 +42,7 @@ class CreateOwnerPortalRequestSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'features' => fn(ParseNode $n) => $o->setFeatures($n->getObjectValue([CreateOwnerPortalRequestSchemaFeatures::class, 'createFromDiscriminatorValue'])),
+            'features' => fn(ParseNode $n) => $o->setFeatures($n->getObjectValue([OwnerPortalFeatures::class, 'createFromDiscriminatorValue'])),
             'returnUrl' => fn(ParseNode $n) => $o->setReturnUrl($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class CreateOwnerPortalRequestSchema implements Parsable
 
     /**
      * Sets the features property value. The portal features to enable for this session.
-     * @param CreateOwnerPortalRequestSchemaFeatures|null $value Value to set for the features property.
+     * @param OwnerPortalFeatures|null $value Value to set for the features property.
     */
-    public function setFeatures(?CreateOwnerPortalRequestSchemaFeatures $value): void {
+    public function setFeatures(?OwnerPortalFeatures $value): void {
         $this->features = $value;
     }
 

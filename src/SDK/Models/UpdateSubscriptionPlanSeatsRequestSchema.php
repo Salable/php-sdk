@@ -15,9 +15,9 @@ class UpdateSubscriptionPlanSeatsRequestSchema implements AdditionalDataHolder, 
     private ?array $additionalData = null;
     
     /**
-     * @var UpdateSubscriptionPlanSeatsRequestSchema_proration|null $proration Controls how Stripe handles proration when the seat quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
+     * @var Proration|null $proration Controls how Stripe handles proration when the seat quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
     */
-    private ?UpdateSubscriptionPlanSeatsRequestSchema_proration $proration = null;
+    private ?Proration $proration = null;
     
     /**
      * @var float|null $quantity The new seat quantity. Must be within the line item's minimum and maximum allowed quantities, and cannot be less than the number of current grantees on the group.
@@ -55,16 +55,16 @@ class UpdateSubscriptionPlanSeatsRequestSchema implements AdditionalDataHolder, 
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'proration' => fn(ParseNode $n) => $o->setProration($n->getEnumValue(UpdateSubscriptionPlanSeatsRequestSchema_proration::class)),
+            'proration' => fn(ParseNode $n) => $o->setProration($n->getEnumValue(Proration::class)),
             'quantity' => fn(ParseNode $n) => $o->setQuantity($n->getFloatValue()),
         ];
     }
 
     /**
      * Gets the proration property value. Controls how Stripe handles proration when the seat quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-     * @return UpdateSubscriptionPlanSeatsRequestSchema_proration|null
+     * @return Proration|null
     */
-    public function getProration(): ?UpdateSubscriptionPlanSeatsRequestSchema_proration {
+    public function getProration(): ?Proration {
         return $this->proration;
     }
 
@@ -96,9 +96,9 @@ class UpdateSubscriptionPlanSeatsRequestSchema implements AdditionalDataHolder, 
 
     /**
      * Sets the proration property value. Controls how Stripe handles proration when the seat quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-     * @param UpdateSubscriptionPlanSeatsRequestSchema_proration|null $value Value to set for the proration property.
+     * @param Proration|null $value Value to set for the proration property.
     */
-    public function setProration(?UpdateSubscriptionPlanSeatsRequestSchema_proration $value): void {
+    public function setProration(?Proration $value): void {
         $this->proration = $value;
     }
 

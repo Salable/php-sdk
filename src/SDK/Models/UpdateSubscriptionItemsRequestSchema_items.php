@@ -9,24 +9,24 @@ use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
 /**
- * Composed type wrapper for classes UpdateSubscriptionItemsRequestSchemaAdd, UpdateSubscriptionItemsRequestSchemaRemove, UpdateSubscriptionItemsRequestSchemaReplace
+ * Composed type wrapper for classes SubscriptionItemAdd, SubscriptionItemRemove, SubscriptionItemReplace
 */
 class UpdateSubscriptionItemsRequestSchema_items implements ComposedTypeWrapper, Parsable 
 {
     /**
-     * @var UpdateSubscriptionItemsRequestSchemaAdd|null $updateSubscriptionItemsRequestSchemaAdd Composed type representation for type UpdateSubscriptionItemsRequestSchemaAdd
+     * @var SubscriptionItemAdd|null $subscriptionItemAdd Composed type representation for type SubscriptionItemAdd
     */
-    private ?UpdateSubscriptionItemsRequestSchemaAdd $updateSubscriptionItemsRequestSchemaAdd = null;
+    private ?SubscriptionItemAdd $subscriptionItemAdd = null;
     
     /**
-     * @var UpdateSubscriptionItemsRequestSchemaRemove|null $updateSubscriptionItemsRequestSchemaRemove Composed type representation for type UpdateSubscriptionItemsRequestSchemaRemove
+     * @var SubscriptionItemRemove|null $subscriptionItemRemove Composed type representation for type SubscriptionItemRemove
     */
-    private ?UpdateSubscriptionItemsRequestSchemaRemove $updateSubscriptionItemsRequestSchemaRemove = null;
+    private ?SubscriptionItemRemove $subscriptionItemRemove = null;
     
     /**
-     * @var UpdateSubscriptionItemsRequestSchemaReplace|null $updateSubscriptionItemsRequestSchemaReplace Composed type representation for type UpdateSubscriptionItemsRequestSchemaReplace
+     * @var SubscriptionItemReplace|null $subscriptionItemReplace Composed type representation for type SubscriptionItemReplace
     */
-    private ?UpdateSubscriptionItemsRequestSchemaReplace $updateSubscriptionItemsRequestSchemaReplace = null;
+    private ?SubscriptionItemReplace $subscriptionItemReplace = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -35,9 +35,9 @@ class UpdateSubscriptionItemsRequestSchema_items implements ComposedTypeWrapper,
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): UpdateSubscriptionItemsRequestSchema_items {
         $result = new UpdateSubscriptionItemsRequestSchema_items();
-        $result->setUpdateSubscriptionItemsRequestSchemaAdd(new UpdateSubscriptionItemsRequestSchemaAdd());
-        $result->setUpdateSubscriptionItemsRequestSchemaRemove(new UpdateSubscriptionItemsRequestSchemaRemove());
-        $result->setUpdateSubscriptionItemsRequestSchemaReplace(new UpdateSubscriptionItemsRequestSchemaReplace());
+        $result->setSubscriptionItemAdd(new SubscriptionItemAdd());
+        $result->setSubscriptionItemRemove(new SubscriptionItemRemove());
+        $result->setSubscriptionItemReplace(new SubscriptionItemReplace());
         return $result;
     }
 
@@ -46,34 +46,34 @@ class UpdateSubscriptionItemsRequestSchema_items implements ComposedTypeWrapper,
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getUpdateSubscriptionItemsRequestSchemaAdd() !== null || $this->getUpdateSubscriptionItemsRequestSchemaRemove() !== null || $this->getUpdateSubscriptionItemsRequestSchemaReplace() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getUpdateSubscriptionItemsRequestSchemaAdd(), $this->getUpdateSubscriptionItemsRequestSchemaRemove(), $this->getUpdateSubscriptionItemsRequestSchemaReplace());
+        if ($this->getSubscriptionItemAdd() !== null || $this->getSubscriptionItemRemove() !== null || $this->getSubscriptionItemReplace() !== null) {
+            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getSubscriptionItemAdd(), $this->getSubscriptionItemRemove(), $this->getSubscriptionItemReplace());
         }
         return [];
     }
 
     /**
-     * Gets the UpdateSubscriptionItemsRequestSchemaAdd property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaAdd
-     * @return UpdateSubscriptionItemsRequestSchemaAdd|null
+     * Gets the SubscriptionItemAdd property value. Composed type representation for type SubscriptionItemAdd
+     * @return SubscriptionItemAdd|null
     */
-    public function getUpdateSubscriptionItemsRequestSchemaAdd(): ?UpdateSubscriptionItemsRequestSchemaAdd {
-        return $this->updateSubscriptionItemsRequestSchemaAdd;
+    public function getSubscriptionItemAdd(): ?SubscriptionItemAdd {
+        return $this->subscriptionItemAdd;
     }
 
     /**
-     * Gets the UpdateSubscriptionItemsRequestSchemaRemove property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaRemove
-     * @return UpdateSubscriptionItemsRequestSchemaRemove|null
+     * Gets the SubscriptionItemRemove property value. Composed type representation for type SubscriptionItemRemove
+     * @return SubscriptionItemRemove|null
     */
-    public function getUpdateSubscriptionItemsRequestSchemaRemove(): ?UpdateSubscriptionItemsRequestSchemaRemove {
-        return $this->updateSubscriptionItemsRequestSchemaRemove;
+    public function getSubscriptionItemRemove(): ?SubscriptionItemRemove {
+        return $this->subscriptionItemRemove;
     }
 
     /**
-     * Gets the UpdateSubscriptionItemsRequestSchemaReplace property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaReplace
-     * @return UpdateSubscriptionItemsRequestSchemaReplace|null
+     * Gets the SubscriptionItemReplace property value. Composed type representation for type SubscriptionItemReplace
+     * @return SubscriptionItemReplace|null
     */
-    public function getUpdateSubscriptionItemsRequestSchemaReplace(): ?UpdateSubscriptionItemsRequestSchemaReplace {
-        return $this->updateSubscriptionItemsRequestSchemaReplace;
+    public function getSubscriptionItemReplace(): ?SubscriptionItemReplace {
+        return $this->subscriptionItemReplace;
     }
 
     /**
@@ -81,31 +81,31 @@ class UpdateSubscriptionItemsRequestSchema_items implements ComposedTypeWrapper,
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getUpdateSubscriptionItemsRequestSchemaAdd(), $this->getUpdateSubscriptionItemsRequestSchemaRemove(), $this->getUpdateSubscriptionItemsRequestSchemaReplace());
+        $writer->writeObjectValue(null, $this->getSubscriptionItemAdd(), $this->getSubscriptionItemRemove(), $this->getSubscriptionItemReplace());
     }
 
     /**
-     * Sets the UpdateSubscriptionItemsRequestSchemaAdd property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaAdd
-     * @param UpdateSubscriptionItemsRequestSchemaAdd|null $value Value to set for the UpdateSubscriptionItemsRequestSchemaAdd property.
+     * Sets the SubscriptionItemAdd property value. Composed type representation for type SubscriptionItemAdd
+     * @param SubscriptionItemAdd|null $value Value to set for the SubscriptionItemAdd property.
     */
-    public function setUpdateSubscriptionItemsRequestSchemaAdd(?UpdateSubscriptionItemsRequestSchemaAdd $value): void {
-        $this->updateSubscriptionItemsRequestSchemaAdd = $value;
+    public function setSubscriptionItemAdd(?SubscriptionItemAdd $value): void {
+        $this->subscriptionItemAdd = $value;
     }
 
     /**
-     * Sets the UpdateSubscriptionItemsRequestSchemaRemove property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaRemove
-     * @param UpdateSubscriptionItemsRequestSchemaRemove|null $value Value to set for the UpdateSubscriptionItemsRequestSchemaRemove property.
+     * Sets the SubscriptionItemRemove property value. Composed type representation for type SubscriptionItemRemove
+     * @param SubscriptionItemRemove|null $value Value to set for the SubscriptionItemRemove property.
     */
-    public function setUpdateSubscriptionItemsRequestSchemaRemove(?UpdateSubscriptionItemsRequestSchemaRemove $value): void {
-        $this->updateSubscriptionItemsRequestSchemaRemove = $value;
+    public function setSubscriptionItemRemove(?SubscriptionItemRemove $value): void {
+        $this->subscriptionItemRemove = $value;
     }
 
     /**
-     * Sets the UpdateSubscriptionItemsRequestSchemaReplace property value. Composed type representation for type UpdateSubscriptionItemsRequestSchemaReplace
-     * @param UpdateSubscriptionItemsRequestSchemaReplace|null $value Value to set for the UpdateSubscriptionItemsRequestSchemaReplace property.
+     * Sets the SubscriptionItemReplace property value. Composed type representation for type SubscriptionItemReplace
+     * @param SubscriptionItemReplace|null $value Value to set for the SubscriptionItemReplace property.
     */
-    public function setUpdateSubscriptionItemsRequestSchemaReplace(?UpdateSubscriptionItemsRequestSchemaReplace $value): void {
-        $this->updateSubscriptionItemsRequestSchemaReplace = $value;
+    public function setSubscriptionItemReplace(?SubscriptionItemReplace $value): void {
+        $this->subscriptionItemReplace = $value;
     }
 
 }

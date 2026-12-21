@@ -15,9 +15,9 @@ class CreateGranteeResponseSchema implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var CreateGranteeResponseSchemaData|null $data The data property
+     * @var Grantee|null $data The data property
     */
-    private ?CreateGranteeResponseSchemaData $data = null;
+    private ?Grantee $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class CreateGranteeResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return CreateGranteeResponseSchemaData|null
+     * @return Grantee|null
     */
-    public function getData(): ?CreateGranteeResponseSchemaData {
+    public function getData(): ?Grantee {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class CreateGranteeResponseSchema implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreateGranteeResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Grantee::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class CreateGranteeResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param CreateGranteeResponseSchemaData|null $value Value to set for the data property.
+     * @param Grantee|null $value Value to set for the data property.
     */
-    public function setData(?CreateGranteeResponseSchemaData $value): void {
+    public function setData(?Grantee $value): void {
         $this->data = $value;
     }
 

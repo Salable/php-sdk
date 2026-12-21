@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetLineItemListSchema implements Parsable 
 {
     /**
-     * @var array<GetLineItemListSchemaData>|null $data The data property
+     * @var array<LineItem>|null $data The data property
     */
     private ?array $data = null;
     
@@ -44,7 +44,7 @@ class GetLineItemListSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetLineItemListSchemaData>|null
+     * @return array<LineItem>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -57,7 +57,7 @@ class GetLineItemListSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetLineItemListSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([LineItem::class, 'createFromDiscriminatorValue'])),
             'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
             'nextCursor' => fn(ParseNode $n) => $o->setNextCursor($n->getStringValue()),
             'previousCursor' => fn(ParseNode $n) => $o->setPreviousCursor($n->getStringValue()),
@@ -111,7 +111,7 @@ class GetLineItemListSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetLineItemListSchemaData>|null $value Value to set for the data property.
+     * @param array<LineItem>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

@@ -2,18 +2,12 @@
 
 namespace Salable\SDK\Models;
 
-use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class Plan implements AdditionalDataHolder, Parsable 
+class Plan implements Parsable 
 {
-    /**
-     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-    */
-    private ?array $additionalData = null;
-    
     /**
      * @var string|null $archivedAt The archivedAt property
     */
@@ -40,11 +34,6 @@ class Plan implements AdditionalDataHolder, Parsable
     private ?bool $isPerpetual = null;
     
     /**
-     * @var PlanLineItems|null $lineItems The lineItems property
-    */
-    private ?PlanLineItems $lineItems = null;
-    
-    /**
      * @var string|null $name The name property
     */
     private ?string $name = null;
@@ -55,19 +44,9 @@ class Plan implements AdditionalDataHolder, Parsable
     private ?string $organisation = null;
     
     /**
-     * @var ProductObject|null $product The product property
-    */
-    private ?ProductObject $product = null;
-    
-    /**
      * @var string|null $productId The productId property
     */
     private ?string $productId = null;
-    
-    /**
-     * @var PlanTierTag|null $tierTag The tierTag property
-    */
-    private ?PlanTierTag $tierTag = null;
     
     /**
      * @var string|null $tierTagId The tierTagId property
@@ -85,27 +64,12 @@ class Plan implements AdditionalDataHolder, Parsable
     private ?string $updatedAt = null;
     
     /**
-     * Instantiates a new Plan and sets the default values.
-    */
-    public function __construct() {
-        $this->setAdditionalData([]);
-    }
-
-    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
      * @return Plan
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): Plan {
         return new Plan();
-    }
-
-    /**
-     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     * @return array<string, mixed>|null
-    */
-    public function getAdditionalData(): ?array {
-        return $this->additionalData;
     }
 
     /**
@@ -136,12 +100,9 @@ class Plan implements AdditionalDataHolder, Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isActive' => fn(ParseNode $n) => $o->setIsActive($n->getBooleanValue()),
             'isPerpetual' => fn(ParseNode $n) => $o->setIsPerpetual($n->getBooleanValue()),
-            'lineItems' => fn(ParseNode $n) => $o->setLineItems($n->getObjectValue([PlanLineItems::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
-            'product' => fn(ParseNode $n) => $o->setProduct($n->getObjectValue([ProductObject::class, 'createFromDiscriminatorValue'])),
             'productId' => fn(ParseNode $n) => $o->setProductId($n->getStringValue()),
-            'tierTag' => fn(ParseNode $n) => $o->setTierTag($n->getObjectValue([PlanTierTag::class, 'createFromDiscriminatorValue'])),
             'tierTagId' => fn(ParseNode $n) => $o->setTierTagId($n->getStringValue()),
             'trialPeriodDays' => fn(ParseNode $n) => $o->setTrialPeriodDays($n->getIntegerValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
@@ -173,14 +134,6 @@ class Plan implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the lineItems property value. The lineItems property
-     * @return PlanLineItems|null
-    */
-    public function getLineItems(): ?PlanLineItems {
-        return $this->lineItems;
-    }
-
-    /**
      * Gets the name property value. The name property
      * @return string|null
     */
@@ -197,27 +150,11 @@ class Plan implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the product property value. The product property
-     * @return ProductObject|null
-    */
-    public function getProduct(): ?ProductObject {
-        return $this->product;
-    }
-
-    /**
      * Gets the productId property value. The productId property
      * @return string|null
     */
     public function getProductId(): ?string {
         return $this->productId;
-    }
-
-    /**
-     * Gets the tierTag property value. The tierTag property
-     * @return PlanTierTag|null
-    */
-    public function getTierTag(): ?PlanTierTag {
-        return $this->tierTag;
     }
 
     /**
@@ -254,24 +191,12 @@ class Plan implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isActive', $this->getIsActive());
         $writer->writeBooleanValue('isPerpetual', $this->getIsPerpetual());
-        $writer->writeObjectValue('lineItems', $this->getLineItems());
         $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('organisation', $this->getOrganisation());
-        $writer->writeObjectValue('product', $this->getProduct());
         $writer->writeStringValue('productId', $this->getProductId());
-        $writer->writeObjectValue('tierTag', $this->getTierTag());
         $writer->writeStringValue('tierTagId', $this->getTierTagId());
         $writer->writeIntegerValue('trialPeriodDays', $this->getTrialPeriodDays());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
-        $writer->writeAdditionalData($this->getAdditionalData());
-    }
-
-    /**
-     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-     * @param array<string,mixed> $value Value to set for the AdditionalData property.
-    */
-    public function setAdditionalData(?array $value): void {
-        $this->additionalData = $value;
     }
 
     /**
@@ -315,14 +240,6 @@ class Plan implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the lineItems property value. The lineItems property
-     * @param PlanLineItems|null $value Value to set for the lineItems property.
-    */
-    public function setLineItems(?PlanLineItems $value): void {
-        $this->lineItems = $value;
-    }
-
-    /**
      * Sets the name property value. The name property
      * @param string|null $value Value to set for the name property.
     */
@@ -339,27 +256,11 @@ class Plan implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the product property value. The product property
-     * @param ProductObject|null $value Value to set for the product property.
-    */
-    public function setProduct(?ProductObject $value): void {
-        $this->product = $value;
-    }
-
-    /**
      * Sets the productId property value. The productId property
      * @param string|null $value Value to set for the productId property.
     */
     public function setProductId(?string $value): void {
         $this->productId = $value;
-    }
-
-    /**
-     * Sets the tierTag property value. The tierTag property
-     * @param PlanTierTag|null $value Value to set for the tierTag property.
-    */
-    public function setTierTag(?PlanTierTag $value): void {
-        $this->tierTag = $value;
     }
 
     /**

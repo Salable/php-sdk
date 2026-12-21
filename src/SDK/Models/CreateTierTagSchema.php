@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CreateTierTagSchema implements Parsable 
 {
     /**
-     * @var CreateTierTagSchemaData|null $data The data property
+     * @var TierTag|null $data The data property
     */
-    private ?CreateTierTagSchemaData $data = null;
+    private ?TierTag $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class CreateTierTagSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return CreateTierTagSchemaData|null
+     * @return TierTag|null
     */
-    public function getData(): ?CreateTierTagSchemaData {
+    public function getData(): ?TierTag {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class CreateTierTagSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreateTierTagSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([TierTag::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class CreateTierTagSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param CreateTierTagSchemaData|null $value Value to set for the data property.
+     * @param TierTag|null $value Value to set for the data property.
     */
-    public function setData(?CreateTierTagSchemaData $value): void {
+    public function setData(?TierTag $value): void {
         $this->data = $value;
     }
 

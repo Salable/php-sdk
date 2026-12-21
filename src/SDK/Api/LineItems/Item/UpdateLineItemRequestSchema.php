@@ -7,35 +7,35 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
-use Salable\SDK\Models\UpdateLineItemRequestSchemaFlatRate;
-use Salable\SDK\Models\UpdateLineItemRequestSchemaMetered;
-use Salable\SDK\Models\UpdateLineItemRequestSchemaPerSeat;
-use Salable\SDK\Models\UpdateLineItemRequestSchemaToken;
+use Salable\SDK\Models\LineItemUpdateFlatRate;
+use Salable\SDK\Models\LineItemUpdateMetered;
+use Salable\SDK\Models\LineItemUpdatePerSeat;
+use Salable\SDK\Models\LineItemUpdateToken;
 
 /**
- * Composed type wrapper for classes UpdateLineItemRequestSchemaFlatRate, UpdateLineItemRequestSchemaMetered, UpdateLineItemRequestSchemaPerSeat, UpdateLineItemRequestSchemaToken
+ * Composed type wrapper for classes LineItemUpdateFlatRate, LineItemUpdateMetered, LineItemUpdatePerSeat, LineItemUpdateToken
 */
 class UpdateLineItemRequestSchema implements ComposedTypeWrapper, Parsable 
 {
     /**
-     * @var UpdateLineItemRequestSchemaFlatRate|null $updateLineItemRequestSchemaFlatRate Composed type representation for type UpdateLineItemRequestSchemaFlatRate
+     * @var LineItemUpdateFlatRate|null $lineItemUpdateFlatRate Composed type representation for type LineItemUpdateFlatRate
     */
-    private ?UpdateLineItemRequestSchemaFlatRate $updateLineItemRequestSchemaFlatRate = null;
+    private ?LineItemUpdateFlatRate $lineItemUpdateFlatRate = null;
     
     /**
-     * @var UpdateLineItemRequestSchemaMetered|null $updateLineItemRequestSchemaMetered Composed type representation for type UpdateLineItemRequestSchemaMetered
+     * @var LineItemUpdateMetered|null $lineItemUpdateMetered Composed type representation for type LineItemUpdateMetered
     */
-    private ?UpdateLineItemRequestSchemaMetered $updateLineItemRequestSchemaMetered = null;
+    private ?LineItemUpdateMetered $lineItemUpdateMetered = null;
     
     /**
-     * @var UpdateLineItemRequestSchemaPerSeat|null $updateLineItemRequestSchemaPerSeat Composed type representation for type UpdateLineItemRequestSchemaPerSeat
+     * @var LineItemUpdatePerSeat|null $lineItemUpdatePerSeat Composed type representation for type LineItemUpdatePerSeat
     */
-    private ?UpdateLineItemRequestSchemaPerSeat $updateLineItemRequestSchemaPerSeat = null;
+    private ?LineItemUpdatePerSeat $lineItemUpdatePerSeat = null;
     
     /**
-     * @var UpdateLineItemRequestSchemaToken|null $updateLineItemRequestSchemaToken Composed type representation for type UpdateLineItemRequestSchemaToken
+     * @var LineItemUpdateToken|null $lineItemUpdateToken Composed type representation for type LineItemUpdateToken
     */
-    private ?UpdateLineItemRequestSchemaToken $updateLineItemRequestSchemaToken = null;
+    private ?LineItemUpdateToken $lineItemUpdateToken = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -44,10 +44,10 @@ class UpdateLineItemRequestSchema implements ComposedTypeWrapper, Parsable
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): UpdateLineItemRequestSchema {
         $result = new UpdateLineItemRequestSchema();
-        $result->setUpdateLineItemRequestSchemaFlatRate(new UpdateLineItemRequestSchemaFlatRate());
-        $result->setUpdateLineItemRequestSchemaMetered(new UpdateLineItemRequestSchemaMetered());
-        $result->setUpdateLineItemRequestSchemaPerSeat(new UpdateLineItemRequestSchemaPerSeat());
-        $result->setUpdateLineItemRequestSchemaToken(new UpdateLineItemRequestSchemaToken());
+        $result->setLineItemUpdateFlatRate(new LineItemUpdateFlatRate());
+        $result->setLineItemUpdateMetered(new LineItemUpdateMetered());
+        $result->setLineItemUpdatePerSeat(new LineItemUpdatePerSeat());
+        $result->setLineItemUpdateToken(new LineItemUpdateToken());
         return $result;
     }
 
@@ -56,42 +56,42 @@ class UpdateLineItemRequestSchema implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getUpdateLineItemRequestSchemaFlatRate() !== null || $this->getUpdateLineItemRequestSchemaMetered() !== null || $this->getUpdateLineItemRequestSchemaPerSeat() !== null || $this->getUpdateLineItemRequestSchemaToken() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getUpdateLineItemRequestSchemaFlatRate(), $this->getUpdateLineItemRequestSchemaMetered(), $this->getUpdateLineItemRequestSchemaPerSeat(), $this->getUpdateLineItemRequestSchemaToken());
+        if ($this->getLineItemUpdateFlatRate() !== null || $this->getLineItemUpdateMetered() !== null || $this->getLineItemUpdatePerSeat() !== null || $this->getLineItemUpdateToken() !== null) {
+            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getLineItemUpdateFlatRate(), $this->getLineItemUpdateMetered(), $this->getLineItemUpdatePerSeat(), $this->getLineItemUpdateToken());
         }
         return [];
     }
 
     /**
-     * Gets the UpdateLineItemRequestSchemaFlatRate property value. Composed type representation for type UpdateLineItemRequestSchemaFlatRate
-     * @return UpdateLineItemRequestSchemaFlatRate|null
+     * Gets the LineItemUpdateFlatRate property value. Composed type representation for type LineItemUpdateFlatRate
+     * @return LineItemUpdateFlatRate|null
     */
-    public function getUpdateLineItemRequestSchemaFlatRate(): ?UpdateLineItemRequestSchemaFlatRate {
-        return $this->updateLineItemRequestSchemaFlatRate;
+    public function getLineItemUpdateFlatRate(): ?LineItemUpdateFlatRate {
+        return $this->lineItemUpdateFlatRate;
     }
 
     /**
-     * Gets the UpdateLineItemRequestSchemaMetered property value. Composed type representation for type UpdateLineItemRequestSchemaMetered
-     * @return UpdateLineItemRequestSchemaMetered|null
+     * Gets the LineItemUpdateMetered property value. Composed type representation for type LineItemUpdateMetered
+     * @return LineItemUpdateMetered|null
     */
-    public function getUpdateLineItemRequestSchemaMetered(): ?UpdateLineItemRequestSchemaMetered {
-        return $this->updateLineItemRequestSchemaMetered;
+    public function getLineItemUpdateMetered(): ?LineItemUpdateMetered {
+        return $this->lineItemUpdateMetered;
     }
 
     /**
-     * Gets the UpdateLineItemRequestSchemaPerSeat property value. Composed type representation for type UpdateLineItemRequestSchemaPerSeat
-     * @return UpdateLineItemRequestSchemaPerSeat|null
+     * Gets the LineItemUpdatePerSeat property value. Composed type representation for type LineItemUpdatePerSeat
+     * @return LineItemUpdatePerSeat|null
     */
-    public function getUpdateLineItemRequestSchemaPerSeat(): ?UpdateLineItemRequestSchemaPerSeat {
-        return $this->updateLineItemRequestSchemaPerSeat;
+    public function getLineItemUpdatePerSeat(): ?LineItemUpdatePerSeat {
+        return $this->lineItemUpdatePerSeat;
     }
 
     /**
-     * Gets the UpdateLineItemRequestSchemaToken property value. Composed type representation for type UpdateLineItemRequestSchemaToken
-     * @return UpdateLineItemRequestSchemaToken|null
+     * Gets the LineItemUpdateToken property value. Composed type representation for type LineItemUpdateToken
+     * @return LineItemUpdateToken|null
     */
-    public function getUpdateLineItemRequestSchemaToken(): ?UpdateLineItemRequestSchemaToken {
-        return $this->updateLineItemRequestSchemaToken;
+    public function getLineItemUpdateToken(): ?LineItemUpdateToken {
+        return $this->lineItemUpdateToken;
     }
 
     /**
@@ -99,39 +99,39 @@ class UpdateLineItemRequestSchema implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getUpdateLineItemRequestSchemaFlatRate(), $this->getUpdateLineItemRequestSchemaMetered(), $this->getUpdateLineItemRequestSchemaPerSeat(), $this->getUpdateLineItemRequestSchemaToken());
+        $writer->writeObjectValue(null, $this->getLineItemUpdateFlatRate(), $this->getLineItemUpdateMetered(), $this->getLineItemUpdatePerSeat(), $this->getLineItemUpdateToken());
     }
 
     /**
-     * Sets the UpdateLineItemRequestSchemaFlatRate property value. Composed type representation for type UpdateLineItemRequestSchemaFlatRate
-     * @param UpdateLineItemRequestSchemaFlatRate|null $value Value to set for the UpdateLineItemRequestSchemaFlatRate property.
+     * Sets the LineItemUpdateFlatRate property value. Composed type representation for type LineItemUpdateFlatRate
+     * @param LineItemUpdateFlatRate|null $value Value to set for the LineItemUpdateFlatRate property.
     */
-    public function setUpdateLineItemRequestSchemaFlatRate(?UpdateLineItemRequestSchemaFlatRate $value): void {
-        $this->updateLineItemRequestSchemaFlatRate = $value;
+    public function setLineItemUpdateFlatRate(?LineItemUpdateFlatRate $value): void {
+        $this->lineItemUpdateFlatRate = $value;
     }
 
     /**
-     * Sets the UpdateLineItemRequestSchemaMetered property value. Composed type representation for type UpdateLineItemRequestSchemaMetered
-     * @param UpdateLineItemRequestSchemaMetered|null $value Value to set for the UpdateLineItemRequestSchemaMetered property.
+     * Sets the LineItemUpdateMetered property value. Composed type representation for type LineItemUpdateMetered
+     * @param LineItemUpdateMetered|null $value Value to set for the LineItemUpdateMetered property.
     */
-    public function setUpdateLineItemRequestSchemaMetered(?UpdateLineItemRequestSchemaMetered $value): void {
-        $this->updateLineItemRequestSchemaMetered = $value;
+    public function setLineItemUpdateMetered(?LineItemUpdateMetered $value): void {
+        $this->lineItemUpdateMetered = $value;
     }
 
     /**
-     * Sets the UpdateLineItemRequestSchemaPerSeat property value. Composed type representation for type UpdateLineItemRequestSchemaPerSeat
-     * @param UpdateLineItemRequestSchemaPerSeat|null $value Value to set for the UpdateLineItemRequestSchemaPerSeat property.
+     * Sets the LineItemUpdatePerSeat property value. Composed type representation for type LineItemUpdatePerSeat
+     * @param LineItemUpdatePerSeat|null $value Value to set for the LineItemUpdatePerSeat property.
     */
-    public function setUpdateLineItemRequestSchemaPerSeat(?UpdateLineItemRequestSchemaPerSeat $value): void {
-        $this->updateLineItemRequestSchemaPerSeat = $value;
+    public function setLineItemUpdatePerSeat(?LineItemUpdatePerSeat $value): void {
+        $this->lineItemUpdatePerSeat = $value;
     }
 
     /**
-     * Sets the UpdateLineItemRequestSchemaToken property value. Composed type representation for type UpdateLineItemRequestSchemaToken
-     * @param UpdateLineItemRequestSchemaToken|null $value Value to set for the UpdateLineItemRequestSchemaToken property.
+     * Sets the LineItemUpdateToken property value. Composed type representation for type LineItemUpdateToken
+     * @param LineItemUpdateToken|null $value Value to set for the LineItemUpdateToken property.
     */
-    public function setUpdateLineItemRequestSchemaToken(?UpdateLineItemRequestSchemaToken $value): void {
-        $this->updateLineItemRequestSchemaToken = $value;
+    public function setLineItemUpdateToken(?LineItemUpdateToken $value): void {
+        $this->lineItemUpdateToken = $value;
     }
 
 }

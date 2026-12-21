@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetPlanDetailSchema implements Parsable 
 {
     /**
-     * @var GetPlanDetailSchemaData|null $data The data property
+     * @var PlanExpanded|null $data The data property
     */
-    private ?GetPlanDetailSchemaData $data = null;
+    private ?PlanExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetPlanDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetPlanDetailSchemaData|null
+     * @return PlanExpanded|null
     */
-    public function getData(): ?GetPlanDetailSchemaData {
+    public function getData(): ?PlanExpanded {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetPlanDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetPlanDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([PlanExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetPlanDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetPlanDetailSchemaData|null $value Value to set for the data property.
+     * @param PlanExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetPlanDetailSchemaData $value): void {
+    public function setData(?PlanExpanded $value): void {
         $this->data = $value;
     }
 

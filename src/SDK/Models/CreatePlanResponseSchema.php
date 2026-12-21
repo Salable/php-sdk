@@ -15,9 +15,9 @@ class CreatePlanResponseSchema implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var CreatePlanResponseSchemaData|null $data The data property
+     * @var Plan|null $data The data property
     */
-    private ?CreatePlanResponseSchemaData $data = null;
+    private ?Plan $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class CreatePlanResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return CreatePlanResponseSchemaData|null
+     * @return Plan|null
     */
-    public function getData(): ?CreatePlanResponseSchemaData {
+    public function getData(): ?Plan {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class CreatePlanResponseSchema implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreatePlanResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Plan::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class CreatePlanResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param CreatePlanResponseSchemaData|null $value Value to set for the data property.
+     * @param Plan|null $value Value to set for the data property.
     */
-    public function setData(?CreatePlanResponseSchemaData $value): void {
+    public function setData(?Plan $value): void {
         $this->data = $value;
     }
 

@@ -25,9 +25,9 @@ class CreateSalableOnlySubscriptionRequestSchema implements Parsable
     private ?bool $ignoreTierTagRestrictions = null;
     
     /**
-     * @var CreateSalableOnlySubscriptionRequestSchema_interval|null $interval The billing interval for the subscription. One of `day`, `week`, `month`, `year`.
+     * @var BillingInterval|null $interval The billing interval for the subscription. One of `day`, `week`, `month`, `year`.
     */
-    private ?CreateSalableOnlySubscriptionRequestSchema_interval $interval = null;
+    private ?BillingInterval $interval = null;
     
     /**
      * @var float|null $intervalCount The number of intervals between each billing cycle. For example, `2` with interval `month` means every 2 months.
@@ -45,7 +45,7 @@ class CreateSalableOnlySubscriptionRequestSchema implements Parsable
     private ?string $owner = null;
     
     /**
-     * @var array<Plans>|null $plans The plans to include in this subscription. At least one plan is required.
+     * @var array<SalableSubscriptionPlanInput>|null $plans The plans to include in this subscription. At least one plan is required.
     */
     private ?array $plans = null;
     
@@ -84,11 +84,11 @@ class CreateSalableOnlySubscriptionRequestSchema implements Parsable
             'cancelAtPeriodEnd' => fn(ParseNode $n) => $o->setCancelAtPeriodEnd($n->getBooleanValue()),
             'expiryDate' => fn(ParseNode $n) => $o->setExpiryDate($n->getDateTimeValue()),
             'ignoreTierTagRestrictions' => fn(ParseNode $n) => $o->setIgnoreTierTagRestrictions($n->getBooleanValue()),
-            'interval' => fn(ParseNode $n) => $o->setInterval($n->getEnumValue(CreateSalableOnlySubscriptionRequestSchema_interval::class)),
+            'interval' => fn(ParseNode $n) => $o->setInterval($n->getEnumValue(BillingInterval::class)),
             'intervalCount' => fn(ParseNode $n) => $o->setIntervalCount($n->getFloatValue()),
             'isPerpetual' => fn(ParseNode $n) => $o->setIsPerpetual($n->getBooleanValue()),
             'owner' => fn(ParseNode $n) => $o->setOwner($n->getStringValue()),
-            'plans' => fn(ParseNode $n) => $o->setPlans($n->getCollectionOfObjectValues([Plans::class, 'createFromDiscriminatorValue'])),
+            'plans' => fn(ParseNode $n) => $o->setPlans($n->getCollectionOfObjectValues([SalableSubscriptionPlanInput::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -102,9 +102,9 @@ class CreateSalableOnlySubscriptionRequestSchema implements Parsable
 
     /**
      * Gets the interval property value. The billing interval for the subscription. One of `day`, `week`, `month`, `year`.
-     * @return CreateSalableOnlySubscriptionRequestSchema_interval|null
+     * @return BillingInterval|null
     */
-    public function getInterval(): ?CreateSalableOnlySubscriptionRequestSchema_interval {
+    public function getInterval(): ?BillingInterval {
         return $this->interval;
     }
 
@@ -134,7 +134,7 @@ class CreateSalableOnlySubscriptionRequestSchema implements Parsable
 
     /**
      * Gets the plans property value. The plans to include in this subscription. At least one plan is required.
-     * @return array<Plans>|null
+     * @return array<SalableSubscriptionPlanInput>|null
     */
     public function getPlans(): ?array {
         return $this->plans;
@@ -181,9 +181,9 @@ class CreateSalableOnlySubscriptionRequestSchema implements Parsable
 
     /**
      * Sets the interval property value. The billing interval for the subscription. One of `day`, `week`, `month`, `year`.
-     * @param CreateSalableOnlySubscriptionRequestSchema_interval|null $value Value to set for the interval property.
+     * @param BillingInterval|null $value Value to set for the interval property.
     */
-    public function setInterval(?CreateSalableOnlySubscriptionRequestSchema_interval $value): void {
+    public function setInterval(?BillingInterval $value): void {
         $this->interval = $value;
     }
 
@@ -213,7 +213,7 @@ class CreateSalableOnlySubscriptionRequestSchema implements Parsable
 
     /**
      * Sets the plans property value. The plans to include in this subscription. At least one plan is required.
-     * @param array<Plans>|null $value Value to set for the plans property.
+     * @param array<SalableSubscriptionPlanInput>|null $value Value to set for the plans property.
     */
     public function setPlans(?array $value): void {
         $this->plans = $value;

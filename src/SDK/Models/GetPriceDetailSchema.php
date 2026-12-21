@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetPriceDetailSchema implements Parsable 
 {
     /**
-     * @var GetPriceDetailSchemaData|null $data The data property
+     * @var Price|null $data The data property
     */
-    private ?GetPriceDetailSchemaData $data = null;
+    private ?Price $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetPriceDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetPriceDetailSchemaData|null
+     * @return Price|null
     */
-    public function getData(): ?GetPriceDetailSchemaData {
+    public function getData(): ?Price {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetPriceDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetPriceDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Price::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetPriceDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetPriceDetailSchemaData|null $value Value to set for the data property.
+     * @param Price|null $value Value to set for the data property.
     */
-    public function setData(?GetPriceDetailSchemaData $value): void {
+    public function setData(?Price $value): void {
         $this->data = $value;
     }
 

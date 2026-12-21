@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class UpdateGroupRequestSchema implements Parsable 
 {
     /**
-     * @var array<UpdateGroupRequestSchemaGrantees>|null $grantees The grantees property
+     * @var array<UpdateGroupGrantee>|null $grantees The grantees property
     */
     private ?array $grantees = null;
     
@@ -39,7 +39,7 @@ class UpdateGroupRequestSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'grantees' => fn(ParseNode $n) => $o->setGrantees($n->getCollectionOfObjectValues([UpdateGroupRequestSchemaGrantees::class, 'createFromDiscriminatorValue'])),
+            'grantees' => fn(ParseNode $n) => $o->setGrantees($n->getCollectionOfObjectValues([UpdateGroupGrantee::class, 'createFromDiscriminatorValue'])),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
         ];
@@ -47,7 +47,7 @@ class UpdateGroupRequestSchema implements Parsable
 
     /**
      * Gets the grantees property value. The grantees property
-     * @return array<UpdateGroupRequestSchemaGrantees>|null
+     * @return array<UpdateGroupGrantee>|null
     */
     public function getGrantees(): ?array {
         return $this->grantees;
@@ -81,7 +81,7 @@ class UpdateGroupRequestSchema implements Parsable
 
     /**
      * Sets the grantees property value. The grantees property
-     * @param array<UpdateGroupRequestSchemaGrantees>|null $value Value to set for the grantees property.
+     * @param array<UpdateGroupGrantee>|null $value Value to set for the grantees property.
     */
     public function setGrantees(?array $value): void {
         $this->grantees = $value;

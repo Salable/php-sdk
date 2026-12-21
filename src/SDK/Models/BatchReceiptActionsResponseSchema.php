@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class BatchReceiptActionsResponseSchema implements Parsable 
 {
     /**
-     * @var BatchReceiptActionsResponseSchemaData|null $data The data property
+     * @var ReceiptBatchActionResult|null $data The data property
     */
-    private ?BatchReceiptActionsResponseSchemaData $data = null;
+    private ?ReceiptBatchActionResult $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class BatchReceiptActionsResponseSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return BatchReceiptActionsResponseSchemaData|null
+     * @return ReceiptBatchActionResult|null
     */
-    public function getData(): ?BatchReceiptActionsResponseSchemaData {
+    public function getData(): ?ReceiptBatchActionResult {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class BatchReceiptActionsResponseSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([BatchReceiptActionsResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([ReceiptBatchActionResult::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class BatchReceiptActionsResponseSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param BatchReceiptActionsResponseSchemaData|null $value Value to set for the data property.
+     * @param ReceiptBatchActionResult|null $value Value to set for the data property.
     */
-    public function setData(?BatchReceiptActionsResponseSchemaData $value): void {
+    public function setData(?ReceiptBatchActionResult $value): void {
         $this->data = $value;
     }
 

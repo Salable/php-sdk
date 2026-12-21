@@ -15,9 +15,9 @@ class GetSubscriptionPlanLineItemSchema implements AdditionalDataHolder, Parsabl
     private ?array $additionalData = null;
     
     /**
-     * @var GetSubscriptionPlanLineItemSchemaData|null $data The data property
+     * @var SubscriptionPlanLineItemExpanded|null $data The data property
     */
-    private ?GetSubscriptionPlanLineItemSchemaData $data = null;
+    private ?SubscriptionPlanLineItemExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class GetSubscriptionPlanLineItemSchema implements AdditionalDataHolder, Parsabl
 
     /**
      * Gets the data property value. The data property
-     * @return GetSubscriptionPlanLineItemSchemaData|null
+     * @return SubscriptionPlanLineItemExpanded|null
     */
-    public function getData(): ?GetSubscriptionPlanLineItemSchemaData {
+    public function getData(): ?SubscriptionPlanLineItemExpanded {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class GetSubscriptionPlanLineItemSchema implements AdditionalDataHolder, Parsabl
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetSubscriptionPlanLineItemSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([SubscriptionPlanLineItemExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class GetSubscriptionPlanLineItemSchema implements AdditionalDataHolder, Parsabl
 
     /**
      * Sets the data property value. The data property
-     * @param GetSubscriptionPlanLineItemSchemaData|null $value Value to set for the data property.
+     * @param SubscriptionPlanLineItemExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetSubscriptionPlanLineItemSchemaData $value): void {
+    public function setData(?SubscriptionPlanLineItemExpanded $value): void {
         $this->data = $value;
     }
 

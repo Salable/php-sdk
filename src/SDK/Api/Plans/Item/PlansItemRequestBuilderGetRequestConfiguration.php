@@ -4,6 +4,7 @@ namespace Salable\SDK\Api\Plans\Item;
 
 use Microsoft\Kiota\Abstractions\BaseRequestConfiguration;
 use Microsoft\Kiota\Abstractions\RequestOption;
+use Salable\SDK\Models\BooleanString;
 
 /**
  * Configuration for the request such as headers, query parameters, and middleware options.
@@ -29,10 +30,10 @@ class PlansItemRequestBuilderGetRequestConfiguration extends BaseRequestConfigur
     /**
      * Instantiates a new PlansItemRequestBuilderGetQueryParameters.
      * @param array<GetExpandQueryParameterType>|null $expand 
-     * @param bool|null $includeArchived 
+     * @param BooleanString|null $includeArchived 
      * @return PlansItemRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?array $expand = null, ?bool $includeArchived = null): PlansItemRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?array $expand = null, ?BooleanString $includeArchived = null): PlansItemRequestBuilderGetQueryParameters {
         return new PlansItemRequestBuilderGetQueryParameters($expand, $includeArchived);
     }
 

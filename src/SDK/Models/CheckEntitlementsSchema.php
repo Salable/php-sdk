@@ -15,9 +15,9 @@ class CheckEntitlementsSchema implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var CheckEntitlementsSchemaData|null $data The data property
+     * @var EntitlementCheck|null $data The data property
     */
-    private ?CheckEntitlementsSchemaData $data = null;
+    private ?EntitlementCheck $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class CheckEntitlementsSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return CheckEntitlementsSchemaData|null
+     * @return EntitlementCheck|null
     */
-    public function getData(): ?CheckEntitlementsSchemaData {
+    public function getData(): ?EntitlementCheck {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class CheckEntitlementsSchema implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CheckEntitlementsSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([EntitlementCheck::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class CheckEntitlementsSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param CheckEntitlementsSchemaData|null $value Value to set for the data property.
+     * @param EntitlementCheck|null $value Value to set for the data property.
     */
-    public function setData(?CheckEntitlementsSchemaData $value): void {
+    public function setData(?EntitlementCheck $value): void {
         $this->data = $value;
     }
 

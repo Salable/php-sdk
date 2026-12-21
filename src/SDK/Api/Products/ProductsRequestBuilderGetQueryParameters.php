@@ -2,6 +2,8 @@
 
 namespace Salable\SDK\Api\Products;
 
+use Salable\SDK\Models\BooleanString;
+
 /**
  * Returns a list of your products. By default, products are sorted by `createdAt` in descending order.
 */
@@ -23,9 +25,9 @@ class ProductsRequestBuilderGetQueryParameters
     public array $expand;
     
     /**
-     * @var bool|null $includeArchived When set to `true`, includes archived products in the results. Defaults to `false`.
+     * @var BooleanString|null $includeArchived When set to `true`, includes archived products in the results. Defaults to `false`.
     */
-    public ?bool $includeArchived = null;
+    public ?BooleanString $includeArchived = null;
     
     /**
      * @var int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
@@ -47,12 +49,12 @@ class ProductsRequestBuilderGetQueryParameters
      * @param string|null $after Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
      * @param string|null $before Return records before this cursor for backwards pagination. Use the `previousCursor` from a previous response.
      * @param array<GetExpandQueryParameterType>|null $expand Expand related resources inline. Accepts a comma-separated list. Supported values: `plans`, `settings`.
-     * @param bool|null $includeArchived When set to `true`, includes archived products in the results. Defaults to `false`.
+     * @param BooleanString|null $includeArchived When set to `true`, includes archived products in the results. Defaults to `false`.
      * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $search Filter products by name.
      * @param string|null $sort Sort results by a field and direction. Supported values: name:asc, name:desc, id:asc, id:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
     */
-    public function __construct(?string $after = null, ?string $before = null, ?array $expand = null, ?bool $includeArchived = null, ?int $limit = null, ?string $search = null, ?string $sort = null) {
+    public function __construct(?string $after = null, ?string $before = null, ?array $expand = null, ?BooleanString $includeArchived = null, ?int $limit = null, ?string $search = null, ?string $sort = null) {
         $this->after = $after;
         $this->before = $before;
         $this->expand = $expand?? [];

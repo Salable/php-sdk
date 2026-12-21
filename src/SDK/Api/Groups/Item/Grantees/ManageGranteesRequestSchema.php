@@ -7,29 +7,29 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNodeHelper;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
-use Salable\SDK\Models\ManageGranteesRequestSchemaAdd;
-use Salable\SDK\Models\ManageGranteesRequestSchemaRemove;
-use Salable\SDK\Models\ManageGranteesRequestSchemaReplace;
+use Salable\SDK\Models\GranteeAdd;
+use Salable\SDK\Models\GranteeRemove;
+use Salable\SDK\Models\GranteeReplace;
 
 /**
- * Composed type wrapper for classes ManageGranteesRequestSchemaAdd, ManageGranteesRequestSchemaRemove, ManageGranteesRequestSchemaReplace
+ * Composed type wrapper for classes GranteeAdd, GranteeRemove, GranteeReplace
 */
 class ManageGranteesRequestSchema implements ComposedTypeWrapper, Parsable 
 {
     /**
-     * @var ManageGranteesRequestSchemaAdd|null $manageGranteesRequestSchemaAdd Composed type representation for type ManageGranteesRequestSchemaAdd
+     * @var GranteeAdd|null $granteeAdd Composed type representation for type GranteeAdd
     */
-    private ?ManageGranteesRequestSchemaAdd $manageGranteesRequestSchemaAdd = null;
+    private ?GranteeAdd $granteeAdd = null;
     
     /**
-     * @var ManageGranteesRequestSchemaRemove|null $manageGranteesRequestSchemaRemove Composed type representation for type ManageGranteesRequestSchemaRemove
+     * @var GranteeRemove|null $granteeRemove Composed type representation for type GranteeRemove
     */
-    private ?ManageGranteesRequestSchemaRemove $manageGranteesRequestSchemaRemove = null;
+    private ?GranteeRemove $granteeRemove = null;
     
     /**
-     * @var ManageGranteesRequestSchemaReplace|null $manageGranteesRequestSchemaReplace Composed type representation for type ManageGranteesRequestSchemaReplace
+     * @var GranteeReplace|null $granteeReplace Composed type representation for type GranteeReplace
     */
-    private ?ManageGranteesRequestSchemaReplace $manageGranteesRequestSchemaReplace = null;
+    private ?GranteeReplace $granteeReplace = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -38,9 +38,9 @@ class ManageGranteesRequestSchema implements ComposedTypeWrapper, Parsable
     */
     public static function createFromDiscriminatorValue(ParseNode $parseNode): ManageGranteesRequestSchema {
         $result = new ManageGranteesRequestSchema();
-        $result->setManageGranteesRequestSchemaAdd(new ManageGranteesRequestSchemaAdd());
-        $result->setManageGranteesRequestSchemaRemove(new ManageGranteesRequestSchemaRemove());
-        $result->setManageGranteesRequestSchemaReplace(new ManageGranteesRequestSchemaReplace());
+        $result->setGranteeAdd(new GranteeAdd());
+        $result->setGranteeRemove(new GranteeRemove());
+        $result->setGranteeReplace(new GranteeReplace());
         return $result;
     }
 
@@ -49,34 +49,34 @@ class ManageGranteesRequestSchema implements ComposedTypeWrapper, Parsable
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
-        if ($this->getManageGranteesRequestSchemaAdd() !== null || $this->getManageGranteesRequestSchemaRemove() !== null || $this->getManageGranteesRequestSchemaReplace() !== null) {
-            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getManageGranteesRequestSchemaAdd(), $this->getManageGranteesRequestSchemaRemove(), $this->getManageGranteesRequestSchemaReplace());
+        if ($this->getGranteeAdd() !== null || $this->getGranteeRemove() !== null || $this->getGranteeReplace() !== null) {
+            return ParseNodeHelper::mergeDeserializersForIntersectionWrapper($this->getGranteeAdd(), $this->getGranteeRemove(), $this->getGranteeReplace());
         }
         return [];
     }
 
     /**
-     * Gets the ManageGranteesRequestSchemaAdd property value. Composed type representation for type ManageGranteesRequestSchemaAdd
-     * @return ManageGranteesRequestSchemaAdd|null
+     * Gets the GranteeAdd property value. Composed type representation for type GranteeAdd
+     * @return GranteeAdd|null
     */
-    public function getManageGranteesRequestSchemaAdd(): ?ManageGranteesRequestSchemaAdd {
-        return $this->manageGranteesRequestSchemaAdd;
+    public function getGranteeAdd(): ?GranteeAdd {
+        return $this->granteeAdd;
     }
 
     /**
-     * Gets the ManageGranteesRequestSchemaRemove property value. Composed type representation for type ManageGranteesRequestSchemaRemove
-     * @return ManageGranteesRequestSchemaRemove|null
+     * Gets the GranteeRemove property value. Composed type representation for type GranteeRemove
+     * @return GranteeRemove|null
     */
-    public function getManageGranteesRequestSchemaRemove(): ?ManageGranteesRequestSchemaRemove {
-        return $this->manageGranteesRequestSchemaRemove;
+    public function getGranteeRemove(): ?GranteeRemove {
+        return $this->granteeRemove;
     }
 
     /**
-     * Gets the ManageGranteesRequestSchemaReplace property value. Composed type representation for type ManageGranteesRequestSchemaReplace
-     * @return ManageGranteesRequestSchemaReplace|null
+     * Gets the GranteeReplace property value. Composed type representation for type GranteeReplace
+     * @return GranteeReplace|null
     */
-    public function getManageGranteesRequestSchemaReplace(): ?ManageGranteesRequestSchemaReplace {
-        return $this->manageGranteesRequestSchemaReplace;
+    public function getGranteeReplace(): ?GranteeReplace {
+        return $this->granteeReplace;
     }
 
     /**
@@ -84,31 +84,31 @@ class ManageGranteesRequestSchema implements ComposedTypeWrapper, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue(null, $this->getManageGranteesRequestSchemaAdd(), $this->getManageGranteesRequestSchemaRemove(), $this->getManageGranteesRequestSchemaReplace());
+        $writer->writeObjectValue(null, $this->getGranteeAdd(), $this->getGranteeRemove(), $this->getGranteeReplace());
     }
 
     /**
-     * Sets the ManageGranteesRequestSchemaAdd property value. Composed type representation for type ManageGranteesRequestSchemaAdd
-     * @param ManageGranteesRequestSchemaAdd|null $value Value to set for the ManageGranteesRequestSchemaAdd property.
+     * Sets the GranteeAdd property value. Composed type representation for type GranteeAdd
+     * @param GranteeAdd|null $value Value to set for the GranteeAdd property.
     */
-    public function setManageGranteesRequestSchemaAdd(?ManageGranteesRequestSchemaAdd $value): void {
-        $this->manageGranteesRequestSchemaAdd = $value;
+    public function setGranteeAdd(?GranteeAdd $value): void {
+        $this->granteeAdd = $value;
     }
 
     /**
-     * Sets the ManageGranteesRequestSchemaRemove property value. Composed type representation for type ManageGranteesRequestSchemaRemove
-     * @param ManageGranteesRequestSchemaRemove|null $value Value to set for the ManageGranteesRequestSchemaRemove property.
+     * Sets the GranteeRemove property value. Composed type representation for type GranteeRemove
+     * @param GranteeRemove|null $value Value to set for the GranteeRemove property.
     */
-    public function setManageGranteesRequestSchemaRemove(?ManageGranteesRequestSchemaRemove $value): void {
-        $this->manageGranteesRequestSchemaRemove = $value;
+    public function setGranteeRemove(?GranteeRemove $value): void {
+        $this->granteeRemove = $value;
     }
 
     /**
-     * Sets the ManageGranteesRequestSchemaReplace property value. Composed type representation for type ManageGranteesRequestSchemaReplace
-     * @param ManageGranteesRequestSchemaReplace|null $value Value to set for the ManageGranteesRequestSchemaReplace property.
+     * Sets the GranteeReplace property value. Composed type representation for type GranteeReplace
+     * @param GranteeReplace|null $value Value to set for the GranteeReplace property.
     */
-    public function setManageGranteesRequestSchemaReplace(?ManageGranteesRequestSchemaReplace $value): void {
-        $this->manageGranteesRequestSchemaReplace = $value;
+    public function setGranteeReplace(?GranteeReplace $value): void {
+        $this->granteeReplace = $value;
     }
 
 }

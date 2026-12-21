@@ -21,7 +21,7 @@ class ErrorResponseBody extends ApiException implements AdditionalDataHolder, Pa
     private ?string $detail = null;
     
     /**
-     * @var array<Errors>|null $errors The shape will be dependant on the error type
+     * @var array<ErrorDetail>|null $errors The shape will be dependant on the error type
     */
     private ?array $errors = null;
     
@@ -64,7 +64,7 @@ class ErrorResponseBody extends ApiException implements AdditionalDataHolder, Pa
 
     /**
      * Gets the errors property value. The shape will be dependant on the error type
-     * @return array<Errors>|null
+     * @return array<ErrorDetail>|null
     */
     public function getErrors(): ?array {
         return $this->errors;
@@ -78,7 +78,7 @@ class ErrorResponseBody extends ApiException implements AdditionalDataHolder, Pa
         $o = $this;
         return  [
             'detail' => fn(ParseNode $n) => $o->setDetail($n->getStringValue()),
-            'errors' => fn(ParseNode $n) => $o->setErrors($n->getCollectionOfObjectValues([Errors::class, 'createFromDiscriminatorValue'])),
+            'errors' => fn(ParseNode $n) => $o->setErrors($n->getCollectionOfObjectValues([ErrorDetail::class, 'createFromDiscriminatorValue'])),
             'title' => fn(ParseNode $n) => $o->setTitle($n->getStringValue()),
         ];
     }
@@ -128,7 +128,7 @@ class ErrorResponseBody extends ApiException implements AdditionalDataHolder, Pa
 
     /**
      * Sets the errors property value. The shape will be dependant on the error type
-     * @param array<Errors>|null $value Value to set for the errors property.
+     * @param array<ErrorDetail>|null $value Value to set for the errors property.
     */
     public function setErrors(?array $value): void {
         $this->errors = $value;

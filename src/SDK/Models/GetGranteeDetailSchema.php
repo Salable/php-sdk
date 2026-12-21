@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetGranteeDetailSchema implements Parsable 
 {
     /**
-     * @var GetGranteeDetailSchemaData|null $data The data property
+     * @var GranteeExpanded|null $data The data property
     */
-    private ?GetGranteeDetailSchemaData $data = null;
+    private ?GranteeExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetGranteeDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetGranteeDetailSchemaData|null
+     * @return GranteeExpanded|null
     */
-    public function getData(): ?GetGranteeDetailSchemaData {
+    public function getData(): ?GranteeExpanded {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetGranteeDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetGranteeDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GranteeExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetGranteeDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetGranteeDetailSchemaData|null $value Value to set for the data property.
+     * @param GranteeExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetGranteeDetailSchemaData $value): void {
+    public function setData(?GranteeExpanded $value): void {
         $this->data = $value;
     }
 

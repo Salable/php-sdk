@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetSubscriptionPlanLineItemListSchema implements Parsable 
 {
     /**
-     * @var array<GetSubscriptionPlanLineItemListSchemaData>|null $data The data property
+     * @var array<SubscriptionPlanLineItem>|null $data The data property
     */
     private ?array $data = null;
     
@@ -44,7 +44,7 @@ class GetSubscriptionPlanLineItemListSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetSubscriptionPlanLineItemListSchemaData>|null
+     * @return array<SubscriptionPlanLineItem>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -57,7 +57,7 @@ class GetSubscriptionPlanLineItemListSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetSubscriptionPlanLineItemListSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([SubscriptionPlanLineItem::class, 'createFromDiscriminatorValue'])),
             'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
             'nextCursor' => fn(ParseNode $n) => $o->setNextCursor($n->getStringValue()),
             'previousCursor' => fn(ParseNode $n) => $o->setPreviousCursor($n->getStringValue()),
@@ -111,7 +111,7 @@ class GetSubscriptionPlanLineItemListSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetSubscriptionPlanLineItemListSchemaData>|null $value Value to set for the data property.
+     * @param array<SubscriptionPlanLineItem>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

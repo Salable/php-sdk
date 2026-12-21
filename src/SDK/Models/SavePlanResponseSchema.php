@@ -15,9 +15,9 @@ class SavePlanResponseSchema implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var SavePlanResponseSchemaData|null $data The data property
+     * @var SavedPlan|null $data The data property
     */
-    private ?SavePlanResponseSchemaData $data = null;
+    private ?SavedPlan $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class SavePlanResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return SavePlanResponseSchemaData|null
+     * @return SavedPlan|null
     */
-    public function getData(): ?SavePlanResponseSchemaData {
+    public function getData(): ?SavedPlan {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class SavePlanResponseSchema implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([SavePlanResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([SavedPlan::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class SavePlanResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param SavePlanResponseSchemaData|null $value Value to set for the data property.
+     * @param SavedPlan|null $value Value to set for the data property.
     */
-    public function setData(?SavePlanResponseSchemaData $value): void {
+    public function setData(?SavedPlan $value): void {
         $this->data = $value;
     }
 

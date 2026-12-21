@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetEntitlementDetailSchema implements Parsable 
 {
     /**
-     * @var GetEntitlementDetailSchemaData|null $data The data property
+     * @var Entitlement|null $data The data property
     */
-    private ?GetEntitlementDetailSchemaData $data = null;
+    private ?Entitlement $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetEntitlementDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetEntitlementDetailSchemaData|null
+     * @return Entitlement|null
     */
-    public function getData(): ?GetEntitlementDetailSchemaData {
+    public function getData(): ?Entitlement {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetEntitlementDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetEntitlementDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Entitlement::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetEntitlementDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetEntitlementDetailSchemaData|null $value Value to set for the data property.
+     * @param Entitlement|null $value Value to set for the data property.
     */
-    public function setData(?GetEntitlementDetailSchemaData $value): void {
+    public function setData(?Entitlement $value): void {
         $this->data = $value;
     }
 

@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CreateSubscriptionPortalRequestSchema implements Parsable 
 {
     /**
-     * @var Features|null $features The portal features to enable for this session.
+     * @var PortalFeatures|null $features The portal features to enable for this session.
     */
-    private ?Features $features = null;
+    private ?PortalFeatures $features = null;
     
     /**
      * @var string|null $returnUrl The URL to redirect customers to after they have finished managing their subscription in the portal.
@@ -29,9 +29,9 @@ class CreateSubscriptionPortalRequestSchema implements Parsable
 
     /**
      * Gets the features property value. The portal features to enable for this session.
-     * @return Features|null
+     * @return PortalFeatures|null
     */
-    public function getFeatures(): ?Features {
+    public function getFeatures(): ?PortalFeatures {
         return $this->features;
     }
 
@@ -42,7 +42,7 @@ class CreateSubscriptionPortalRequestSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'features' => fn(ParseNode $n) => $o->setFeatures($n->getObjectValue([Features::class, 'createFromDiscriminatorValue'])),
+            'features' => fn(ParseNode $n) => $o->setFeatures($n->getObjectValue([PortalFeatures::class, 'createFromDiscriminatorValue'])),
             'returnUrl' => fn(ParseNode $n) => $o->setReturnUrl($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class CreateSubscriptionPortalRequestSchema implements Parsable
 
     /**
      * Sets the features property value. The portal features to enable for this session.
-     * @param Features|null $value Value to set for the features property.
+     * @param PortalFeatures|null $value Value to set for the features property.
     */
-    public function setFeatures(?Features $value): void {
+    public function setFeatures(?PortalFeatures $value): void {
         $this->features = $value;
     }
 

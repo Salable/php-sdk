@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GenerateOnboardingLinkResponseSchema implements Parsable 
 {
     /**
-     * @var GenerateOnboardingLinkResponseSchemaData|null $data The data property
+     * @var OnboardingLink|null $data The data property
     */
-    private ?GenerateOnboardingLinkResponseSchemaData $data = null;
+    private ?OnboardingLink $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GenerateOnboardingLinkResponseSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GenerateOnboardingLinkResponseSchemaData|null
+     * @return OnboardingLink|null
     */
-    public function getData(): ?GenerateOnboardingLinkResponseSchemaData {
+    public function getData(): ?OnboardingLink {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GenerateOnboardingLinkResponseSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GenerateOnboardingLinkResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([OnboardingLink::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GenerateOnboardingLinkResponseSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GenerateOnboardingLinkResponseSchemaData|null $value Value to set for the data property.
+     * @param OnboardingLink|null $value Value to set for the data property.
     */
-    public function setData(?GenerateOnboardingLinkResponseSchemaData $value): void {
+    public function setData(?OnboardingLink $value): void {
         $this->data = $value;
     }
 

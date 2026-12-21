@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CreateOwnerResponseSchema implements Parsable 
 {
     /**
-     * @var CreateOwnerResponseSchemaData|null $data The data property
+     * @var Owner|null $data The data property
     */
-    private ?CreateOwnerResponseSchemaData $data = null;
+    private ?Owner $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class CreateOwnerResponseSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return CreateOwnerResponseSchemaData|null
+     * @return Owner|null
     */
-    public function getData(): ?CreateOwnerResponseSchemaData {
+    public function getData(): ?Owner {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class CreateOwnerResponseSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreateOwnerResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Owner::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class CreateOwnerResponseSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param CreateOwnerResponseSchemaData|null $value Value to set for the data property.
+     * @param Owner|null $value Value to set for the data property.
     */
-    public function setData(?CreateOwnerResponseSchemaData $value): void {
+    public function setData(?Owner $value): void {
         $this->data = $value;
     }
 

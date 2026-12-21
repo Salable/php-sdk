@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class BatchCartActionsResponseSchema implements Parsable 
 {
     /**
-     * @var BatchCartActionsResponseSchemaData|null $data The data property
+     * @var CartBatchActionResult|null $data The data property
     */
-    private ?BatchCartActionsResponseSchemaData $data = null;
+    private ?CartBatchActionResult $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class BatchCartActionsResponseSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return BatchCartActionsResponseSchemaData|null
+     * @return CartBatchActionResult|null
     */
-    public function getData(): ?BatchCartActionsResponseSchemaData {
+    public function getData(): ?CartBatchActionResult {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class BatchCartActionsResponseSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([BatchCartActionsResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CartBatchActionResult::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class BatchCartActionsResponseSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param BatchCartActionsResponseSchemaData|null $value Value to set for the data property.
+     * @param CartBatchActionResult|null $value Value to set for the data property.
     */
-    public function setData(?BatchCartActionsResponseSchemaData $value): void {
+    public function setData(?CartBatchActionResult $value): void {
         $this->data = $value;
     }
 

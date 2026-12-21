@@ -9,14 +9,14 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetPlanListSchema implements Parsable 
 {
     /**
-     * @var array<GetPlanListSchemaData>|null $data The data property
+     * @var array<PlanListItem>|null $data The data property
     */
     private ?array $data = null;
     
     /**
-     * @var FilterOptions|null $filterOptions The filterOptions property
+     * @var PlanFilterOptions|null $filterOptions The filterOptions property
     */
-    private ?FilterOptions $filterOptions = null;
+    private ?PlanFilterOptions $filterOptions = null;
     
     /**
      * @var bool|null $hasMore The hasMore property
@@ -49,7 +49,7 @@ class GetPlanListSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetPlanListSchemaData>|null
+     * @return array<PlanListItem>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -62,8 +62,8 @@ class GetPlanListSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetPlanListSchemaData::class, 'createFromDiscriminatorValue'])),
-            'filterOptions' => fn(ParseNode $n) => $o->setFilterOptions($n->getObjectValue([FilterOptions::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([PlanListItem::class, 'createFromDiscriminatorValue'])),
+            'filterOptions' => fn(ParseNode $n) => $o->setFilterOptions($n->getObjectValue([PlanFilterOptions::class, 'createFromDiscriminatorValue'])),
             'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
             'nextCursor' => fn(ParseNode $n) => $o->setNextCursor($n->getStringValue()),
             'previousCursor' => fn(ParseNode $n) => $o->setPreviousCursor($n->getStringValue()),
@@ -73,9 +73,9 @@ class GetPlanListSchema implements Parsable
 
     /**
      * Gets the filterOptions property value. The filterOptions property
-     * @return FilterOptions|null
+     * @return PlanFilterOptions|null
     */
-    public function getFilterOptions(): ?FilterOptions {
+    public function getFilterOptions(): ?PlanFilterOptions {
         return $this->filterOptions;
     }
 
@@ -126,7 +126,7 @@ class GetPlanListSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetPlanListSchemaData>|null $value Value to set for the data property.
+     * @param array<PlanListItem>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;
@@ -134,9 +134,9 @@ class GetPlanListSchema implements Parsable
 
     /**
      * Sets the filterOptions property value. The filterOptions property
-     * @param FilterOptions|null $value Value to set for the filterOptions property.
+     * @param PlanFilterOptions|null $value Value to set for the filterOptions property.
     */
-    public function setFilterOptions(?FilterOptions $value): void {
+    public function setFilterOptions(?PlanFilterOptions $value): void {
         $this->filterOptions = $value;
     }
 

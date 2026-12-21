@@ -14,7 +14,7 @@ class CreateWebhookRequestSchema implements Parsable
     private ?string $description = null;
     
     /**
-     * @var array<CreateWebhookRequestSchema_events>|null $events The events property
+     * @var array<WebhookEvent>|null $events The events property
     */
     private ?array $events = null;
     
@@ -47,7 +47,7 @@ class CreateWebhookRequestSchema implements Parsable
 
     /**
      * Gets the events property value. The events property
-     * @return array<CreateWebhookRequestSchema_events>|null
+     * @return array<WebhookEvent>|null
     */
     public function getEvents(): ?array {
         return $this->events;
@@ -61,7 +61,7 @@ class CreateWebhookRequestSchema implements Parsable
         $o = $this;
         return  [
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
-            'events' => fn(ParseNode $n) => $o->setEvents($n->getCollectionOfEnumValues(CreateWebhookRequestSchema_events::class)),
+            'events' => fn(ParseNode $n) => $o->setEvents($n->getCollectionOfEnumValues(WebhookEvent::class)),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'url' => fn(ParseNode $n) => $o->setUrl($n->getStringValue()),
         ];
@@ -104,7 +104,7 @@ class CreateWebhookRequestSchema implements Parsable
 
     /**
      * Sets the events property value. The events property
-     * @param array<CreateWebhookRequestSchema_events>|null $value Value to set for the events property.
+     * @param array<WebhookEvent>|null $value Value to set for the events property.
     */
     public function setEvents(?array $value): void {
         $this->events = $value;

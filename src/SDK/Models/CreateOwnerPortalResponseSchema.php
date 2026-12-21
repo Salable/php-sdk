@@ -15,9 +15,9 @@ class CreateOwnerPortalResponseSchema implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var CreateOwnerPortalResponseSchemaData|null $data The data property
+     * @var OwnerPortalLink|null $data The data property
     */
-    private ?CreateOwnerPortalResponseSchemaData $data = null;
+    private ?OwnerPortalLink $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class CreateOwnerPortalResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return CreateOwnerPortalResponseSchemaData|null
+     * @return OwnerPortalLink|null
     */
-    public function getData(): ?CreateOwnerPortalResponseSchemaData {
+    public function getData(): ?OwnerPortalLink {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class CreateOwnerPortalResponseSchema implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreateOwnerPortalResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([OwnerPortalLink::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class CreateOwnerPortalResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param CreateOwnerPortalResponseSchemaData|null $value Value to set for the data property.
+     * @param OwnerPortalLink|null $value Value to set for the data property.
     */
-    public function setData(?CreateOwnerPortalResponseSchemaData $value): void {
+    public function setData(?OwnerPortalLink $value): void {
         $this->data = $value;
     }
 

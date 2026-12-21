@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetEventDetailSchema implements Parsable 
 {
     /**
-     * @var GetEventDetailSchemaData|null $data The data property
+     * @var EventExpanded|null $data The data property
     */
-    private ?GetEventDetailSchemaData $data = null;
+    private ?EventExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetEventDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetEventDetailSchemaData|null
+     * @return EventExpanded|null
     */
-    public function getData(): ?GetEventDetailSchemaData {
+    public function getData(): ?EventExpanded {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetEventDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetEventDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([EventExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetEventDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetEventDetailSchemaData|null $value Value to set for the data property.
+     * @param EventExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetEventDetailSchemaData $value): void {
+    public function setData(?EventExpanded $value): void {
         $this->data = $value;
     }
 

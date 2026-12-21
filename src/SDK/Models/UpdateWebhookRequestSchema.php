@@ -19,7 +19,7 @@ class UpdateWebhookRequestSchema implements Parsable
     private ?bool $disabled = null;
     
     /**
-     * @var array<UpdateWebhookRequestSchema_events>|null $events The events property
+     * @var array<WebhookEvent>|null $events The events property
     */
     private ?array $events = null;
     
@@ -60,7 +60,7 @@ class UpdateWebhookRequestSchema implements Parsable
 
     /**
      * Gets the events property value. The events property
-     * @return array<UpdateWebhookRequestSchema_events>|null
+     * @return array<WebhookEvent>|null
     */
     public function getEvents(): ?array {
         return $this->events;
@@ -75,7 +75,7 @@ class UpdateWebhookRequestSchema implements Parsable
         return  [
             'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
             'disabled' => fn(ParseNode $n) => $o->setDisabled($n->getBooleanValue()),
-            'events' => fn(ParseNode $n) => $o->setEvents($n->getCollectionOfEnumValues(UpdateWebhookRequestSchema_events::class)),
+            'events' => fn(ParseNode $n) => $o->setEvents($n->getCollectionOfEnumValues(WebhookEvent::class)),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'url' => fn(ParseNode $n) => $o->setUrl($n->getStringValue()),
         ];
@@ -127,7 +127,7 @@ class UpdateWebhookRequestSchema implements Parsable
 
     /**
      * Sets the events property value. The events property
-     * @param array<UpdateWebhookRequestSchema_events>|null $value Value to set for the events property.
+     * @param array<WebhookEvent>|null $value Value to set for the events property.
     */
     public function setEvents(?array $value): void {
         $this->events = $value;

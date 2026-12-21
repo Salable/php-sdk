@@ -2,6 +2,8 @@
 
 namespace Salable\SDK\Api\Plans\Item;
 
+use Salable\SDK\Models\BooleanString;
+
 /**
  * Retrieve Plan
 */
@@ -13,16 +15,16 @@ class PlansItemRequestBuilderGetQueryParameters
     public array $expand;
     
     /**
-     * @var bool|null $includeArchived 
+     * @var BooleanString|null $includeArchived 
     */
-    public ?bool $includeArchived = null;
+    public ?BooleanString $includeArchived = null;
     
     /**
      * Instantiates a new PlansItemRequestBuilderGetQueryParameters and sets the default values.
      * @param array<GetExpandQueryParameterType>|null $expand 
-     * @param bool|null $includeArchived 
+     * @param BooleanString|null $includeArchived 
     */
-    public function __construct(?array $expand = null, ?bool $includeArchived = null) {
+    public function __construct(?array $expand = null, ?BooleanString $includeArchived = null) {
         $this->expand = $expand?? [];
         $this->includeArchived = $includeArchived;
     }

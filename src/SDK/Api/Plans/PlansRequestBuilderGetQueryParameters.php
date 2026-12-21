@@ -2,6 +2,9 @@
 
 namespace Salable\SDK\Api\Plans;
 
+use Salable\SDK\Models\BooleanString;
+use Salable\SDK\Models\Currency;
+
 /**
  * List Plans
 */
@@ -18,9 +21,9 @@ class PlansRequestBuilderGetQueryParameters
     public ?string $before = null;
     
     /**
-     * @var GetCurrencyQueryParameterType|null $currency 
+     * @var Currency|null $currency 
     */
-    public ?GetCurrencyQueryParameterType $currency = null;
+    public ?Currency $currency = null;
     
     /**
      * @var array<GetExpandQueryParameterType> $expand 
@@ -28,14 +31,14 @@ class PlansRequestBuilderGetQueryParameters
     public array $expand;
     
     /**
-     * @var bool|null $includeArchived 
+     * @var BooleanString|null $includeArchived 
     */
-    public ?bool $includeArchived = null;
+    public ?BooleanString $includeArchived = null;
     
     /**
-     * @var GetIncludeFilterOptionsQueryParameterType|null $includeFilterOptions 
+     * @var BooleanString|null $includeFilterOptions 
     */
-    public ?GetIncludeFilterOptionsQueryParameterType $includeFilterOptions = null;
+    public ?BooleanString $includeFilterOptions = null;
     
     /**
      * @var GetIntervalQueryParameterType|null $interval 
@@ -81,10 +84,10 @@ class PlansRequestBuilderGetQueryParameters
      * Instantiates a new PlansRequestBuilderGetQueryParameters and sets the default values.
      * @param string|null $after 
      * @param string|null $before 
-     * @param GetCurrencyQueryParameterType|null $currency 
+     * @param Currency|null $currency 
      * @param array<GetExpandQueryParameterType>|null $expand 
-     * @param bool|null $includeArchived 
-     * @param GetIncludeFilterOptionsQueryParameterType|null $includeFilterOptions 
+     * @param BooleanString|null $includeArchived 
+     * @param BooleanString|null $includeFilterOptions 
      * @param GetIntervalQueryParameterType|null $interval 
      * @param string|null $intervalCount 
      * @param string|null $isActive 
@@ -94,7 +97,7 @@ class PlansRequestBuilderGetQueryParameters
      * @param string|null $search 
      * @param string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, product:asc, product:desc, status:asc, status:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
     */
-    public function __construct(?string $after = null, ?string $before = null, ?GetCurrencyQueryParameterType $currency = null, ?array $expand = null, ?bool $includeArchived = null, ?GetIncludeFilterOptionsQueryParameterType $includeFilterOptions = null, ?GetIntervalQueryParameterType $interval = null, ?string $intervalCount = null, ?string $isActive = null, ?int $limit = null, ?array $product = null, ?array $productId = null, ?string $search = null, ?string $sort = null) {
+    public function __construct(?string $after = null, ?string $before = null, ?Currency $currency = null, ?array $expand = null, ?BooleanString $includeArchived = null, ?BooleanString $includeFilterOptions = null, ?GetIntervalQueryParameterType $interval = null, ?string $intervalCount = null, ?string $isActive = null, ?int $limit = null, ?array $product = null, ?array $productId = null, ?string $search = null, ?string $sort = null) {
         $this->after = $after;
         $this->before = $before;
         $this->currency = $currency;

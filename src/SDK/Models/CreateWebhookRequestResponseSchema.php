@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CreateWebhookRequestResponseSchema implements Parsable 
 {
     /**
-     * @var CreateWebhookRequestResponseSchemaData|null $data The data property
+     * @var Webhook|null $data The data property
     */
-    private ?CreateWebhookRequestResponseSchemaData $data = null;
+    private ?Webhook $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class CreateWebhookRequestResponseSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return CreateWebhookRequestResponseSchemaData|null
+     * @return Webhook|null
     */
-    public function getData(): ?CreateWebhookRequestResponseSchemaData {
+    public function getData(): ?Webhook {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class CreateWebhookRequestResponseSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreateWebhookRequestResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Webhook::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class CreateWebhookRequestResponseSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param CreateWebhookRequestResponseSchemaData|null $value Value to set for the data property.
+     * @param Webhook|null $value Value to set for the data property.
     */
-    public function setData(?CreateWebhookRequestResponseSchemaData $value): void {
+    public function setData(?Webhook $value): void {
         $this->data = $value;
     }
 

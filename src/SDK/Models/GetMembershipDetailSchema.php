@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetMembershipDetailSchema implements Parsable 
 {
     /**
-     * @var GetMembershipDetailSchemaData|null $data The data property
+     * @var MembershipWithGroup|null $data The data property
     */
-    private ?GetMembershipDetailSchemaData $data = null;
+    private ?MembershipWithGroup $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetMembershipDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetMembershipDetailSchemaData|null
+     * @return MembershipWithGroup|null
     */
-    public function getData(): ?GetMembershipDetailSchemaData {
+    public function getData(): ?MembershipWithGroup {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetMembershipDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetMembershipDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([MembershipWithGroup::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetMembershipDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetMembershipDetailSchemaData|null $value Value to set for the data property.
+     * @param MembershipWithGroup|null $value Value to set for the data property.
     */
-    public function setData(?GetMembershipDetailSchemaData $value): void {
+    public function setData(?MembershipWithGroup $value): void {
         $this->data = $value;
     }
 

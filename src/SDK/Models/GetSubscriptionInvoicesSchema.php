@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetSubscriptionInvoicesSchema implements Parsable 
 {
     /**
-     * @var array<GetSubscriptionInvoicesSchemaData>|null $data The data property
+     * @var array<Invoice>|null $data The data property
     */
     private ?array $data = null;
     
@@ -24,7 +24,7 @@ class GetSubscriptionInvoicesSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetSubscriptionInvoicesSchemaData>|null
+     * @return array<Invoice>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -37,7 +37,7 @@ class GetSubscriptionInvoicesSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetSubscriptionInvoicesSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([Invoice::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
@@ -51,7 +51,7 @@ class GetSubscriptionInvoicesSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetSubscriptionInvoicesSchemaData>|null $value Value to set for the data property.
+     * @param array<Invoice>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

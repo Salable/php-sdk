@@ -15,7 +15,7 @@ class GetGroupsListSchema implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var array<GetGroupsListSchemaData>|null $data The data property
+     * @var array<GroupWithOwner>|null $data The data property
     */
     private ?array $data = null;
     
@@ -65,7 +65,7 @@ class GetGroupsListSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetGroupsListSchemaData>|null
+     * @return array<GroupWithOwner>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -78,7 +78,7 @@ class GetGroupsListSchema implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetGroupsListSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GroupWithOwner::class, 'createFromDiscriminatorValue'])),
             'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
             'nextCursor' => fn(ParseNode $n) => $o->setNextCursor($n->getStringValue()),
             'previousCursor' => fn(ParseNode $n) => $o->setPreviousCursor($n->getStringValue()),
@@ -141,7 +141,7 @@ class GetGroupsListSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetGroupsListSchemaData>|null $value Value to set for the data property.
+     * @param array<GroupWithOwner>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

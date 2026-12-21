@@ -24,9 +24,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
     private ?string $cancelUrl = null;
     
     /**
-     * @var GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference|null $cardPrefillPreference Controls how saved payment methods are handled. Options: "always" (always save), "choice" (customer chooses), "none" (never save). Defaults to product setting if not specified.
+     * @var CardPrefillPreference|null $cardPrefillPreference Controls how saved payment methods are handled. Options: "always" (always save), "choice" (customer chooses), "none" (never save). Defaults to product setting if not specified.
     */
-    private ?GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference $cardPrefillPreference = null;
+    private ?CardPrefillPreference $cardPrefillPreference = null;
     
     /**
      * @var bool|null $collectBillingAddress Whether to collect the customer billing address during checkout. Defaults to product setting if not specified.
@@ -39,12 +39,12 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
     private ?bool $collectShippingAddress = null;
     
     /**
-     * @var GenerateQuickCheckoutLinkRequestSchema_currency|null $currency The case-insensitive three-letter ISO 4217 currency code (e.g., USD, GBP, EUR). Input is normalized to canonical uppercase. If not provided the checkout will use geolocation. For geolocation to work all line item prices on the plan must have the same default currency.
+     * @var Currency|null $currency The case-insensitive three-letter ISO 4217 currency code (e.g., USD, GBP, EUR). Input is normalized to canonical uppercase. If not provided the checkout will use geolocation. For geolocation to work all line item prices on the plan must have the same default currency.
     */
-    private ?GenerateQuickCheckoutLinkRequestSchema_currency $currency = null;
+    private ?Currency $currency = null;
     
     /**
-     * @var array<Discounts>|null $discounts A single Stripe coupon or promotion code to apply to the checkout session.
+     * @var array<QuickCheckoutDiscount>|null $discounts A single Stripe coupon or promotion code to apply to the checkout session.
     */
     private ?array $discounts = null;
     
@@ -59,9 +59,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
     private ?string $grantee = null;
     
     /**
-     * @var GenerateQuickCheckoutLinkRequestSchema_interval|null $interval The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
+     * @var BillingInterval|null $interval The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
     */
-    private ?GenerateQuickCheckoutLinkRequestSchema_interval $interval = null;
+    private ?BillingInterval $interval = null;
     
     /**
      * @var float|null $intervalCount The number of intervals between billings. For example, intervalCount of 3 with interval of month represents billing every 3 months.
@@ -69,9 +69,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
     private ?float $intervalCount = null;
     
     /**
-     * @var GenerateQuickCheckoutLinkRequestSchemaMe2|null $metadata Optionally set config for each line item by using the line item slug as the key in the object.
+     * @var QuickCheckoutMetadata|null $metadata Optionally set config for each line item by using the line item slug as the key in the object.
     */
-    private ?GenerateQuickCheckoutLinkRequestSchemaMe2 $metadata = null;
+    private ?QuickCheckoutMetadata $metadata = null;
     
     /**
      * @var string|null $owner The unique identifier for the owner who will purchase the subscription
@@ -79,9 +79,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
     private ?string $owner = null;
     
     /**
-     * @var GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection|null $paymentMethodCollection Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
+     * @var PaymentMethodCollection|null $paymentMethodCollection Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
     */
-    private ?GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection $paymentMethodCollection = null;
+    private ?PaymentMethodCollection $paymentMethodCollection = null;
     
     /**
      * @var string|null $planId The unique identifier of the plan to checkout
@@ -133,9 +133,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Gets the cardPrefillPreference property value. Controls how saved payment methods are handled. Options: "always" (always save), "choice" (customer chooses), "none" (never save). Defaults to product setting if not specified.
-     * @return GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference|null
+     * @return CardPrefillPreference|null
     */
-    public function getCardPrefillPreference(): ?GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference {
+    public function getCardPrefillPreference(): ?CardPrefillPreference {
         return $this->cardPrefillPreference;
     }
 
@@ -157,15 +157,15 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Gets the currency property value. The case-insensitive three-letter ISO 4217 currency code (e.g., USD, GBP, EUR). Input is normalized to canonical uppercase. If not provided the checkout will use geolocation. For geolocation to work all line item prices on the plan must have the same default currency.
-     * @return GenerateQuickCheckoutLinkRequestSchema_currency|null
+     * @return Currency|null
     */
-    public function getCurrency(): ?GenerateQuickCheckoutLinkRequestSchema_currency {
+    public function getCurrency(): ?Currency {
         return $this->currency;
     }
 
     /**
      * Gets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-     * @return array<Discounts>|null
+     * @return array<QuickCheckoutDiscount>|null
     */
     public function getDiscounts(): ?array {
         return $this->discounts;
@@ -189,18 +189,18 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
             'allowPromoCodes' => fn(ParseNode $n) => $o->setAllowPromoCodes($n->getBooleanValue()),
             'automaticTax' => fn(ParseNode $n) => $o->setAutomaticTax($n->getBooleanValue()),
             'cancelUrl' => fn(ParseNode $n) => $o->setCancelUrl($n->getStringValue()),
-            'cardPrefillPreference' => fn(ParseNode $n) => $o->setCardPrefillPreference($n->getEnumValue(GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference::class)),
+            'cardPrefillPreference' => fn(ParseNode $n) => $o->setCardPrefillPreference($n->getEnumValue(CardPrefillPreference::class)),
             'collectBillingAddress' => fn(ParseNode $n) => $o->setCollectBillingAddress($n->getBooleanValue()),
             'collectShippingAddress' => fn(ParseNode $n) => $o->setCollectShippingAddress($n->getBooleanValue()),
-            'currency' => fn(ParseNode $n) => $o->setCurrency($n->getEnumValue(GenerateQuickCheckoutLinkRequestSchema_currency::class)),
-            'discounts' => fn(ParseNode $n) => $o->setDiscounts($n->getCollectionOfObjectValues([Discounts::class, 'createFromDiscriminatorValue'])),
+            'currency' => fn(ParseNode $n) => $o->setCurrency($n->getEnumValue(Currency::class)),
+            'discounts' => fn(ParseNode $n) => $o->setDiscounts($n->getCollectionOfObjectValues([QuickCheckoutDiscount::class, 'createFromDiscriminatorValue'])),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
             'grantee' => fn(ParseNode $n) => $o->setGrantee($n->getStringValue()),
-            'interval' => fn(ParseNode $n) => $o->setInterval($n->getObjectValue([GenerateQuickCheckoutLinkRequestSchema_interval::class, 'createFromDiscriminatorValue'])),
+            'interval' => fn(ParseNode $n) => $o->setInterval($n->getEnumValue(BillingInterval::class)),
             'intervalCount' => fn(ParseNode $n) => $o->setIntervalCount($n->getFloatValue()),
-            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([GenerateQuickCheckoutLinkRequestSchemaMe2::class, 'createFromDiscriminatorValue'])),
+            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([QuickCheckoutMetadata::class, 'createFromDiscriminatorValue'])),
             'owner' => fn(ParseNode $n) => $o->setOwner($n->getStringValue()),
-            'paymentMethodCollection' => fn(ParseNode $n) => $o->setPaymentMethodCollection($n->getEnumValue(GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection::class)),
+            'paymentMethodCollection' => fn(ParseNode $n) => $o->setPaymentMethodCollection($n->getEnumValue(PaymentMethodCollection::class)),
             'planId' => fn(ParseNode $n) => $o->setPlanId($n->getStringValue()),
             'successUrl' => fn(ParseNode $n) => $o->setSuccessUrl($n->getStringValue()),
             'trialPeriodDays' => fn(ParseNode $n) => $o->setTrialPeriodDays($n->getFloatValue()),
@@ -217,9 +217,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Gets the interval property value. The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
-     * @return GenerateQuickCheckoutLinkRequestSchema_interval|null
+     * @return BillingInterval|null
     */
-    public function getInterval(): ?GenerateQuickCheckoutLinkRequestSchema_interval {
+    public function getInterval(): ?BillingInterval {
         return $this->interval;
     }
 
@@ -233,9 +233,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Gets the metadata property value. Optionally set config for each line item by using the line item slug as the key in the object.
-     * @return GenerateQuickCheckoutLinkRequestSchemaMe2|null
+     * @return QuickCheckoutMetadata|null
     */
-    public function getMetadata(): ?GenerateQuickCheckoutLinkRequestSchemaMe2 {
+    public function getMetadata(): ?QuickCheckoutMetadata {
         return $this->metadata;
     }
 
@@ -249,9 +249,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Gets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
-     * @return GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection|null
+     * @return PaymentMethodCollection|null
     */
-    public function getPaymentMethodCollection(): ?GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection {
+    public function getPaymentMethodCollection(): ?PaymentMethodCollection {
         return $this->paymentMethodCollection;
     }
 
@@ -294,7 +294,7 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
         $writer->writeCollectionOfObjectValues('discounts', $this->getDiscounts());
         $writer->writeStringValue('email', $this->getEmail());
         $writer->writeStringValue('grantee', $this->getGrantee());
-        $writer->writeObjectValue('interval', $this->getInterval());
+        $writer->writeEnumValue('interval', $this->getInterval());
         $writer->writeFloatValue('intervalCount', $this->getIntervalCount());
         $writer->writeObjectValue('metadata', $this->getMetadata());
         $writer->writeStringValue('owner', $this->getOwner());
@@ -330,9 +330,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Sets the cardPrefillPreference property value. Controls how saved payment methods are handled. Options: "always" (always save), "choice" (customer chooses), "none" (never save). Defaults to product setting if not specified.
-     * @param GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference|null $value Value to set for the cardPrefillPreference property.
+     * @param CardPrefillPreference|null $value Value to set for the cardPrefillPreference property.
     */
-    public function setCardPrefillPreference(?GenerateQuickCheckoutLinkRequestSchema_cardPrefillPreference $value): void {
+    public function setCardPrefillPreference(?CardPrefillPreference $value): void {
         $this->cardPrefillPreference = $value;
     }
 
@@ -354,15 +354,15 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Sets the currency property value. The case-insensitive three-letter ISO 4217 currency code (e.g., USD, GBP, EUR). Input is normalized to canonical uppercase. If not provided the checkout will use geolocation. For geolocation to work all line item prices on the plan must have the same default currency.
-     * @param GenerateQuickCheckoutLinkRequestSchema_currency|null $value Value to set for the currency property.
+     * @param Currency|null $value Value to set for the currency property.
     */
-    public function setCurrency(?GenerateQuickCheckoutLinkRequestSchema_currency $value): void {
+    public function setCurrency(?Currency $value): void {
         $this->currency = $value;
     }
 
     /**
      * Sets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-     * @param array<Discounts>|null $value Value to set for the discounts property.
+     * @param array<QuickCheckoutDiscount>|null $value Value to set for the discounts property.
     */
     public function setDiscounts(?array $value): void {
         $this->discounts = $value;
@@ -386,9 +386,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Sets the interval property value. The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
-     * @param GenerateQuickCheckoutLinkRequestSchema_interval|null $value Value to set for the interval property.
+     * @param BillingInterval|null $value Value to set for the interval property.
     */
-    public function setInterval(?GenerateQuickCheckoutLinkRequestSchema_interval $value): void {
+    public function setInterval(?BillingInterval $value): void {
         $this->interval = $value;
     }
 
@@ -402,9 +402,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Sets the metadata property value. Optionally set config for each line item by using the line item slug as the key in the object.
-     * @param GenerateQuickCheckoutLinkRequestSchemaMe2|null $value Value to set for the metadata property.
+     * @param QuickCheckoutMetadata|null $value Value to set for the metadata property.
     */
-    public function setMetadata(?GenerateQuickCheckoutLinkRequestSchemaMe2 $value): void {
+    public function setMetadata(?QuickCheckoutMetadata $value): void {
         $this->metadata = $value;
     }
 
@@ -418,9 +418,9 @@ class GenerateQuickCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Sets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
-     * @param GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection|null $value Value to set for the paymentMethodCollection property.
+     * @param PaymentMethodCollection|null $value Value to set for the paymentMethodCollection property.
     */
-    public function setPaymentMethodCollection(?GenerateQuickCheckoutLinkRequestSchema_paymentMethodCollection $value): void {
+    public function setPaymentMethodCollection(?PaymentMethodCollection $value): void {
         $this->paymentMethodCollection = $value;
     }
 

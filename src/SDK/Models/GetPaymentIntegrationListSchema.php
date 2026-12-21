@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetPaymentIntegrationListSchema implements Parsable 
 {
     /**
-     * @var array<GetPaymentIntegrationListSchemaData>|null $data The data property
+     * @var array<PaymentIntegration>|null $data The data property
     */
     private ?array $data = null;
     
@@ -44,7 +44,7 @@ class GetPaymentIntegrationListSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetPaymentIntegrationListSchemaData>|null
+     * @return array<PaymentIntegration>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -57,7 +57,7 @@ class GetPaymentIntegrationListSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetPaymentIntegrationListSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([PaymentIntegration::class, 'createFromDiscriminatorValue'])),
             'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
             'nextCursor' => fn(ParseNode $n) => $o->setNextCursor($n->getStringValue()),
             'previousCursor' => fn(ParseNode $n) => $o->setPreviousCursor($n->getStringValue()),
@@ -111,7 +111,7 @@ class GetPaymentIntegrationListSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetPaymentIntegrationListSchemaData>|null $value Value to set for the data property.
+     * @param array<PaymentIntegration>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

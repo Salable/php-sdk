@@ -4,6 +4,8 @@ namespace Salable\SDK\Api\Plans;
 
 use Microsoft\Kiota\Abstractions\BaseRequestConfiguration;
 use Microsoft\Kiota\Abstractions\RequestOption;
+use Salable\SDK\Models\BooleanString;
+use Salable\SDK\Models\Currency;
 
 /**
  * Configuration for the request such as headers, query parameters, and middleware options.
@@ -30,10 +32,10 @@ class PlansRequestBuilderGetRequestConfiguration extends BaseRequestConfiguratio
      * Instantiates a new PlansRequestBuilderGetQueryParameters.
      * @param string|null $after 
      * @param string|null $before 
-     * @param GetCurrencyQueryParameterType|null $currency 
+     * @param Currency|null $currency 
      * @param array<GetExpandQueryParameterType>|null $expand 
-     * @param bool|null $includeArchived 
-     * @param GetIncludeFilterOptionsQueryParameterType|null $includeFilterOptions 
+     * @param BooleanString|null $includeArchived 
+     * @param BooleanString|null $includeFilterOptions 
      * @param GetIntervalQueryParameterType|null $interval 
      * @param string|null $intervalCount 
      * @param string|null $isActive 
@@ -44,7 +46,7 @@ class PlansRequestBuilderGetRequestConfiguration extends BaseRequestConfiguratio
      * @param string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, product:asc, product:desc, status:asc, status:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
      * @return PlansRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?GetCurrencyQueryParameterType $currency = null, ?array $expand = null, ?bool $includeArchived = null, ?GetIncludeFilterOptionsQueryParameterType $includeFilterOptions = null, ?GetIntervalQueryParameterType $interval = null, ?string $intervalCount = null, ?string $isActive = null, ?int $limit = null, ?array $product = null, ?array $productId = null, ?string $search = null, ?string $sort = null): PlansRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?Currency $currency = null, ?array $expand = null, ?BooleanString $includeArchived = null, ?BooleanString $includeFilterOptions = null, ?GetIntervalQueryParameterType $interval = null, ?string $intervalCount = null, ?string $isActive = null, ?int $limit = null, ?array $product = null, ?array $productId = null, ?string $search = null, ?string $sort = null): PlansRequestBuilderGetQueryParameters {
         return new PlansRequestBuilderGetQueryParameters($after, $before, $currency, $expand, $includeArchived, $includeFilterOptions, $interval, $intervalCount, $isActive, $limit, $product, $productId, $search, $sort);
     }
 

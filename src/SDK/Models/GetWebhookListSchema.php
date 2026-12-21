@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetWebhookListSchema implements Parsable 
 {
     /**
-     * @var array<GetWebhookListSchemaData>|null $data The data property
+     * @var array<WebhookWithEventTypes>|null $data The data property
     */
     private ?array $data = null;
     
@@ -44,7 +44,7 @@ class GetWebhookListSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetWebhookListSchemaData>|null
+     * @return array<WebhookWithEventTypes>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -57,7 +57,7 @@ class GetWebhookListSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetWebhookListSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([WebhookWithEventTypes::class, 'createFromDiscriminatorValue'])),
             'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
             'nextCursor' => fn(ParseNode $n) => $o->setNextCursor($n->getStringValue()),
             'previousCursor' => fn(ParseNode $n) => $o->setPreviousCursor($n->getStringValue()),
@@ -111,7 +111,7 @@ class GetWebhookListSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetWebhookListSchemaData>|null $value Value to set for the data property.
+     * @param array<WebhookWithEventTypes>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

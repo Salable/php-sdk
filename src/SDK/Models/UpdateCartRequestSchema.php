@@ -9,14 +9,14 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class UpdateCartRequestSchema implements Parsable 
 {
     /**
-     * @var array<CartItems>|null $cartItems The cartItems property
+     * @var array<CartItemUpdate>|null $cartItems The cartItems property
     */
     private ?array $cartItems = null;
     
     /**
-     * @var UpdateCartRequestSchema_currency|null $currency The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. Omit this property to leave the currency unchanged, or set it to `null` to clear the cart currency.
+     * @var Currency|null $currency The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. Omit this property to leave the currency unchanged, or set it to `null` to clear the cart currency.
     */
-    private ?UpdateCartRequestSchema_currency $currency = null;
+    private ?Currency $currency = null;
     
     /**
      * @var string|null $owner An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
@@ -34,7 +34,7 @@ class UpdateCartRequestSchema implements Parsable
 
     /**
      * Gets the cartItems property value. The cartItems property
-     * @return array<CartItems>|null
+     * @return array<CartItemUpdate>|null
     */
     public function getCartItems(): ?array {
         return $this->cartItems;
@@ -42,9 +42,9 @@ class UpdateCartRequestSchema implements Parsable
 
     /**
      * Gets the currency property value. The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. Omit this property to leave the currency unchanged, or set it to `null` to clear the cart currency.
-     * @return UpdateCartRequestSchema_currency|null
+     * @return Currency|null
     */
-    public function getCurrency(): ?UpdateCartRequestSchema_currency {
+    public function getCurrency(): ?Currency {
         return $this->currency;
     }
 
@@ -55,8 +55,8 @@ class UpdateCartRequestSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'cartItems' => fn(ParseNode $n) => $o->setCartItems($n->getCollectionOfObjectValues([CartItems::class, 'createFromDiscriminatorValue'])),
-            'currency' => fn(ParseNode $n) => $o->setCurrency($n->getObjectValue([UpdateCartRequestSchema_currency::class, 'createFromDiscriminatorValue'])),
+            'cartItems' => fn(ParseNode $n) => $o->setCartItems($n->getCollectionOfObjectValues([CartItemUpdate::class, 'createFromDiscriminatorValue'])),
+            'currency' => fn(ParseNode $n) => $o->setCurrency($n->getEnumValue(Currency::class)),
             'owner' => fn(ParseNode $n) => $o->setOwner($n->getStringValue()),
         ];
     }
@@ -75,13 +75,13 @@ class UpdateCartRequestSchema implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeCollectionOfObjectValues('cartItems', $this->getCartItems());
-        $writer->writeObjectValue('currency', $this->getCurrency());
+        $writer->writeEnumValue('currency', $this->getCurrency());
         $writer->writeStringValue('owner', $this->getOwner());
     }
 
     /**
      * Sets the cartItems property value. The cartItems property
-     * @param array<CartItems>|null $value Value to set for the cartItems property.
+     * @param array<CartItemUpdate>|null $value Value to set for the cartItems property.
     */
     public function setCartItems(?array $value): void {
         $this->cartItems = $value;
@@ -89,9 +89,9 @@ class UpdateCartRequestSchema implements Parsable
 
     /**
      * Sets the currency property value. The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. Omit this property to leave the currency unchanged, or set it to `null` to clear the cart currency.
-     * @param UpdateCartRequestSchema_currency|null $value Value to set for the currency property.
+     * @param Currency|null $value Value to set for the currency property.
     */
-    public function setCurrency(?UpdateCartRequestSchema_currency $value): void {
+    public function setCurrency(?Currency $value): void {
         $this->currency = $value;
     }
 

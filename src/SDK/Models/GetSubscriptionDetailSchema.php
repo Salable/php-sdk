@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetSubscriptionDetailSchema implements Parsable 
 {
     /**
-     * @var GetSubscriptionDetailSchemaData|null $data The data property
+     * @var SubscriptionExpanded|null $data The data property
     */
-    private ?GetSubscriptionDetailSchemaData $data = null;
+    private ?SubscriptionExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetSubscriptionDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetSubscriptionDetailSchemaData|null
+     * @return SubscriptionExpanded|null
     */
-    public function getData(): ?GetSubscriptionDetailSchemaData {
+    public function getData(): ?SubscriptionExpanded {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetSubscriptionDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetSubscriptionDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([SubscriptionExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetSubscriptionDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetSubscriptionDetailSchemaData|null $value Value to set for the data property.
+     * @param SubscriptionExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetSubscriptionDetailSchemaData $value): void {
+    public function setData(?SubscriptionExpanded $value): void {
         $this->data = $value;
     }
 

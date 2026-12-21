@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetGroupDetailSchema implements Parsable 
 {
     /**
-     * @var GetGroupDetailSchemaData|null $data The data property
+     * @var GroupExpanded|null $data The data property
     */
-    private ?GetGroupDetailSchemaData $data = null;
+    private ?GroupExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetGroupDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetGroupDetailSchemaData|null
+     * @return GroupExpanded|null
     */
-    public function getData(): ?GetGroupDetailSchemaData {
+    public function getData(): ?GroupExpanded {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetGroupDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetGroupDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GroupExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetGroupDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetGroupDetailSchemaData|null $value Value to set for the data property.
+     * @param GroupExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetGroupDetailSchemaData $value): void {
+    public function setData(?GroupExpanded $value): void {
         $this->data = $value;
     }
 

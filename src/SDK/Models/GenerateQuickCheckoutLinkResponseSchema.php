@@ -15,9 +15,9 @@ class GenerateQuickCheckoutLinkResponseSchema implements AdditionalDataHolder, P
     private ?array $additionalData = null;
     
     /**
-     * @var GenerateQuickCheckoutLinkResponseSchemaData|null $data The data property
+     * @var QuickCheckoutLink|null $data The data property
     */
-    private ?GenerateQuickCheckoutLinkResponseSchemaData $data = null;
+    private ?QuickCheckoutLink $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class GenerateQuickCheckoutLinkResponseSchema implements AdditionalDataHolder, P
 
     /**
      * Gets the data property value. The data property
-     * @return GenerateQuickCheckoutLinkResponseSchemaData|null
+     * @return QuickCheckoutLink|null
     */
-    public function getData(): ?GenerateQuickCheckoutLinkResponseSchemaData {
+    public function getData(): ?QuickCheckoutLink {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class GenerateQuickCheckoutLinkResponseSchema implements AdditionalDataHolder, P
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GenerateQuickCheckoutLinkResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([QuickCheckoutLink::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class GenerateQuickCheckoutLinkResponseSchema implements AdditionalDataHolder, P
 
     /**
      * Sets the data property value. The data property
-     * @param GenerateQuickCheckoutLinkResponseSchemaData|null $value Value to set for the data property.
+     * @param QuickCheckoutLink|null $value Value to set for the data property.
     */
-    public function setData(?GenerateQuickCheckoutLinkResponseSchemaData $value): void {
+    public function setData(?QuickCheckoutLink $value): void {
         $this->data = $value;
     }
 

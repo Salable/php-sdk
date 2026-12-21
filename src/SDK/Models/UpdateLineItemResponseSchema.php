@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class UpdateLineItemResponseSchema implements Parsable 
 {
     /**
-     * @var UpdateLineItemResponseSchemaData|null $data The data property
+     * @var LineItem|null $data The data property
     */
-    private ?UpdateLineItemResponseSchemaData $data = null;
+    private ?LineItem $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class UpdateLineItemResponseSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return UpdateLineItemResponseSchemaData|null
+     * @return LineItem|null
     */
-    public function getData(): ?UpdateLineItemResponseSchemaData {
+    public function getData(): ?LineItem {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class UpdateLineItemResponseSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([UpdateLineItemResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([LineItem::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class UpdateLineItemResponseSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param UpdateLineItemResponseSchemaData|null $value Value to set for the data property.
+     * @param LineItem|null $value Value to set for the data property.
     */
-    public function setData(?UpdateLineItemResponseSchemaData $value): void {
+    public function setData(?LineItem $value): void {
         $this->data = $value;
     }
 

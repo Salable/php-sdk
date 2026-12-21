@@ -24,9 +24,9 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
     private ?string $cancelUrl = null;
     
     /**
-     * @var GenerateCheckoutLinkRequestSchema_cardPrefillPreference|null $cardPrefillPreference The cardPrefillPreference property
+     * @var CardPrefillPreference|null $cardPrefillPreference The cardPrefillPreference property
     */
-    private ?GenerateCheckoutLinkRequestSchema_cardPrefillPreference $cardPrefillPreference = null;
+    private ?CardPrefillPreference $cardPrefillPreference = null;
     
     /**
      * @var bool|null $collectBillingAddress The collectBillingAddress property
@@ -39,7 +39,7 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
     private ?bool $collectShippingAddress = null;
     
     /**
-     * @var array<GenerateCheckoutLinkRequestSchemaDiscounts>|null $discounts A single Stripe coupon or promotion code to apply to the checkout session.
+     * @var array<CheckoutDiscount>|null $discounts A single Stripe coupon or promotion code to apply to the checkout session.
     */
     private ?array $discounts = null;
     
@@ -49,9 +49,9 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
     private ?string $email = null;
     
     /**
-     * @var GenerateCheckoutLinkRequestSchema_paymentMethodCollection|null $paymentMethodCollection Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
+     * @var PaymentMethodCollection|null $paymentMethodCollection Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
     */
-    private ?GenerateCheckoutLinkRequestSchema_paymentMethodCollection $paymentMethodCollection = null;
+    private ?PaymentMethodCollection $paymentMethodCollection = null;
     
     /**
      * @var string|null $successUrl The successUrl property
@@ -98,9 +98,9 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Gets the cardPrefillPreference property value. The cardPrefillPreference property
-     * @return GenerateCheckoutLinkRequestSchema_cardPrefillPreference|null
+     * @return CardPrefillPreference|null
     */
-    public function getCardPrefillPreference(): ?GenerateCheckoutLinkRequestSchema_cardPrefillPreference {
+    public function getCardPrefillPreference(): ?CardPrefillPreference {
         return $this->cardPrefillPreference;
     }
 
@@ -122,7 +122,7 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Gets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-     * @return array<GenerateCheckoutLinkRequestSchemaDiscounts>|null
+     * @return array<CheckoutDiscount>|null
     */
     public function getDiscounts(): ?array {
         return $this->discounts;
@@ -146,12 +146,12 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
             'allowPromoCodes' => fn(ParseNode $n) => $o->setAllowPromoCodes($n->getBooleanValue()),
             'automaticTax' => fn(ParseNode $n) => $o->setAutomaticTax($n->getBooleanValue()),
             'cancelUrl' => fn(ParseNode $n) => $o->setCancelUrl($n->getStringValue()),
-            'cardPrefillPreference' => fn(ParseNode $n) => $o->setCardPrefillPreference($n->getEnumValue(GenerateCheckoutLinkRequestSchema_cardPrefillPreference::class)),
+            'cardPrefillPreference' => fn(ParseNode $n) => $o->setCardPrefillPreference($n->getEnumValue(CardPrefillPreference::class)),
             'collectBillingAddress' => fn(ParseNode $n) => $o->setCollectBillingAddress($n->getBooleanValue()),
             'collectShippingAddress' => fn(ParseNode $n) => $o->setCollectShippingAddress($n->getBooleanValue()),
-            'discounts' => fn(ParseNode $n) => $o->setDiscounts($n->getCollectionOfObjectValues([GenerateCheckoutLinkRequestSchemaDiscounts::class, 'createFromDiscriminatorValue'])),
+            'discounts' => fn(ParseNode $n) => $o->setDiscounts($n->getCollectionOfObjectValues([CheckoutDiscount::class, 'createFromDiscriminatorValue'])),
             'email' => fn(ParseNode $n) => $o->setEmail($n->getStringValue()),
-            'paymentMethodCollection' => fn(ParseNode $n) => $o->setPaymentMethodCollection($n->getEnumValue(GenerateCheckoutLinkRequestSchema_paymentMethodCollection::class)),
+            'paymentMethodCollection' => fn(ParseNode $n) => $o->setPaymentMethodCollection($n->getEnumValue(PaymentMethodCollection::class)),
             'successUrl' => fn(ParseNode $n) => $o->setSuccessUrl($n->getStringValue()),
             'trialPeriodDays' => fn(ParseNode $n) => $o->setTrialPeriodDays($n->getFloatValue()),
         ];
@@ -159,9 +159,9 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Gets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
-     * @return GenerateCheckoutLinkRequestSchema_paymentMethodCollection|null
+     * @return PaymentMethodCollection|null
     */
-    public function getPaymentMethodCollection(): ?GenerateCheckoutLinkRequestSchema_paymentMethodCollection {
+    public function getPaymentMethodCollection(): ?PaymentMethodCollection {
         return $this->paymentMethodCollection;
     }
 
@@ -225,9 +225,9 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Sets the cardPrefillPreference property value. The cardPrefillPreference property
-     * @param GenerateCheckoutLinkRequestSchema_cardPrefillPreference|null $value Value to set for the cardPrefillPreference property.
+     * @param CardPrefillPreference|null $value Value to set for the cardPrefillPreference property.
     */
-    public function setCardPrefillPreference(?GenerateCheckoutLinkRequestSchema_cardPrefillPreference $value): void {
+    public function setCardPrefillPreference(?CardPrefillPreference $value): void {
         $this->cardPrefillPreference = $value;
     }
 
@@ -249,7 +249,7 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Sets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-     * @param array<GenerateCheckoutLinkRequestSchemaDiscounts>|null $value Value to set for the discounts property.
+     * @param array<CheckoutDiscount>|null $value Value to set for the discounts property.
     */
     public function setDiscounts(?array $value): void {
         $this->discounts = $value;
@@ -265,9 +265,9 @@ class GenerateCheckoutLinkRequestSchema implements Parsable
 
     /**
      * Sets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
-     * @param GenerateCheckoutLinkRequestSchema_paymentMethodCollection|null $value Value to set for the paymentMethodCollection property.
+     * @param PaymentMethodCollection|null $value Value to set for the paymentMethodCollection property.
     */
-    public function setPaymentMethodCollection(?GenerateCheckoutLinkRequestSchema_paymentMethodCollection $value): void {
+    public function setPaymentMethodCollection(?PaymentMethodCollection $value): void {
         $this->paymentMethodCollection = $value;
     }
 

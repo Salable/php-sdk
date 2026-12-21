@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CreateGroupRequestSchema implements Parsable 
 {
     /**
-     * @var array<CreateGroupRequestSchemaGrantees>|null $grantees Create new or connect existing grantees to the group. To connect an existing grantee use it's granteeId value.
+     * @var array<CreateGroupGrantee>|null $grantees Create new or connect existing grantees to the group. To connect an existing grantee use it's granteeId value.
     */
     private ?array $grantees = null;
     
@@ -39,7 +39,7 @@ class CreateGroupRequestSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'grantees' => fn(ParseNode $n) => $o->setGrantees($n->getCollectionOfObjectValues([CreateGroupRequestSchemaGrantees::class, 'createFromDiscriminatorValue'])),
+            'grantees' => fn(ParseNode $n) => $o->setGrantees($n->getCollectionOfObjectValues([CreateGroupGrantee::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'owner' => fn(ParseNode $n) => $o->setOwner($n->getStringValue()),
         ];
@@ -47,7 +47,7 @@ class CreateGroupRequestSchema implements Parsable
 
     /**
      * Gets the grantees property value. Create new or connect existing grantees to the group. To connect an existing grantee use it's granteeId value.
-     * @return array<CreateGroupRequestSchemaGrantees>|null
+     * @return array<CreateGroupGrantee>|null
     */
     public function getGrantees(): ?array {
         return $this->grantees;
@@ -81,7 +81,7 @@ class CreateGroupRequestSchema implements Parsable
 
     /**
      * Sets the grantees property value. Create new or connect existing grantees to the group. To connect an existing grantee use it's granteeId value.
-     * @param array<CreateGroupRequestSchemaGrantees>|null $value Value to set for the grantees property.
+     * @param array<CreateGroupGrantee>|null $value Value to set for the grantees property.
     */
     public function setGrantees(?array $value): void {
         $this->grantees = $value;

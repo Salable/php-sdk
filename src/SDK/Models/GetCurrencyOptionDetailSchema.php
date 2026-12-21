@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetCurrencyOptionDetailSchema implements Parsable 
 {
     /**
-     * @var GetCurrencyOptionDetailSchemaData|null $data The data property
+     * @var CurrencyOptionExpanded|null $data The data property
     */
-    private ?GetCurrencyOptionDetailSchemaData $data = null;
+    private ?CurrencyOptionExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetCurrencyOptionDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetCurrencyOptionDetailSchemaData|null
+     * @return CurrencyOptionExpanded|null
     */
-    public function getData(): ?GetCurrencyOptionDetailSchemaData {
+    public function getData(): ?CurrencyOptionExpanded {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetCurrencyOptionDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetCurrencyOptionDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CurrencyOptionExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetCurrencyOptionDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetCurrencyOptionDetailSchemaData|null $value Value to set for the data property.
+     * @param CurrencyOptionExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetCurrencyOptionDetailSchemaData $value): void {
+    public function setData(?CurrencyOptionExpanded $value): void {
         $this->data = $value;
     }
 

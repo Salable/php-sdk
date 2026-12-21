@@ -9,14 +9,14 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CreateCartRequestSchema implements Parsable 
 {
     /**
-     * @var CreateCartRequestSchema_currency|null $currency The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. If currency is not provided and all line items have the same default currency, the cart will use Geolocation.
+     * @var Currency|null $currency The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. If currency is not provided and all line items have the same default currency, the cart will use Geolocation.
     */
-    private ?CreateCartRequestSchema_currency $currency = null;
+    private ?Currency $currency = null;
     
     /**
-     * @var CreateCartRequestSchema_interval|null $interval The billing interval for the cart. If set to one of `day`, `week`, `month`, `year`. Must be set alongside `intervalCount`. If set to `null` the cart will be treated as a one off purchase.
+     * @var BillingInterval|null $interval The billing interval for the cart. If set to one of `day`, `week`, `month`, `year`. Must be set alongside `intervalCount`. If set to `null` the cart will be treated as a one off purchase.
     */
-    private ?CreateCartRequestSchema_interval $interval = null;
+    private ?BillingInterval $interval = null;
     
     /**
      * @var float|null $intervalCount The number of intervals between billing cycles. Must be set if `interval` is not `null`.
@@ -39,9 +39,9 @@ class CreateCartRequestSchema implements Parsable
 
     /**
      * Gets the currency property value. The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. If currency is not provided and all line items have the same default currency, the cart will use Geolocation.
-     * @return CreateCartRequestSchema_currency|null
+     * @return Currency|null
     */
-    public function getCurrency(): ?CreateCartRequestSchema_currency {
+    public function getCurrency(): ?Currency {
         return $this->currency;
     }
 
@@ -52,8 +52,8 @@ class CreateCartRequestSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'currency' => fn(ParseNode $n) => $o->setCurrency($n->getEnumValue(CreateCartRequestSchema_currency::class)),
-            'interval' => fn(ParseNode $n) => $o->setInterval($n->getObjectValue([CreateCartRequestSchema_interval::class, 'createFromDiscriminatorValue'])),
+            'currency' => fn(ParseNode $n) => $o->setCurrency($n->getEnumValue(Currency::class)),
+            'interval' => fn(ParseNode $n) => $o->setInterval($n->getEnumValue(BillingInterval::class)),
             'intervalCount' => fn(ParseNode $n) => $o->setIntervalCount($n->getFloatValue()),
             'owner' => fn(ParseNode $n) => $o->setOwner($n->getStringValue()),
         ];
@@ -61,9 +61,9 @@ class CreateCartRequestSchema implements Parsable
 
     /**
      * Gets the interval property value. The billing interval for the cart. If set to one of `day`, `week`, `month`, `year`. Must be set alongside `intervalCount`. If set to `null` the cart will be treated as a one off purchase.
-     * @return CreateCartRequestSchema_interval|null
+     * @return BillingInterval|null
     */
-    public function getInterval(): ?CreateCartRequestSchema_interval {
+    public function getInterval(): ?BillingInterval {
         return $this->interval;
     }
 
@@ -89,24 +89,24 @@ class CreateCartRequestSchema implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeEnumValue('currency', $this->getCurrency());
-        $writer->writeObjectValue('interval', $this->getInterval());
+        $writer->writeEnumValue('interval', $this->getInterval());
         $writer->writeFloatValue('intervalCount', $this->getIntervalCount());
         $writer->writeStringValue('owner', $this->getOwner());
     }
 
     /**
      * Sets the currency property value. The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. If currency is not provided and all line items have the same default currency, the cart will use Geolocation.
-     * @param CreateCartRequestSchema_currency|null $value Value to set for the currency property.
+     * @param Currency|null $value Value to set for the currency property.
     */
-    public function setCurrency(?CreateCartRequestSchema_currency $value): void {
+    public function setCurrency(?Currency $value): void {
         $this->currency = $value;
     }
 
     /**
      * Sets the interval property value. The billing interval for the cart. If set to one of `day`, `week`, `month`, `year`. Must be set alongside `intervalCount`. If set to `null` the cart will be treated as a one off purchase.
-     * @param CreateCartRequestSchema_interval|null $value Value to set for the interval property.
+     * @param BillingInterval|null $value Value to set for the interval property.
     */
-    public function setInterval(?CreateCartRequestSchema_interval $value): void {
+    public function setInterval(?BillingInterval $value): void {
         $this->interval = $value;
     }
 

@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class UpdateSubscriptionPlanLineItemSchema implements Parsable 
 {
     /**
-     * @var UpdateSubscriptionPlanLineItemSchema_proration|null $proration Controls how Stripe handles proration when the quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
+     * @var Proration|null $proration Controls how Stripe handles proration when the quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
     */
-    private ?UpdateSubscriptionPlanLineItemSchema_proration $proration = null;
+    private ?Proration $proration = null;
     
     /**
      * @var float|null $quantity The new quantity for this subscription plan line item. Must be within the line item's minimum and maximum allowed quantities, and cannot be less than the number of current grantees on the attached group.
@@ -34,16 +34,16 @@ class UpdateSubscriptionPlanLineItemSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'proration' => fn(ParseNode $n) => $o->setProration($n->getEnumValue(UpdateSubscriptionPlanLineItemSchema_proration::class)),
+            'proration' => fn(ParseNode $n) => $o->setProration($n->getEnumValue(Proration::class)),
             'quantity' => fn(ParseNode $n) => $o->setQuantity($n->getFloatValue()),
         ];
     }
 
     /**
      * Gets the proration property value. Controls how Stripe handles proration when the quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-     * @return UpdateSubscriptionPlanLineItemSchema_proration|null
+     * @return Proration|null
     */
-    public function getProration(): ?UpdateSubscriptionPlanLineItemSchema_proration {
+    public function getProration(): ?Proration {
         return $this->proration;
     }
 
@@ -66,9 +66,9 @@ class UpdateSubscriptionPlanLineItemSchema implements Parsable
 
     /**
      * Sets the proration property value. Controls how Stripe handles proration when the quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-     * @param UpdateSubscriptionPlanLineItemSchema_proration|null $value Value to set for the proration property.
+     * @param Proration|null $value Value to set for the proration property.
     */
-    public function setProration(?UpdateSubscriptionPlanLineItemSchema_proration $value): void {
+    public function setProration(?Proration $value): void {
         $this->proration = $value;
     }
 

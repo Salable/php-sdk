@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class UpdateProductResponseSchema implements Parsable 
 {
     /**
-     * @var UpdateProductResponseSchemaData|null $data The data property
+     * @var Product|null $data The data property
     */
-    private ?UpdateProductResponseSchemaData $data = null;
+    private ?Product $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class UpdateProductResponseSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return UpdateProductResponseSchemaData|null
+     * @return Product|null
     */
-    public function getData(): ?UpdateProductResponseSchemaData {
+    public function getData(): ?Product {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class UpdateProductResponseSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([UpdateProductResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Product::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class UpdateProductResponseSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param UpdateProductResponseSchemaData|null $value Value to set for the data property.
+     * @param Product|null $value Value to set for the data property.
     */
-    public function setData(?UpdateProductResponseSchemaData $value): void {
+    public function setData(?Product $value): void {
         $this->data = $value;
     }
 

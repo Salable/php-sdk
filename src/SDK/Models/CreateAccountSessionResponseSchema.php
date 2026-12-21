@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CreateAccountSessionResponseSchema implements Parsable 
 {
     /**
-     * @var CreateAccountSessionResponseSchemaData|null $data The data property
+     * @var AccountSession|null $data The data property
     */
-    private ?CreateAccountSessionResponseSchemaData $data = null;
+    private ?AccountSession $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class CreateAccountSessionResponseSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return CreateAccountSessionResponseSchemaData|null
+     * @return AccountSession|null
     */
-    public function getData(): ?CreateAccountSessionResponseSchemaData {
+    public function getData(): ?AccountSession {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class CreateAccountSessionResponseSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreateAccountSessionResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([AccountSession::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class CreateAccountSessionResponseSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param CreateAccountSessionResponseSchemaData|null $value Value to set for the data property.
+     * @param AccountSession|null $value Value to set for the data property.
     */
-    public function setData(?CreateAccountSessionResponseSchemaData $value): void {
+    public function setData(?AccountSession $value): void {
         $this->data = $value;
     }
 

@@ -9,7 +9,7 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetTokenBalanceListSchema implements Parsable 
 {
     /**
-     * @var array<GetTokenBalanceListSchemaData>|null $data The data property
+     * @var array<TokenBalance>|null $data The data property
     */
     private ?array $data = null;
     
@@ -29,7 +29,7 @@ class GetTokenBalanceListSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return array<GetTokenBalanceListSchemaData>|null
+     * @return array<TokenBalance>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -42,7 +42,7 @@ class GetTokenBalanceListSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([GetTokenBalanceListSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([TokenBalance::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,7 +66,7 @@ class GetTokenBalanceListSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param array<GetTokenBalanceListSchemaData>|null $value Value to set for the data property.
+     * @param array<TokenBalance>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

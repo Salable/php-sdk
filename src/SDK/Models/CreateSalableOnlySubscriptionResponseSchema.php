@@ -15,9 +15,9 @@ class CreateSalableOnlySubscriptionResponseSchema implements AdditionalDataHolde
     private ?array $additionalData = null;
     
     /**
-     * @var CreateSalableOnlySubscriptionResponseSchemaData|null $data The data property
+     * @var Subscription|null $data The data property
     */
-    private ?CreateSalableOnlySubscriptionResponseSchemaData $data = null;
+    private ?Subscription $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class CreateSalableOnlySubscriptionResponseSchema implements AdditionalDataHolde
 
     /**
      * Gets the data property value. The data property
-     * @return CreateSalableOnlySubscriptionResponseSchemaData|null
+     * @return Subscription|null
     */
-    public function getData(): ?CreateSalableOnlySubscriptionResponseSchemaData {
+    public function getData(): ?Subscription {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class CreateSalableOnlySubscriptionResponseSchema implements AdditionalDataHolde
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreateSalableOnlySubscriptionResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Subscription::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class CreateSalableOnlySubscriptionResponseSchema implements AdditionalDataHolde
 
     /**
      * Sets the data property value. The data property
-     * @param CreateSalableOnlySubscriptionResponseSchemaData|null $value Value to set for the data property.
+     * @param Subscription|null $value Value to set for the data property.
     */
-    public function setData(?CreateSalableOnlySubscriptionResponseSchemaData $value): void {
+    public function setData(?Subscription $value): void {
         $this->data = $value;
     }
 

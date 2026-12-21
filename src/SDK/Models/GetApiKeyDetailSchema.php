@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetApiKeyDetailSchema implements Parsable 
 {
     /**
-     * @var GetApiKeyDetailSchemaData|null $data The data property
+     * @var ApiKey|null $data The data property
     */
-    private ?GetApiKeyDetailSchemaData $data = null;
+    private ?ApiKey $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetApiKeyDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetApiKeyDetailSchemaData|null
+     * @return ApiKey|null
     */
-    public function getData(): ?GetApiKeyDetailSchemaData {
+    public function getData(): ?ApiKey {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetApiKeyDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetApiKeyDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([ApiKey::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetApiKeyDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetApiKeyDetailSchemaData|null $value Value to set for the data property.
+     * @param ApiKey|null $value Value to set for the data property.
     */
-    public function setData(?GetApiKeyDetailSchemaData $value): void {
+    public function setData(?ApiKey $value): void {
         $this->data = $value;
     }
 

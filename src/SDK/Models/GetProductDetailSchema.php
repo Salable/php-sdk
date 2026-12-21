@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class GetProductDetailSchema implements Parsable 
 {
     /**
-     * @var GetProductDetailSchemaData|null $data The data property
+     * @var ProductExpanded|null $data The data property
     */
-    private ?GetProductDetailSchemaData $data = null;
+    private ?ProductExpanded $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class GetProductDetailSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return GetProductDetailSchemaData|null
+     * @return ProductExpanded|null
     */
-    public function getData(): ?GetProductDetailSchemaData {
+    public function getData(): ?ProductExpanded {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class GetProductDetailSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([GetProductDetailSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([ProductExpanded::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class GetProductDetailSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param GetProductDetailSchemaData|null $value Value to set for the data property.
+     * @param ProductExpanded|null $value Value to set for the data property.
     */
-    public function setData(?GetProductDetailSchemaData $value): void {
+    public function setData(?ProductExpanded $value): void {
         $this->data = $value;
     }
 

@@ -36,7 +36,7 @@ class SavePlanRequestSchema implements Parsable
     private ?bool $isPerpetual = null;
     
     /**
-     * @var array<SavePlanRequestSchemaLineItems>|null $lineItems The lineItems property
+     * @var array<SaveLineItemInput>|null $lineItems The lineItems property
     */
     private ?array $lineItems = null;
     
@@ -104,7 +104,7 @@ class SavePlanRequestSchema implements Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isActive' => fn(ParseNode $n) => $o->setIsActive($n->getBooleanValue()),
             'isPerpetual' => fn(ParseNode $n) => $o->setIsPerpetual($n->getBooleanValue()),
-            'lineItems' => fn(ParseNode $n) => $o->setLineItems($n->getCollectionOfObjectValues([SavePlanRequestSchemaLineItems::class, 'createFromDiscriminatorValue'])),
+            'lineItems' => fn(ParseNode $n) => $o->setLineItems($n->getCollectionOfObjectValues([SaveLineItemInput::class, 'createFromDiscriminatorValue'])),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'productId' => fn(ParseNode $n) => $o->setProductId($n->getStringValue()),
             'tierTag' => fn(ParseNode $n) => $o->setTierTag($n->getStringValue()),
@@ -138,7 +138,7 @@ class SavePlanRequestSchema implements Parsable
 
     /**
      * Gets the lineItems property value. The lineItems property
-     * @return array<SavePlanRequestSchemaLineItems>|null
+     * @return array<SaveLineItemInput>|null
     */
     public function getLineItems(): ?array {
         return $this->lineItems;
@@ -235,7 +235,7 @@ class SavePlanRequestSchema implements Parsable
 
     /**
      * Sets the lineItems property value. The lineItems property
-     * @param array<SavePlanRequestSchemaLineItems>|null $value Value to set for the lineItems property.
+     * @param array<SaveLineItemInput>|null $value Value to set for the lineItems property.
     */
     public function setLineItems(?array $value): void {
         $this->lineItems = $value;

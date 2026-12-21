@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class BatchCreateGranteesResponseSchema implements Parsable 
 {
     /**
-     * @var BatchCreateGranteesResponseSchemaData|null $data The data property
+     * @var BatchGranteeResult|null $data The data property
     */
-    private ?BatchCreateGranteesResponseSchemaData $data = null;
+    private ?BatchGranteeResult $data = null;
     
     /**
      * @var string|null $type The type property
@@ -29,9 +29,9 @@ class BatchCreateGranteesResponseSchema implements Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return BatchCreateGranteesResponseSchemaData|null
+     * @return BatchGranteeResult|null
     */
-    public function getData(): ?BatchCreateGranteesResponseSchemaData {
+    public function getData(): ?BatchGranteeResult {
         return $this->data;
     }
 
@@ -42,7 +42,7 @@ class BatchCreateGranteesResponseSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([BatchCreateGranteesResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([BatchGranteeResult::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class BatchCreateGranteesResponseSchema implements Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param BatchCreateGranteesResponseSchemaData|null $value Value to set for the data property.
+     * @param BatchGranteeResult|null $value Value to set for the data property.
     */
-    public function setData(?BatchCreateGranteesResponseSchemaData $value): void {
+    public function setData(?BatchGranteeResult $value): void {
         $this->data = $value;
     }
 

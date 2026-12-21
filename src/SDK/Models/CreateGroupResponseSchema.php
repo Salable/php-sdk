@@ -15,9 +15,9 @@ class CreateGroupResponseSchema implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var CreateGroupResponseSchemaData|null $data The data property
+     * @var Group|null $data The data property
     */
-    private ?CreateGroupResponseSchemaData $data = null;
+    private ?Group $data = null;
     
     /**
      * @var string|null $type The type property
@@ -50,9 +50,9 @@ class CreateGroupResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the data property value. The data property
-     * @return CreateGroupResponseSchemaData|null
+     * @return Group|null
     */
-    public function getData(): ?CreateGroupResponseSchemaData {
+    public function getData(): ?Group {
         return $this->data;
     }
 
@@ -63,7 +63,7 @@ class CreateGroupResponseSchema implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([CreateGroupResponseSchemaData::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getObjectValue([Group::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -96,9 +96,9 @@ class CreateGroupResponseSchema implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the data property value. The data property
-     * @param CreateGroupResponseSchemaData|null $value Value to set for the data property.
+     * @param Group|null $value Value to set for the data property.
     */
-    public function setData(?CreateGroupResponseSchemaData $value): void {
+    public function setData(?Group $value): void {
         $this->data = $value;
     }
 
