@@ -28,9 +28,9 @@ class EventAttemptsRequestBuilderGetQueryParameters
     public ?string $destinationId = null;
     
     /**
-     * @var int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @var string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
     */
-    public ?int $limit = null;
+    public ?string $limit = null;
     
     /**
      * Instantiates a new EventAttemptsRequestBuilderGetQueryParameters and sets the default values.
@@ -38,9 +38,9 @@ class EventAttemptsRequestBuilderGetQueryParameters
      * @param string|null $before 
      * @param string|null $destination Filter by destination ID.
      * @param string|null $destinationId Deprecated: use `destination` instead.
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
     */
-    public function __construct(?string $after = null, ?string $before = null, ?string $destination = null, ?string $destinationId = null, ?int $limit = null) {
+    public function __construct(?string $after = null, ?string $before = null, ?string $destination = null, ?string $destinationId = null, ?string $limit = null) {
         $this->after = $after;
         $this->before = $before;
         $this->destination = $destination;

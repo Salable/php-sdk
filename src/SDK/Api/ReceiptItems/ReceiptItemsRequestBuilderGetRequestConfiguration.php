@@ -30,11 +30,11 @@ class ReceiptItemsRequestBuilderGetRequestConfiguration extends BaseRequestConfi
      * Instantiates a new ReceiptItemsRequestBuilderGetQueryParameters.
      * @param string|null $after Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
      * @param string|null $before Return records before this cursor for backwards pagination. Use the `previousCursor` from a previous response.
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $receipt Returns only receipt items linked to this receipt ID.
      * @return ReceiptItemsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?int $limit = null, ?string $receipt = null): ReceiptItemsRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?string $limit = null, ?string $receipt = null): ReceiptItemsRequestBuilderGetQueryParameters {
         return new ReceiptItemsRequestBuilderGetQueryParameters($after, $before, $limit, $receipt);
     }
 

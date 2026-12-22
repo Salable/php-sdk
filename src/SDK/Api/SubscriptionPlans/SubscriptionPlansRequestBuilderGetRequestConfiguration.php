@@ -31,13 +31,13 @@ class SubscriptionPlansRequestBuilderGetRequestConfiguration extends BaseRequest
      * @param string|null $after Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
      * @param string|null $before Return records before this cursor for backwards pagination. Use the `previousCursor` from a previous response.
      * @param array<GetExpandQueryParameterType>|null $expand Expand related resources inline. Accepts a comma-separated list. Supported values: `subscriptionPlanLineItems`, `plan`.
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $owner Returns only subscription plans belonging to this owner ID or value.
      * @param array<string>|null $plans Accepts a comma-separated list of plan IDs. Returns subscription plans linked to any of the specified plan IDs.
      * @param GetStatusQueryParameterType|null $status Defaults to `active`.
      * @return SubscriptionPlansRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?int $limit = null, ?string $owner = null, ?array $plans = null, ?GetStatusQueryParameterType $status = null): SubscriptionPlansRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?string $limit = null, ?string $owner = null, ?array $plans = null, ?GetStatusQueryParameterType $status = null): SubscriptionPlansRequestBuilderGetQueryParameters {
         return new SubscriptionPlansRequestBuilderGetQueryParameters($after, $before, $expand, $limit, $owner, $plans, $status);
     }
 

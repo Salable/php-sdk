@@ -31,13 +31,13 @@ class GroupsRequestBuilderGetRequestConfiguration extends BaseRequestConfigurati
      * @param string|null $after 
      * @param string|null $before 
      * @param array<GetExpandQueryParameterType>|null $expand 
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $owner Filter by owner ID or value.
      * @param string|null $search Search by group name.
      * @param string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
      * @return GroupsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?int $limit = null, ?string $owner = null, ?string $search = null, ?string $sort = null): GroupsRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?string $limit = null, ?string $owner = null, ?string $search = null, ?string $sort = null): GroupsRequestBuilderGetQueryParameters {
         return new GroupsRequestBuilderGetQueryParameters($after, $before, $expand, $limit, $owner, $search, $sort);
     }
 

@@ -30,14 +30,14 @@ class UsageRecordsRequestBuilderGetRequestConfiguration extends BaseRequestConfi
      * Instantiates a new UsageRecordsRequestBuilderGetQueryParameters.
      * @param string|null $after 
      * @param string|null $before 
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $meterSlug 
      * @param string|null $owner Owner ID or value to filter usage records by.
      * @param GetSortQueryParameterType|null $sort 
      * @param array<GetStatusQueryParameterType>|null $status 
      * @return UsageRecordsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?int $limit = null, ?string $meterSlug = null, ?string $owner = null, ?GetSortQueryParameterType $sort = null, ?array $status = null): UsageRecordsRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?string $limit = null, ?string $meterSlug = null, ?string $owner = null, ?GetSortQueryParameterType $sort = null, ?array $status = null): UsageRecordsRequestBuilderGetQueryParameters {
         return new UsageRecordsRequestBuilderGetQueryParameters($after, $before, $limit, $meterSlug, $owner, $sort, $status);
     }
 

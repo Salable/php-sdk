@@ -30,11 +30,11 @@ class MetersRequestBuilderGetRequestConfiguration extends BaseRequestConfigurati
      * Instantiates a new MetersRequestBuilderGetQueryParameters.
      * @param string|null $after 
      * @param string|null $before 
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $search 
      * @return MetersRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?int $limit = null, ?string $search = null): MetersRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?string $limit = null, ?string $search = null): MetersRequestBuilderGetQueryParameters {
         return new MetersRequestBuilderGetQueryParameters($after, $before, $limit, $search);
     }
 

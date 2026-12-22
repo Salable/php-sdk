@@ -31,14 +31,14 @@ class OwnersRequestBuilderGetRequestConfiguration extends BaseRequestConfigurati
      * @param string|null $after 
      * @param string|null $before 
      * @param array<GetExpandQueryParameterType>|null $expand 
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $search 
      * @param string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, value:asc, value:desc, name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
      * @param string|null $stripeCustomer Filter by Stripe customer ID.
      * @param string|null $stripeCustomerId Deprecated: use `stripeCustomer` instead.
      * @return OwnersRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?int $limit = null, ?string $search = null, ?string $sort = null, ?string $stripeCustomer = null, ?string $stripeCustomerId = null): OwnersRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?string $limit = null, ?string $search = null, ?string $sort = null, ?string $stripeCustomer = null, ?string $stripeCustomerId = null): OwnersRequestBuilderGetQueryParameters {
         return new OwnersRequestBuilderGetQueryParameters($after, $before, $expand, $limit, $search, $sort, $stripeCustomer, $stripeCustomerId);
     }
 

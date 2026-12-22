@@ -30,10 +30,10 @@ class TiersRequestBuilderGetRequestConfiguration extends BaseRequestConfiguratio
      * Instantiates a new TiersRequestBuilderGetQueryParameters.
      * @param string|null $after 
      * @param string|null $before 
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @return TiersRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?int $limit = null): TiersRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?string $limit = null): TiersRequestBuilderGetQueryParameters {
         return new TiersRequestBuilderGetQueryParameters($after, $before, $limit);
     }
 
