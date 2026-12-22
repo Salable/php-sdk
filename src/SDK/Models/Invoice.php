@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 class Invoice implements AdditionalDataHolder, Parsable 
 {
@@ -18,6 +19,11 @@ class Invoice implements AdditionalDataHolder, Parsable
      * @var string|null $account_name The account_name property
     */
     private ?string $account_name = null;
+    
+    /**
+     * @var array<string>|null $account_tax_ids The account_tax_ids property
+    */
+    private ?array $account_tax_ids = null;
     
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -75,6 +81,11 @@ class Invoice implements AdditionalDataHolder, Parsable
     private ?InvoiceAutomaticTax $automatic_tax = null;
     
     /**
+     * @var int|null $automatically_finalizes_at The automatically_finalizes_at property
+    */
+    private ?int $automatically_finalizes_at = null;
+    
+    /**
      * @var string|null $billing_reason The billing_reason property
     */
     private ?string $billing_reason = null;
@@ -85,6 +96,11 @@ class Invoice implements AdditionalDataHolder, Parsable
     private ?string $collection_method = null;
     
     /**
+     * @var InvoiceConfirmationSecret|null $confirmation_secret The confirmation_secret property
+    */
+    private ?InvoiceConfirmationSecret $confirmation_secret = null;
+    
+    /**
      * @var int|null $created The created property
     */
     private ?int $created = null;
@@ -93,6 +109,11 @@ class Invoice implements AdditionalDataHolder, Parsable
      * @var string|null $currency The currency property
     */
     private ?string $currency = null;
+    
+    /**
+     * @var array<InvoiceCustomField>|null $custom_fields The custom_fields property
+    */
+    private ?array $custom_fields = null;
     
     /**
      * @var string|null $customer The customer property
@@ -115,9 +136,49 @@ class Invoice implements AdditionalDataHolder, Parsable
     private ?string $customer_name = null;
     
     /**
+     * @var string|null $customer_phone The customer_phone property
+    */
+    private ?string $customer_phone = null;
+    
+    /**
+     * @var InvoiceCustomerShipping|null $customer_shipping The customer_shipping property
+    */
+    private ?InvoiceCustomerShipping $customer_shipping = null;
+    
+    /**
      * @var string|null $customer_tax_exempt The customer_tax_exempt property
     */
     private ?string $customer_tax_exempt = null;
+    
+    /**
+     * @var array<InvoiceCustomerTaxId>|null $customer_tax_ids The customer_tax_ids property
+    */
+    private ?array $customer_tax_ids = null;
+    
+    /**
+     * @var string|null $default_payment_method The default_payment_method property
+    */
+    private ?string $default_payment_method = null;
+    
+    /**
+     * @var string|null $default_source The default_source property
+    */
+    private ?string $default_source = null;
+    
+    /**
+     * @var array<InvoiceTaxRate>|null $default_tax_rates The default_tax_rates property
+    */
+    private ?array $default_tax_rates = null;
+    
+    /**
+     * @var string|null $description The description property
+    */
+    private ?string $description = null;
+    
+    /**
+     * @var int|null $due_date The due_date property
+    */
+    private ?int $due_date = null;
     
     /**
      * @var int|null $effective_at The effective_at property
@@ -133,6 +194,16 @@ class Invoice implements AdditionalDataHolder, Parsable
      * @var string|null $escapedObject The object property
     */
     private ?string $escapedObject = null;
+    
+    /**
+     * @var string|null $footer The footer property
+    */
+    private ?string $footer = null;
+    
+    /**
+     * @var InvoiceFromInvoice|null $from_invoice The from_invoice property
+    */
+    private ?InvoiceFromInvoice $from_invoice = null;
     
     /**
      * @var string|null $hosted_invoice_url The hosted_invoice_url property
@@ -155,6 +226,11 @@ class Invoice implements AdditionalDataHolder, Parsable
     private ?InvoiceIssuer $issuer = null;
     
     /**
+     * @var string|null $latest_revision The latest_revision property
+    */
+    private ?string $latest_revision = null;
+    
+    /**
      * @var InvoiceLineList|null $lines The lines property
     */
     private ?InvoiceLineList $lines = null;
@@ -165,9 +241,9 @@ class Invoice implements AdditionalDataHolder, Parsable
     private ?bool $livemode = null;
     
     /**
-     * @var InvoiceMetadata|null $metadata The metadata property
+     * @var int|null $next_payment_attempt The next_payment_attempt property
     */
-    private ?InvoiceMetadata $metadata = null;
+    private ?int $next_payment_attempt = null;
     
     /**
      * @var string|null $number The number property
@@ -175,14 +251,9 @@ class Invoice implements AdditionalDataHolder, Parsable
     private ?string $number = null;
     
     /**
-     * @var bool|null $paid The paid property
+     * @var string|null $on_behalf_of The on_behalf_of property
     */
-    private ?bool $paid = null;
-    
-    /**
-     * @var bool|null $paid_out_of_band The paid_out_of_band property
-    */
-    private ?bool $paid_out_of_band = null;
+    private ?string $on_behalf_of = null;
     
     /**
      * @var InvoiceParent|null $parent The parent property
@@ -193,6 +264,11 @@ class Invoice implements AdditionalDataHolder, Parsable
      * @var InvoicePaymentSettings|null $payment_settings The payment_settings property
     */
     private ?InvoicePaymentSettings $payment_settings = null;
+    
+    /**
+     * @var InvoicePaymentList|null $payments The payments property
+    */
+    private ?InvoicePaymentList $payments = null;
     
     /**
      * @var int|null $period_end The period_end property
@@ -215,29 +291,44 @@ class Invoice implements AdditionalDataHolder, Parsable
     private ?int $pre_payment_credit_notes_amount = null;
     
     /**
+     * @var string|null $receipt_number The receipt_number property
+    */
+    private ?string $receipt_number = null;
+    
+    /**
+     * @var InvoiceRendering|null $rendering The rendering property
+    */
+    private ?InvoiceRendering $rendering = null;
+    
+    /**
+     * @var InvoiceShippingCost|null $shipping_cost The shipping_cost property
+    */
+    private ?InvoiceShippingCost $shipping_cost = null;
+    
+    /**
+     * @var InvoiceShippingDetails|null $shipping_details The shipping_details property
+    */
+    private ?InvoiceShippingDetails $shipping_details = null;
+    
+    /**
      * @var int|null $starting_balance The starting_balance property
     */
     private ?int $starting_balance = null;
     
     /**
-     * @var Invoice_status|null $status The status property
+     * @var string|null $statement_descriptor The statement_descriptor property
     */
-    private ?Invoice_status $status = null;
+    private ?string $statement_descriptor = null;
+    
+    /**
+     * @var string|null $status The status property
+    */
+    private ?string $status = null;
     
     /**
      * @var InvoiceStatusTransitions|null $status_transitions The status_transitions property
     */
     private ?InvoiceStatusTransitions $status_transitions = null;
-    
-    /**
-     * @var string|null $subscription The subscription property
-    */
-    private ?string $subscription = null;
-    
-    /**
-     * @var InvoiceSubscriptionDetails|null $subscription_details The subscription_details property
-    */
-    private ?InvoiceSubscriptionDetails $subscription_details = null;
     
     /**
      * @var int|null $subtotal The subtotal property
@@ -250,14 +341,39 @@ class Invoice implements AdditionalDataHolder, Parsable
     private ?int $subtotal_excluding_tax = null;
     
     /**
+     * @var string|null $test_clock The test_clock property
+    */
+    private ?string $test_clock = null;
+    
+    /**
+     * @var InvoiceThresholdReason|null $threshold_reason The threshold_reason property
+    */
+    private ?InvoiceThresholdReason $threshold_reason = null;
+    
+    /**
      * @var int|null $total The total property
     */
     private ?int $total = null;
     
     /**
+     * @var array<InvoiceTotalDiscountAmount>|null $total_discount_amounts The total_discount_amounts property
+    */
+    private ?array $total_discount_amounts = null;
+    
+    /**
      * @var int|null $total_excluding_tax The total_excluding_tax property
     */
     private ?int $total_excluding_tax = null;
+    
+    /**
+     * @var array<InvoiceTotalPretaxCreditAmount>|null $total_pretax_credit_amounts The total_pretax_credit_amounts property
+    */
+    private ?array $total_pretax_credit_amounts = null;
+    
+    /**
+     * @var array<InvoiceTotalTax>|null $total_taxes The total_taxes property
+    */
+    private ?array $total_taxes = null;
     
     /**
      * @var int|null $webhooks_delivered_at The webhooks_delivered_at property
@@ -294,6 +410,14 @@ class Invoice implements AdditionalDataHolder, Parsable
     */
     public function getAccountName(): ?string {
         return $this->account_name;
+    }
+
+    /**
+     * Gets the account_tax_ids property value. The account_tax_ids property
+     * @return array<string>|null
+    */
+    public function getAccountTaxIds(): ?array {
+        return $this->account_tax_ids;
     }
 
     /**
@@ -377,6 +501,14 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the automatically_finalizes_at property value. The automatically_finalizes_at property
+     * @return int|null
+    */
+    public function getAutomaticallyFinalizesAt(): ?int {
+        return $this->automatically_finalizes_at;
+    }
+
+    /**
      * Gets the automatic_tax property value. The automatic_tax property
      * @return InvoiceAutomaticTax|null
     */
@@ -398,6 +530,14 @@ class Invoice implements AdditionalDataHolder, Parsable
     */
     public function getCollectionMethod(): ?string {
         return $this->collection_method;
+    }
+
+    /**
+     * Gets the confirmation_secret property value. The confirmation_secret property
+     * @return InvoiceConfirmationSecret|null
+    */
+    public function getConfirmationSecret(): ?InvoiceConfirmationSecret {
+        return $this->confirmation_secret;
     }
 
     /**
@@ -449,11 +589,83 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the customer_phone property value. The customer_phone property
+     * @return string|null
+    */
+    public function getCustomerPhone(): ?string {
+        return $this->customer_phone;
+    }
+
+    /**
+     * Gets the customer_shipping property value. The customer_shipping property
+     * @return InvoiceCustomerShipping|null
+    */
+    public function getCustomerShipping(): ?InvoiceCustomerShipping {
+        return $this->customer_shipping;
+    }
+
+    /**
      * Gets the customer_tax_exempt property value. The customer_tax_exempt property
      * @return string|null
     */
     public function getCustomerTaxExempt(): ?string {
         return $this->customer_tax_exempt;
+    }
+
+    /**
+     * Gets the customer_tax_ids property value. The customer_tax_ids property
+     * @return array<InvoiceCustomerTaxId>|null
+    */
+    public function getCustomerTaxIds(): ?array {
+        return $this->customer_tax_ids;
+    }
+
+    /**
+     * Gets the custom_fields property value. The custom_fields property
+     * @return array<InvoiceCustomField>|null
+    */
+    public function getCustomFields(): ?array {
+        return $this->custom_fields;
+    }
+
+    /**
+     * Gets the default_payment_method property value. The default_payment_method property
+     * @return string|null
+    */
+    public function getDefaultPaymentMethod(): ?string {
+        return $this->default_payment_method;
+    }
+
+    /**
+     * Gets the default_source property value. The default_source property
+     * @return string|null
+    */
+    public function getDefaultSource(): ?string {
+        return $this->default_source;
+    }
+
+    /**
+     * Gets the default_tax_rates property value. The default_tax_rates property
+     * @return array<InvoiceTaxRate>|null
+    */
+    public function getDefaultTaxRates(): ?array {
+        return $this->default_tax_rates;
+    }
+
+    /**
+     * Gets the description property value. The description property
+     * @return string|null
+    */
+    public function getDescription(): ?string {
+        return $this->description;
+    }
+
+    /**
+     * Gets the due_date property value. The due_date property
+     * @return int|null
+    */
+    public function getDueDate(): ?int {
+        return $this->due_date;
     }
 
     /**
@@ -489,6 +701,14 @@ class Invoice implements AdditionalDataHolder, Parsable
         return  [
             'account_country' => fn(ParseNode $n) => $o->setAccountCountry($n->getStringValue()),
             'account_name' => fn(ParseNode $n) => $o->setAccountName($n->getStringValue()),
+            'account_tax_ids' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setAccountTaxIds($val);
+            },
             'amount_due' => fn(ParseNode $n) => $o->setAmountDue($n->getIntegerValue()),
             'amount_overpaid' => fn(ParseNode $n) => $o->setAmountOverpaid($n->getIntegerValue()),
             'amount_paid' => fn(ParseNode $n) => $o->setAmountPaid($n->getIntegerValue()),
@@ -499,45 +719,83 @@ class Invoice implements AdditionalDataHolder, Parsable
             'attempted' => fn(ParseNode $n) => $o->setAttempted($n->getBooleanValue()),
             'auto_advance' => fn(ParseNode $n) => $o->setAutoAdvance($n->getBooleanValue()),
             'automatic_tax' => fn(ParseNode $n) => $o->setAutomaticTax($n->getObjectValue([InvoiceAutomaticTax::class, 'createFromDiscriminatorValue'])),
+            'automatically_finalizes_at' => fn(ParseNode $n) => $o->setAutomaticallyFinalizesAt($n->getIntegerValue()),
             'billing_reason' => fn(ParseNode $n) => $o->setBillingReason($n->getStringValue()),
             'collection_method' => fn(ParseNode $n) => $o->setCollectionMethod($n->getStringValue()),
+            'confirmation_secret' => fn(ParseNode $n) => $o->setConfirmationSecret($n->getObjectValue([InvoiceConfirmationSecret::class, 'createFromDiscriminatorValue'])),
             'created' => fn(ParseNode $n) => $o->setCreated($n->getIntegerValue()),
             'currency' => fn(ParseNode $n) => $o->setCurrency($n->getStringValue()),
+            'custom_fields' => fn(ParseNode $n) => $o->setCustomFields($n->getCollectionOfObjectValues([InvoiceCustomField::class, 'createFromDiscriminatorValue'])),
             'customer' => fn(ParseNode $n) => $o->setCustomer($n->getStringValue()),
             'customer_address' => fn(ParseNode $n) => $o->setCustomerAddress($n->getObjectValue([InvoiceAddress::class, 'createFromDiscriminatorValue'])),
             'customer_email' => fn(ParseNode $n) => $o->setCustomerEmail($n->getStringValue()),
             'customer_name' => fn(ParseNode $n) => $o->setCustomerName($n->getStringValue()),
+            'customer_phone' => fn(ParseNode $n) => $o->setCustomerPhone($n->getStringValue()),
+            'customer_shipping' => fn(ParseNode $n) => $o->setCustomerShipping($n->getObjectValue([InvoiceCustomerShipping::class, 'createFromDiscriminatorValue'])),
             'customer_tax_exempt' => fn(ParseNode $n) => $o->setCustomerTaxExempt($n->getStringValue()),
+            'customer_tax_ids' => fn(ParseNode $n) => $o->setCustomerTaxIds($n->getCollectionOfObjectValues([InvoiceCustomerTaxId::class, 'createFromDiscriminatorValue'])),
+            'default_payment_method' => fn(ParseNode $n) => $o->setDefaultPaymentMethod($n->getStringValue()),
+            'default_source' => fn(ParseNode $n) => $o->setDefaultSource($n->getStringValue()),
+            'default_tax_rates' => fn(ParseNode $n) => $o->setDefaultTaxRates($n->getCollectionOfObjectValues([InvoiceTaxRate::class, 'createFromDiscriminatorValue'])),
+            'description' => fn(ParseNode $n) => $o->setDescription($n->getStringValue()),
+            'due_date' => fn(ParseNode $n) => $o->setDueDate($n->getIntegerValue()),
             'effective_at' => fn(ParseNode $n) => $o->setEffectiveAt($n->getIntegerValue()),
             'ending_balance' => fn(ParseNode $n) => $o->setEndingBalance($n->getIntegerValue()),
             'object' => fn(ParseNode $n) => $o->setEscapedObject($n->getStringValue()),
+            'footer' => fn(ParseNode $n) => $o->setFooter($n->getStringValue()),
+            'from_invoice' => fn(ParseNode $n) => $o->setFromInvoice($n->getObjectValue([InvoiceFromInvoice::class, 'createFromDiscriminatorValue'])),
             'hosted_invoice_url' => fn(ParseNode $n) => $o->setHostedInvoiceUrl($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'invoice_pdf' => fn(ParseNode $n) => $o->setInvoicePdf($n->getStringValue()),
             'issuer' => fn(ParseNode $n) => $o->setIssuer($n->getObjectValue([InvoiceIssuer::class, 'createFromDiscriminatorValue'])),
+            'latest_revision' => fn(ParseNode $n) => $o->setLatestRevision($n->getStringValue()),
             'lines' => fn(ParseNode $n) => $o->setLines($n->getObjectValue([InvoiceLineList::class, 'createFromDiscriminatorValue'])),
             'livemode' => fn(ParseNode $n) => $o->setLivemode($n->getBooleanValue()),
-            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([InvoiceMetadata::class, 'createFromDiscriminatorValue'])),
+            'next_payment_attempt' => fn(ParseNode $n) => $o->setNextPaymentAttempt($n->getIntegerValue()),
             'number' => fn(ParseNode $n) => $o->setNumber($n->getStringValue()),
-            'paid' => fn(ParseNode $n) => $o->setPaid($n->getBooleanValue()),
-            'paid_out_of_band' => fn(ParseNode $n) => $o->setPaidOutOfBand($n->getBooleanValue()),
+            'on_behalf_of' => fn(ParseNode $n) => $o->setOnBehalfOf($n->getStringValue()),
             'parent' => fn(ParseNode $n) => $o->setParent($n->getObjectValue([InvoiceParent::class, 'createFromDiscriminatorValue'])),
             'payment_settings' => fn(ParseNode $n) => $o->setPaymentSettings($n->getObjectValue([InvoicePaymentSettings::class, 'createFromDiscriminatorValue'])),
+            'payments' => fn(ParseNode $n) => $o->setPayments($n->getObjectValue([InvoicePaymentList::class, 'createFromDiscriminatorValue'])),
             'period_end' => fn(ParseNode $n) => $o->setPeriodEnd($n->getIntegerValue()),
             'period_start' => fn(ParseNode $n) => $o->setPeriodStart($n->getIntegerValue()),
             'post_payment_credit_notes_amount' => fn(ParseNode $n) => $o->setPostPaymentCreditNotesAmount($n->getIntegerValue()),
             'pre_payment_credit_notes_amount' => fn(ParseNode $n) => $o->setPrePaymentCreditNotesAmount($n->getIntegerValue()),
+            'receipt_number' => fn(ParseNode $n) => $o->setReceiptNumber($n->getStringValue()),
+            'rendering' => fn(ParseNode $n) => $o->setRendering($n->getObjectValue([InvoiceRendering::class, 'createFromDiscriminatorValue'])),
+            'shipping_cost' => fn(ParseNode $n) => $o->setShippingCost($n->getObjectValue([InvoiceShippingCost::class, 'createFromDiscriminatorValue'])),
+            'shipping_details' => fn(ParseNode $n) => $o->setShippingDetails($n->getObjectValue([InvoiceShippingDetails::class, 'createFromDiscriminatorValue'])),
             'starting_balance' => fn(ParseNode $n) => $o->setStartingBalance($n->getIntegerValue()),
-            'status' => fn(ParseNode $n) => $o->setStatus($n->getObjectValue([Invoice_status::class, 'createFromDiscriminatorValue'])),
+            'statement_descriptor' => fn(ParseNode $n) => $o->setStatementDescriptor($n->getStringValue()),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
             'status_transitions' => fn(ParseNode $n) => $o->setStatusTransitions($n->getObjectValue([InvoiceStatusTransitions::class, 'createFromDiscriminatorValue'])),
-            'subscription' => fn(ParseNode $n) => $o->setSubscription($n->getStringValue()),
-            'subscription_details' => fn(ParseNode $n) => $o->setSubscriptionDetails($n->getObjectValue([InvoiceSubscriptionDetails::class, 'createFromDiscriminatorValue'])),
             'subtotal' => fn(ParseNode $n) => $o->setSubtotal($n->getIntegerValue()),
             'subtotal_excluding_tax' => fn(ParseNode $n) => $o->setSubtotalExcludingTax($n->getIntegerValue()),
+            'test_clock' => fn(ParseNode $n) => $o->setTestClock($n->getStringValue()),
+            'threshold_reason' => fn(ParseNode $n) => $o->setThresholdReason($n->getObjectValue([InvoiceThresholdReason::class, 'createFromDiscriminatorValue'])),
             'total' => fn(ParseNode $n) => $o->setTotal($n->getIntegerValue()),
+            'total_discount_amounts' => fn(ParseNode $n) => $o->setTotalDiscountAmounts($n->getCollectionOfObjectValues([InvoiceTotalDiscountAmount::class, 'createFromDiscriminatorValue'])),
             'total_excluding_tax' => fn(ParseNode $n) => $o->setTotalExcludingTax($n->getIntegerValue()),
+            'total_pretax_credit_amounts' => fn(ParseNode $n) => $o->setTotalPretaxCreditAmounts($n->getCollectionOfObjectValues([InvoiceTotalPretaxCreditAmount::class, 'createFromDiscriminatorValue'])),
+            'total_taxes' => fn(ParseNode $n) => $o->setTotalTaxes($n->getCollectionOfObjectValues([InvoiceTotalTax::class, 'createFromDiscriminatorValue'])),
             'webhooks_delivered_at' => fn(ParseNode $n) => $o->setWebhooksDeliveredAt($n->getIntegerValue()),
         ];
+    }
+
+    /**
+     * Gets the footer property value. The footer property
+     * @return string|null
+    */
+    public function getFooter(): ?string {
+        return $this->footer;
+    }
+
+    /**
+     * Gets the from_invoice property value. The from_invoice property
+     * @return InvoiceFromInvoice|null
+    */
+    public function getFromInvoice(): ?InvoiceFromInvoice {
+        return $this->from_invoice;
     }
 
     /**
@@ -573,6 +831,14 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the latest_revision property value. The latest_revision property
+     * @return string|null
+    */
+    public function getLatestRevision(): ?string {
+        return $this->latest_revision;
+    }
+
+    /**
      * Gets the lines property value. The lines property
      * @return InvoiceLineList|null
     */
@@ -589,11 +855,11 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the metadata property value. The metadata property
-     * @return InvoiceMetadata|null
+     * Gets the next_payment_attempt property value. The next_payment_attempt property
+     * @return int|null
     */
-    public function getMetadata(): ?InvoiceMetadata {
-        return $this->metadata;
+    public function getNextPaymentAttempt(): ?int {
+        return $this->next_payment_attempt;
     }
 
     /**
@@ -605,19 +871,11 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the paid property value. The paid property
-     * @return bool|null
+     * Gets the on_behalf_of property value. The on_behalf_of property
+     * @return string|null
     */
-    public function getPaid(): ?bool {
-        return $this->paid;
-    }
-
-    /**
-     * Gets the paid_out_of_band property value. The paid_out_of_band property
-     * @return bool|null
-    */
-    public function getPaidOutOfBand(): ?bool {
-        return $this->paid_out_of_band;
+    public function getOnBehalfOf(): ?string {
+        return $this->on_behalf_of;
     }
 
     /**
@@ -626,6 +884,14 @@ class Invoice implements AdditionalDataHolder, Parsable
     */
     public function getParent(): ?InvoiceParent {
         return $this->parent;
+    }
+
+    /**
+     * Gets the payments property value. The payments property
+     * @return InvoicePaymentList|null
+    */
+    public function getPayments(): ?InvoicePaymentList {
+        return $this->payments;
     }
 
     /**
@@ -669,6 +935,38 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the receipt_number property value. The receipt_number property
+     * @return string|null
+    */
+    public function getReceiptNumber(): ?string {
+        return $this->receipt_number;
+    }
+
+    /**
+     * Gets the rendering property value. The rendering property
+     * @return InvoiceRendering|null
+    */
+    public function getRendering(): ?InvoiceRendering {
+        return $this->rendering;
+    }
+
+    /**
+     * Gets the shipping_cost property value. The shipping_cost property
+     * @return InvoiceShippingCost|null
+    */
+    public function getShippingCost(): ?InvoiceShippingCost {
+        return $this->shipping_cost;
+    }
+
+    /**
+     * Gets the shipping_details property value. The shipping_details property
+     * @return InvoiceShippingDetails|null
+    */
+    public function getShippingDetails(): ?InvoiceShippingDetails {
+        return $this->shipping_details;
+    }
+
+    /**
      * Gets the starting_balance property value. The starting_balance property
      * @return int|null
     */
@@ -677,10 +975,18 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the status property value. The status property
-     * @return Invoice_status|null
+     * Gets the statement_descriptor property value. The statement_descriptor property
+     * @return string|null
     */
-    public function getStatus(): ?Invoice_status {
+    public function getStatementDescriptor(): ?string {
+        return $this->statement_descriptor;
+    }
+
+    /**
+     * Gets the status property value. The status property
+     * @return string|null
+    */
+    public function getStatus(): ?string {
         return $this->status;
     }
 
@@ -690,22 +996,6 @@ class Invoice implements AdditionalDataHolder, Parsable
     */
     public function getStatusTransitions(): ?InvoiceStatusTransitions {
         return $this->status_transitions;
-    }
-
-    /**
-     * Gets the subscription property value. The subscription property
-     * @return string|null
-    */
-    public function getSubscription(): ?string {
-        return $this->subscription;
-    }
-
-    /**
-     * Gets the subscription_details property value. The subscription_details property
-     * @return InvoiceSubscriptionDetails|null
-    */
-    public function getSubscriptionDetails(): ?InvoiceSubscriptionDetails {
-        return $this->subscription_details;
     }
 
     /**
@@ -725,6 +1015,22 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the test_clock property value. The test_clock property
+     * @return string|null
+    */
+    public function getTestClock(): ?string {
+        return $this->test_clock;
+    }
+
+    /**
+     * Gets the threshold_reason property value. The threshold_reason property
+     * @return InvoiceThresholdReason|null
+    */
+    public function getThresholdReason(): ?InvoiceThresholdReason {
+        return $this->threshold_reason;
+    }
+
+    /**
      * Gets the total property value. The total property
      * @return int|null
     */
@@ -733,11 +1039,35 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the total_discount_amounts property value. The total_discount_amounts property
+     * @return array<InvoiceTotalDiscountAmount>|null
+    */
+    public function getTotalDiscountAmounts(): ?array {
+        return $this->total_discount_amounts;
+    }
+
+    /**
      * Gets the total_excluding_tax property value. The total_excluding_tax property
      * @return int|null
     */
     public function getTotalExcludingTax(): ?int {
         return $this->total_excluding_tax;
+    }
+
+    /**
+     * Gets the total_pretax_credit_amounts property value. The total_pretax_credit_amounts property
+     * @return array<InvoiceTotalPretaxCreditAmount>|null
+    */
+    public function getTotalPretaxCreditAmounts(): ?array {
+        return $this->total_pretax_credit_amounts;
+    }
+
+    /**
+     * Gets the total_taxes property value. The total_taxes property
+     * @return array<InvoiceTotalTax>|null
+    */
+    public function getTotalTaxes(): ?array {
+        return $this->total_taxes;
     }
 
     /**
@@ -755,6 +1085,7 @@ class Invoice implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('account_country', $this->getAccountCountry());
         $writer->writeStringValue('account_name', $this->getAccountName());
+        $writer->writeCollectionOfPrimitiveValues('account_tax_ids', $this->getAccountTaxIds());
         $writer->writeIntegerValue('amount_due', $this->getAmountDue());
         $writer->writeIntegerValue('amount_overpaid', $this->getAmountOverpaid());
         $writer->writeIntegerValue('amount_paid', $this->getAmountPaid());
@@ -763,45 +1094,67 @@ class Invoice implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('application', $this->getApplication());
         $writer->writeBooleanValue('attempted', $this->getAttempted());
         $writer->writeIntegerValue('attempt_count', $this->getAttemptCount());
+        $writer->writeIntegerValue('automatically_finalizes_at', $this->getAutomaticallyFinalizesAt());
         $writer->writeObjectValue('automatic_tax', $this->getAutomaticTax());
         $writer->writeBooleanValue('auto_advance', $this->getAutoAdvance());
         $writer->writeStringValue('billing_reason', $this->getBillingReason());
         $writer->writeStringValue('collection_method', $this->getCollectionMethod());
+        $writer->writeObjectValue('confirmation_secret', $this->getConfirmationSecret());
         $writer->writeIntegerValue('created', $this->getCreated());
         $writer->writeStringValue('currency', $this->getCurrency());
         $writer->writeStringValue('customer', $this->getCustomer());
         $writer->writeObjectValue('customer_address', $this->getCustomerAddress());
         $writer->writeStringValue('customer_email', $this->getCustomerEmail());
         $writer->writeStringValue('customer_name', $this->getCustomerName());
+        $writer->writeStringValue('customer_phone', $this->getCustomerPhone());
+        $writer->writeObjectValue('customer_shipping', $this->getCustomerShipping());
         $writer->writeStringValue('customer_tax_exempt', $this->getCustomerTaxExempt());
+        $writer->writeCollectionOfObjectValues('customer_tax_ids', $this->getCustomerTaxIds());
+        $writer->writeCollectionOfObjectValues('custom_fields', $this->getCustomFields());
+        $writer->writeStringValue('default_payment_method', $this->getDefaultPaymentMethod());
+        $writer->writeStringValue('default_source', $this->getDefaultSource());
+        $writer->writeCollectionOfObjectValues('default_tax_rates', $this->getDefaultTaxRates());
+        $writer->writeStringValue('description', $this->getDescription());
+        $writer->writeIntegerValue('due_date', $this->getDueDate());
         $writer->writeIntegerValue('effective_at', $this->getEffectiveAt());
         $writer->writeIntegerValue('ending_balance', $this->getEndingBalance());
         $writer->writeStringValue('object', $this->getEscapedObject());
+        $writer->writeStringValue('footer', $this->getFooter());
+        $writer->writeObjectValue('from_invoice', $this->getFromInvoice());
         $writer->writeStringValue('hosted_invoice_url', $this->getHostedInvoiceUrl());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('invoice_pdf', $this->getInvoicePdf());
         $writer->writeObjectValue('issuer', $this->getIssuer());
+        $writer->writeStringValue('latest_revision', $this->getLatestRevision());
         $writer->writeObjectValue('lines', $this->getLines());
         $writer->writeBooleanValue('livemode', $this->getLivemode());
-        $writer->writeObjectValue('metadata', $this->getMetadata());
+        $writer->writeIntegerValue('next_payment_attempt', $this->getNextPaymentAttempt());
         $writer->writeStringValue('number', $this->getNumber());
-        $writer->writeBooleanValue('paid', $this->getPaid());
-        $writer->writeBooleanValue('paid_out_of_band', $this->getPaidOutOfBand());
+        $writer->writeStringValue('on_behalf_of', $this->getOnBehalfOf());
         $writer->writeObjectValue('parent', $this->getParent());
+        $writer->writeObjectValue('payments', $this->getPayments());
         $writer->writeObjectValue('payment_settings', $this->getPaymentSettings());
         $writer->writeIntegerValue('period_end', $this->getPeriodEnd());
         $writer->writeIntegerValue('period_start', $this->getPeriodStart());
         $writer->writeIntegerValue('post_payment_credit_notes_amount', $this->getPostPaymentCreditNotesAmount());
         $writer->writeIntegerValue('pre_payment_credit_notes_amount', $this->getPrePaymentCreditNotesAmount());
+        $writer->writeStringValue('receipt_number', $this->getReceiptNumber());
+        $writer->writeObjectValue('rendering', $this->getRendering());
+        $writer->writeObjectValue('shipping_cost', $this->getShippingCost());
+        $writer->writeObjectValue('shipping_details', $this->getShippingDetails());
         $writer->writeIntegerValue('starting_balance', $this->getStartingBalance());
-        $writer->writeObjectValue('status', $this->getStatus());
+        $writer->writeStringValue('statement_descriptor', $this->getStatementDescriptor());
+        $writer->writeStringValue('status', $this->getStatus());
         $writer->writeObjectValue('status_transitions', $this->getStatusTransitions());
-        $writer->writeStringValue('subscription', $this->getSubscription());
-        $writer->writeObjectValue('subscription_details', $this->getSubscriptionDetails());
         $writer->writeIntegerValue('subtotal', $this->getSubtotal());
         $writer->writeIntegerValue('subtotal_excluding_tax', $this->getSubtotalExcludingTax());
+        $writer->writeStringValue('test_clock', $this->getTestClock());
+        $writer->writeObjectValue('threshold_reason', $this->getThresholdReason());
         $writer->writeIntegerValue('total', $this->getTotal());
+        $writer->writeCollectionOfObjectValues('total_discount_amounts', $this->getTotalDiscountAmounts());
         $writer->writeIntegerValue('total_excluding_tax', $this->getTotalExcludingTax());
+        $writer->writeCollectionOfObjectValues('total_pretax_credit_amounts', $this->getTotalPretaxCreditAmounts());
+        $writer->writeCollectionOfObjectValues('total_taxes', $this->getTotalTaxes());
         $writer->writeIntegerValue('webhooks_delivered_at', $this->getWebhooksDeliveredAt());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -820,6 +1173,14 @@ class Invoice implements AdditionalDataHolder, Parsable
     */
     public function setAccountName(?string $value): void {
         $this->account_name = $value;
+    }
+
+    /**
+     * Sets the account_tax_ids property value. The account_tax_ids property
+     * @param array<string>|null $value Value to set for the account_tax_ids property.
+    */
+    public function setAccountTaxIds(?array $value): void {
+        $this->account_tax_ids = $value;
     }
 
     /**
@@ -903,6 +1264,14 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the automatically_finalizes_at property value. The automatically_finalizes_at property
+     * @param int|null $value Value to set for the automatically_finalizes_at property.
+    */
+    public function setAutomaticallyFinalizesAt(?int $value): void {
+        $this->automatically_finalizes_at = $value;
+    }
+
+    /**
      * Sets the automatic_tax property value. The automatic_tax property
      * @param InvoiceAutomaticTax|null $value Value to set for the automatic_tax property.
     */
@@ -924,6 +1293,14 @@ class Invoice implements AdditionalDataHolder, Parsable
     */
     public function setCollectionMethod(?string $value): void {
         $this->collection_method = $value;
+    }
+
+    /**
+     * Sets the confirmation_secret property value. The confirmation_secret property
+     * @param InvoiceConfirmationSecret|null $value Value to set for the confirmation_secret property.
+    */
+    public function setConfirmationSecret(?InvoiceConfirmationSecret $value): void {
+        $this->confirmation_secret = $value;
     }
 
     /**
@@ -975,11 +1352,83 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the customer_phone property value. The customer_phone property
+     * @param string|null $value Value to set for the customer_phone property.
+    */
+    public function setCustomerPhone(?string $value): void {
+        $this->customer_phone = $value;
+    }
+
+    /**
+     * Sets the customer_shipping property value. The customer_shipping property
+     * @param InvoiceCustomerShipping|null $value Value to set for the customer_shipping property.
+    */
+    public function setCustomerShipping(?InvoiceCustomerShipping $value): void {
+        $this->customer_shipping = $value;
+    }
+
+    /**
      * Sets the customer_tax_exempt property value. The customer_tax_exempt property
      * @param string|null $value Value to set for the customer_tax_exempt property.
     */
     public function setCustomerTaxExempt(?string $value): void {
         $this->customer_tax_exempt = $value;
+    }
+
+    /**
+     * Sets the customer_tax_ids property value. The customer_tax_ids property
+     * @param array<InvoiceCustomerTaxId>|null $value Value to set for the customer_tax_ids property.
+    */
+    public function setCustomerTaxIds(?array $value): void {
+        $this->customer_tax_ids = $value;
+    }
+
+    /**
+     * Sets the custom_fields property value. The custom_fields property
+     * @param array<InvoiceCustomField>|null $value Value to set for the custom_fields property.
+    */
+    public function setCustomFields(?array $value): void {
+        $this->custom_fields = $value;
+    }
+
+    /**
+     * Sets the default_payment_method property value. The default_payment_method property
+     * @param string|null $value Value to set for the default_payment_method property.
+    */
+    public function setDefaultPaymentMethod(?string $value): void {
+        $this->default_payment_method = $value;
+    }
+
+    /**
+     * Sets the default_source property value. The default_source property
+     * @param string|null $value Value to set for the default_source property.
+    */
+    public function setDefaultSource(?string $value): void {
+        $this->default_source = $value;
+    }
+
+    /**
+     * Sets the default_tax_rates property value. The default_tax_rates property
+     * @param array<InvoiceTaxRate>|null $value Value to set for the default_tax_rates property.
+    */
+    public function setDefaultTaxRates(?array $value): void {
+        $this->default_tax_rates = $value;
+    }
+
+    /**
+     * Sets the description property value. The description property
+     * @param string|null $value Value to set for the description property.
+    */
+    public function setDescription(?string $value): void {
+        $this->description = $value;
+    }
+
+    /**
+     * Sets the due_date property value. The due_date property
+     * @param int|null $value Value to set for the due_date property.
+    */
+    public function setDueDate(?int $value): void {
+        $this->due_date = $value;
     }
 
     /**
@@ -1004,6 +1453,22 @@ class Invoice implements AdditionalDataHolder, Parsable
     */
     public function setEscapedObject(?string $value): void {
         $this->escapedObject = $value;
+    }
+
+    /**
+     * Sets the footer property value. The footer property
+     * @param string|null $value Value to set for the footer property.
+    */
+    public function setFooter(?string $value): void {
+        $this->footer = $value;
+    }
+
+    /**
+     * Sets the from_invoice property value. The from_invoice property
+     * @param InvoiceFromInvoice|null $value Value to set for the from_invoice property.
+    */
+    public function setFromInvoice(?InvoiceFromInvoice $value): void {
+        $this->from_invoice = $value;
     }
 
     /**
@@ -1039,6 +1504,14 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the latest_revision property value. The latest_revision property
+     * @param string|null $value Value to set for the latest_revision property.
+    */
+    public function setLatestRevision(?string $value): void {
+        $this->latest_revision = $value;
+    }
+
+    /**
      * Sets the lines property value. The lines property
      * @param InvoiceLineList|null $value Value to set for the lines property.
     */
@@ -1055,11 +1528,11 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the metadata property value. The metadata property
-     * @param InvoiceMetadata|null $value Value to set for the metadata property.
+     * Sets the next_payment_attempt property value. The next_payment_attempt property
+     * @param int|null $value Value to set for the next_payment_attempt property.
     */
-    public function setMetadata(?InvoiceMetadata $value): void {
-        $this->metadata = $value;
+    public function setNextPaymentAttempt(?int $value): void {
+        $this->next_payment_attempt = $value;
     }
 
     /**
@@ -1071,19 +1544,11 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the paid property value. The paid property
-     * @param bool|null $value Value to set for the paid property.
+     * Sets the on_behalf_of property value. The on_behalf_of property
+     * @param string|null $value Value to set for the on_behalf_of property.
     */
-    public function setPaid(?bool $value): void {
-        $this->paid = $value;
-    }
-
-    /**
-     * Sets the paid_out_of_band property value. The paid_out_of_band property
-     * @param bool|null $value Value to set for the paid_out_of_band property.
-    */
-    public function setPaidOutOfBand(?bool $value): void {
-        $this->paid_out_of_band = $value;
+    public function setOnBehalfOf(?string $value): void {
+        $this->on_behalf_of = $value;
     }
 
     /**
@@ -1092,6 +1557,14 @@ class Invoice implements AdditionalDataHolder, Parsable
     */
     public function setParent(?InvoiceParent $value): void {
         $this->parent = $value;
+    }
+
+    /**
+     * Sets the payments property value. The payments property
+     * @param InvoicePaymentList|null $value Value to set for the payments property.
+    */
+    public function setPayments(?InvoicePaymentList $value): void {
+        $this->payments = $value;
     }
 
     /**
@@ -1135,6 +1608,38 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the receipt_number property value. The receipt_number property
+     * @param string|null $value Value to set for the receipt_number property.
+    */
+    public function setReceiptNumber(?string $value): void {
+        $this->receipt_number = $value;
+    }
+
+    /**
+     * Sets the rendering property value. The rendering property
+     * @param InvoiceRendering|null $value Value to set for the rendering property.
+    */
+    public function setRendering(?InvoiceRendering $value): void {
+        $this->rendering = $value;
+    }
+
+    /**
+     * Sets the shipping_cost property value. The shipping_cost property
+     * @param InvoiceShippingCost|null $value Value to set for the shipping_cost property.
+    */
+    public function setShippingCost(?InvoiceShippingCost $value): void {
+        $this->shipping_cost = $value;
+    }
+
+    /**
+     * Sets the shipping_details property value. The shipping_details property
+     * @param InvoiceShippingDetails|null $value Value to set for the shipping_details property.
+    */
+    public function setShippingDetails(?InvoiceShippingDetails $value): void {
+        $this->shipping_details = $value;
+    }
+
+    /**
      * Sets the starting_balance property value. The starting_balance property
      * @param int|null $value Value to set for the starting_balance property.
     */
@@ -1143,10 +1648,18 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the status property value. The status property
-     * @param Invoice_status|null $value Value to set for the status property.
+     * Sets the statement_descriptor property value. The statement_descriptor property
+     * @param string|null $value Value to set for the statement_descriptor property.
     */
-    public function setStatus(?Invoice_status $value): void {
+    public function setStatementDescriptor(?string $value): void {
+        $this->statement_descriptor = $value;
+    }
+
+    /**
+     * Sets the status property value. The status property
+     * @param string|null $value Value to set for the status property.
+    */
+    public function setStatus(?string $value): void {
         $this->status = $value;
     }
 
@@ -1156,22 +1669,6 @@ class Invoice implements AdditionalDataHolder, Parsable
     */
     public function setStatusTransitions(?InvoiceStatusTransitions $value): void {
         $this->status_transitions = $value;
-    }
-
-    /**
-     * Sets the subscription property value. The subscription property
-     * @param string|null $value Value to set for the subscription property.
-    */
-    public function setSubscription(?string $value): void {
-        $this->subscription = $value;
-    }
-
-    /**
-     * Sets the subscription_details property value. The subscription_details property
-     * @param InvoiceSubscriptionDetails|null $value Value to set for the subscription_details property.
-    */
-    public function setSubscriptionDetails(?InvoiceSubscriptionDetails $value): void {
-        $this->subscription_details = $value;
     }
 
     /**
@@ -1191,6 +1688,22 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the test_clock property value. The test_clock property
+     * @param string|null $value Value to set for the test_clock property.
+    */
+    public function setTestClock(?string $value): void {
+        $this->test_clock = $value;
+    }
+
+    /**
+     * Sets the threshold_reason property value. The threshold_reason property
+     * @param InvoiceThresholdReason|null $value Value to set for the threshold_reason property.
+    */
+    public function setThresholdReason(?InvoiceThresholdReason $value): void {
+        $this->threshold_reason = $value;
+    }
+
+    /**
      * Sets the total property value. The total property
      * @param int|null $value Value to set for the total property.
     */
@@ -1199,11 +1712,35 @@ class Invoice implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the total_discount_amounts property value. The total_discount_amounts property
+     * @param array<InvoiceTotalDiscountAmount>|null $value Value to set for the total_discount_amounts property.
+    */
+    public function setTotalDiscountAmounts(?array $value): void {
+        $this->total_discount_amounts = $value;
+    }
+
+    /**
      * Sets the total_excluding_tax property value. The total_excluding_tax property
      * @param int|null $value Value to set for the total_excluding_tax property.
     */
     public function setTotalExcludingTax(?int $value): void {
         $this->total_excluding_tax = $value;
+    }
+
+    /**
+     * Sets the total_pretax_credit_amounts property value. The total_pretax_credit_amounts property
+     * @param array<InvoiceTotalPretaxCreditAmount>|null $value Value to set for the total_pretax_credit_amounts property.
+    */
+    public function setTotalPretaxCreditAmounts(?array $value): void {
+        $this->total_pretax_credit_amounts = $value;
+    }
+
+    /**
+     * Sets the total_taxes property value. The total_taxes property
+     * @param array<InvoiceTotalTax>|null $value Value to set for the total_taxes property.
+    */
+    public function setTotalTaxes(?array $value): void {
+        $this->total_taxes = $value;
     }
 
     /**

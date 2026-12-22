@@ -15,6 +15,11 @@ class InvoiceParent implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var InvoiceQuoteDetails|null $quote_details The quote_details property
+    */
+    private ?InvoiceQuoteDetails $quote_details = null;
+    
+    /**
      * @var InvoiceParentSubscriptionDetails|null $subscription_details The subscription_details property
     */
     private ?InvoiceParentSubscriptionDetails $subscription_details = null;
@@ -55,9 +60,18 @@ class InvoiceParent implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'quote_details' => fn(ParseNode $n) => $o->setQuoteDetails($n->getObjectValue([InvoiceQuoteDetails::class, 'createFromDiscriminatorValue'])),
             'subscription_details' => fn(ParseNode $n) => $o->setSubscriptionDetails($n->getObjectValue([InvoiceParentSubscriptionDetails::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the quote_details property value. The quote_details property
+     * @return InvoiceQuoteDetails|null
+    */
+    public function getQuoteDetails(): ?InvoiceQuoteDetails {
+        return $this->quote_details;
     }
 
     /**
@@ -81,6 +95,7 @@ class InvoiceParent implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('quote_details', $this->getQuoteDetails());
         $writer->writeObjectValue('subscription_details', $this->getSubscriptionDetails());
         $writer->writeStringValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -92,6 +107,14 @@ class InvoiceParent implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the quote_details property value. The quote_details property
+     * @param InvoiceQuoteDetails|null $value Value to set for the quote_details property.
+    */
+    public function setQuoteDetails(?InvoiceQuoteDetails $value): void {
+        $this->quote_details = $value;
     }
 
     /**

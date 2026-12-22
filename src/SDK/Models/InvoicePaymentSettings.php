@@ -6,6 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
+use Microsoft\Kiota\Abstractions\Types\TypeUtils;
 
 class InvoicePaymentSettings implements AdditionalDataHolder, Parsable 
 {
@@ -15,9 +16,14 @@ class InvoicePaymentSettings implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var InvoicePaymentMethodOptions|null $payment_method_options The payment_method_options property
+     * @var string|null $default_mandate The default_mandate property
     */
-    private ?InvoicePaymentMethodOptions $payment_method_options = null;
+    private ?string $default_mandate = null;
+    
+    /**
+     * @var array<string>|null $payment_method_types The payment_method_types property
+    */
+    private ?array $payment_method_types = null;
     
     /**
      * Instantiates a new InvoicePaymentSettings and sets the default values.
@@ -44,22 +50,38 @@ class InvoicePaymentSettings implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the default_mandate property value. The default_mandate property
+     * @return string|null
+    */
+    public function getDefaultMandate(): ?string {
+        return $this->default_mandate;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'payment_method_options' => fn(ParseNode $n) => $o->setPaymentMethodOptions($n->getObjectValue([InvoicePaymentMethodOptions::class, 'createFromDiscriminatorValue'])),
+            'default_mandate' => fn(ParseNode $n) => $o->setDefaultMandate($n->getStringValue()),
+            'payment_method_types' => function (ParseNode $n) {
+                $val = $n->getCollectionOfPrimitiveValues();
+                if (is_array($val)) {
+                    TypeUtils::validateCollectionValues($val, 'string');
+                }
+                /** @var array<string>|null $val */
+                $this->setPaymentMethodTypes($val);
+            },
         ];
     }
 
     /**
-     * Gets the payment_method_options property value. The payment_method_options property
-     * @return InvoicePaymentMethodOptions|null
+     * Gets the payment_method_types property value. The payment_method_types property
+     * @return array<string>|null
     */
-    public function getPaymentMethodOptions(): ?InvoicePaymentMethodOptions {
-        return $this->payment_method_options;
+    public function getPaymentMethodTypes(): ?array {
+        return $this->payment_method_types;
     }
 
     /**
@@ -67,7 +89,8 @@ class InvoicePaymentSettings implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('payment_method_options', $this->getPaymentMethodOptions());
+        $writer->writeStringValue('default_mandate', $this->getDefaultMandate());
+        $writer->writeCollectionOfPrimitiveValues('payment_method_types', $this->getPaymentMethodTypes());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -80,11 +103,19 @@ class InvoicePaymentSettings implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the payment_method_options property value. The payment_method_options property
-     * @param InvoicePaymentMethodOptions|null $value Value to set for the payment_method_options property.
+     * Sets the default_mandate property value. The default_mandate property
+     * @param string|null $value Value to set for the default_mandate property.
     */
-    public function setPaymentMethodOptions(?InvoicePaymentMethodOptions $value): void {
-        $this->payment_method_options = $value;
+    public function setDefaultMandate(?string $value): void {
+        $this->default_mandate = $value;
+    }
+
+    /**
+     * Sets the payment_method_types property value. The payment_method_types property
+     * @param array<string>|null $value Value to set for the payment_method_types property.
+    */
+    public function setPaymentMethodTypes(?array $value): void {
+        $this->payment_method_types = $value;
     }
 
 }

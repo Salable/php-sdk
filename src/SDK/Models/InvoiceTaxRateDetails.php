@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class InvoiceSubscriptionDetails implements AdditionalDataHolder, Parsable 
+class InvoiceTaxRateDetails implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -15,12 +15,12 @@ class InvoiceSubscriptionDetails implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var InvoiceSubscriptionMetadata|null $metadata The metadata property
+     * @var string|null $tax_rate The tax_rate property
     */
-    private ?InvoiceSubscriptionMetadata $metadata = null;
+    private ?string $tax_rate = null;
     
     /**
-     * Instantiates a new InvoiceSubscriptionDetails and sets the default values.
+     * Instantiates a new InvoiceTaxRateDetails and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -29,10 +29,10 @@ class InvoiceSubscriptionDetails implements AdditionalDataHolder, Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return InvoiceSubscriptionDetails
+     * @return InvoiceTaxRateDetails
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoiceSubscriptionDetails {
-        return new InvoiceSubscriptionDetails();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoiceTaxRateDetails {
+        return new InvoiceTaxRateDetails();
     }
 
     /**
@@ -50,16 +50,16 @@ class InvoiceSubscriptionDetails implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([InvoiceSubscriptionMetadata::class, 'createFromDiscriminatorValue'])),
+            'tax_rate' => fn(ParseNode $n) => $o->setTaxRate($n->getStringValue()),
         ];
     }
 
     /**
-     * Gets the metadata property value. The metadata property
-     * @return InvoiceSubscriptionMetadata|null
+     * Gets the tax_rate property value. The tax_rate property
+     * @return string|null
     */
-    public function getMetadata(): ?InvoiceSubscriptionMetadata {
-        return $this->metadata;
+    public function getTaxRate(): ?string {
+        return $this->tax_rate;
     }
 
     /**
@@ -67,7 +67,7 @@ class InvoiceSubscriptionDetails implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('metadata', $this->getMetadata());
+        $writer->writeStringValue('tax_rate', $this->getTaxRate());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -80,11 +80,11 @@ class InvoiceSubscriptionDetails implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the metadata property value. The metadata property
-     * @param InvoiceSubscriptionMetadata|null $value Value to set for the metadata property.
+     * Sets the tax_rate property value. The tax_rate property
+     * @param string|null $value Value to set for the tax_rate property.
     */
-    public function setMetadata(?InvoiceSubscriptionMetadata $value): void {
-        $this->metadata = $value;
+    public function setTaxRate(?string $value): void {
+        $this->tax_rate = $value;
     }
 
 }

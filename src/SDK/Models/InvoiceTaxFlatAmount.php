@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class InvoicePriceMetadata implements AdditionalDataHolder, Parsable 
+class InvoiceTaxFlatAmount implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -15,7 +15,17 @@ class InvoicePriceMetadata implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * Instantiates a new InvoicePriceMetadata and sets the default values.
+     * @var int|null $amount The amount property
+    */
+    private ?int $amount = null;
+    
+    /**
+     * @var string|null $currency The currency property
+    */
+    private ?string $currency = null;
+    
+    /**
+     * Instantiates a new InvoiceTaxFlatAmount and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -24,10 +34,10 @@ class InvoicePriceMetadata implements AdditionalDataHolder, Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return InvoicePriceMetadata
+     * @return InvoiceTaxFlatAmount
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoicePriceMetadata {
-        return new InvoicePriceMetadata();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoiceTaxFlatAmount {
+        return new InvoiceTaxFlatAmount();
     }
 
     /**
@@ -39,12 +49,30 @@ class InvoicePriceMetadata implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the amount property value. The amount property
+     * @return int|null
+    */
+    public function getAmount(): ?int {
+        return $this->amount;
+    }
+
+    /**
+     * Gets the currency property value. The currency property
+     * @return string|null
+    */
+    public function getCurrency(): ?string {
+        return $this->currency;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'amount' => fn(ParseNode $n) => $o->setAmount($n->getIntegerValue()),
+            'currency' => fn(ParseNode $n) => $o->setCurrency($n->getStringValue()),
         ];
     }
 
@@ -53,6 +81,8 @@ class InvoicePriceMetadata implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeIntegerValue('amount', $this->getAmount());
+        $writer->writeStringValue('currency', $this->getCurrency());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -62,6 +92,22 @@ class InvoicePriceMetadata implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the amount property value. The amount property
+     * @param int|null $value Value to set for the amount property.
+    */
+    public function setAmount(?int $value): void {
+        $this->amount = $value;
+    }
+
+    /**
+     * Sets the currency property value. The currency property
+     * @param string|null $value Value to set for the currency property.
+    */
+    public function setCurrency(?string $value): void {
+        $this->currency = $value;
     }
 
 }

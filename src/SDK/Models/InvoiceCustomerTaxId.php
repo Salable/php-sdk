@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class InvoicePlanMetadata implements AdditionalDataHolder, Parsable 
+class InvoiceCustomerTaxId implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -15,7 +15,17 @@ class InvoicePlanMetadata implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * Instantiates a new InvoicePlanMetadata and sets the default values.
+     * @var string|null $type The type property
+    */
+    private ?string $type = null;
+    
+    /**
+     * @var string|null $value The value property
+    */
+    private ?string $value = null;
+    
+    /**
+     * Instantiates a new InvoiceCustomerTaxId and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -24,10 +34,10 @@ class InvoicePlanMetadata implements AdditionalDataHolder, Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return InvoicePlanMetadata
+     * @return InvoiceCustomerTaxId
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoicePlanMetadata {
-        return new InvoicePlanMetadata();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoiceCustomerTaxId {
+        return new InvoiceCustomerTaxId();
     }
 
     /**
@@ -45,7 +55,25 @@ class InvoicePlanMetadata implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
+            'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the type property value. The type property
+     * @return string|null
+    */
+    public function getType(): ?string {
+        return $this->type;
+    }
+
+    /**
+     * Gets the value property value. The value property
+     * @return string|null
+    */
+    public function getValue(): ?string {
+        return $this->value;
     }
 
     /**
@@ -53,6 +81,8 @@ class InvoicePlanMetadata implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('type', $this->getType());
+        $writer->writeStringValue('value', $this->getValue());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -62,6 +92,22 @@ class InvoicePlanMetadata implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the type property value. The type property
+     * @param string|null $value Value to set for the type property.
+    */
+    public function setType(?string $value): void {
+        $this->type = $value;
+    }
+
+    /**
+     * Sets the value property value. The value property
+     * @param string|null $value Value to set for the value property.
+    */
+    public function setValue(?string $value): void {
+        $this->value = $value;
     }
 
 }

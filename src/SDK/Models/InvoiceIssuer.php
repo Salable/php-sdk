@@ -10,6 +10,11 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class InvoiceIssuer implements AdditionalDataHolder, Parsable 
 {
     /**
+     * @var string|null $account The account property
+    */
+    private ?string $account = null;
+    
+    /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     */
     private ?array $additionalData = null;
@@ -36,6 +41,14 @@ class InvoiceIssuer implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the account property value. The account property
+     * @return string|null
+    */
+    public function getAccount(): ?string {
+        return $this->account;
+    }
+
+    /**
      * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      * @return array<string, mixed>|null
     */
@@ -50,6 +63,7 @@ class InvoiceIssuer implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'account' => fn(ParseNode $n) => $o->setAccount($n->getStringValue()),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
@@ -67,8 +81,17 @@ class InvoiceIssuer implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('account', $this->getAccount());
         $writer->writeStringValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the account property value. The account property
+     * @param string|null $value Value to set for the account property.
+    */
+    public function setAccount(?string $value): void {
+        $this->account = $value;
     }
 
     /**

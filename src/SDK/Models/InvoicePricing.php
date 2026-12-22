@@ -25,6 +25,11 @@ class InvoicePricing implements AdditionalDataHolder, Parsable
     private ?string $type = null;
     
     /**
+     * @var string|null $unit_amount_decimal The unit_amount_decimal property
+    */
+    private ?string $unit_amount_decimal = null;
+    
+    /**
      * Instantiates a new InvoicePricing and sets the default values.
     */
     public function __construct() {
@@ -57,6 +62,7 @@ class InvoicePricing implements AdditionalDataHolder, Parsable
         return  [
             'price_details' => fn(ParseNode $n) => $o->setPriceDetails($n->getObjectValue([InvoicePriceDetails::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
+            'unit_amount_decimal' => fn(ParseNode $n) => $o->setUnitAmountDecimal($n->getStringValue()),
         ];
     }
 
@@ -77,12 +83,21 @@ class InvoicePricing implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the unit_amount_decimal property value. The unit_amount_decimal property
+     * @return string|null
+    */
+    public function getUnitAmountDecimal(): ?string {
+        return $this->unit_amount_decimal;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeObjectValue('price_details', $this->getPriceDetails());
         $writer->writeStringValue('type', $this->getType());
+        $writer->writeStringValue('unit_amount_decimal', $this->getUnitAmountDecimal());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -108,6 +123,14 @@ class InvoicePricing implements AdditionalDataHolder, Parsable
     */
     public function setType(?string $value): void {
         $this->type = $value;
+    }
+
+    /**
+     * Sets the unit_amount_decimal property value. The unit_amount_decimal property
+     * @param string|null $value Value to set for the unit_amount_decimal property.
+    */
+    public function setUnitAmountDecimal(?string $value): void {
+        $this->unit_amount_decimal = $value;
     }
 
 }

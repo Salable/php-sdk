@@ -15,14 +15,34 @@ class InvoiceAddress implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var string|null $city The city property
+    */
+    private ?string $city = null;
+    
+    /**
      * @var string|null $country The country property
     */
     private ?string $country = null;
     
     /**
+     * @var string|null $line1 The line1 property
+    */
+    private ?string $line1 = null;
+    
+    /**
+     * @var string|null $line2 The line2 property
+    */
+    private ?string $line2 = null;
+    
+    /**
      * @var string|null $postal_code The postal_code property
     */
     private ?string $postal_code = null;
+    
+    /**
+     * @var string|null $state The state property
+    */
+    private ?string $state = null;
     
     /**
      * Instantiates a new InvoiceAddress and sets the default values.
@@ -49,6 +69,14 @@ class InvoiceAddress implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the city property value. The city property
+     * @return string|null
+    */
+    public function getCity(): ?string {
+        return $this->city;
+    }
+
+    /**
      * Gets the country property value. The country property
      * @return string|null
     */
@@ -63,9 +91,29 @@ class InvoiceAddress implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'city' => fn(ParseNode $n) => $o->setCity($n->getStringValue()),
             'country' => fn(ParseNode $n) => $o->setCountry($n->getStringValue()),
+            'line1' => fn(ParseNode $n) => $o->setLine1($n->getStringValue()),
+            'line2' => fn(ParseNode $n) => $o->setLine2($n->getStringValue()),
             'postal_code' => fn(ParseNode $n) => $o->setPostalCode($n->getStringValue()),
+            'state' => fn(ParseNode $n) => $o->setState($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the line1 property value. The line1 property
+     * @return string|null
+    */
+    public function getLine1(): ?string {
+        return $this->line1;
+    }
+
+    /**
+     * Gets the line2 property value. The line2 property
+     * @return string|null
+    */
+    public function getLine2(): ?string {
+        return $this->line2;
     }
 
     /**
@@ -77,12 +125,24 @@ class InvoiceAddress implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the state property value. The state property
+     * @return string|null
+    */
+    public function getState(): ?string {
+        return $this->state;
+    }
+
+    /**
      * Serializes information the current object
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('city', $this->getCity());
         $writer->writeStringValue('country', $this->getCountry());
+        $writer->writeStringValue('line1', $this->getLine1());
+        $writer->writeStringValue('line2', $this->getLine2());
         $writer->writeStringValue('postal_code', $this->getPostalCode());
+        $writer->writeStringValue('state', $this->getState());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -95,6 +155,14 @@ class InvoiceAddress implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the city property value. The city property
+     * @param string|null $value Value to set for the city property.
+    */
+    public function setCity(?string $value): void {
+        $this->city = $value;
+    }
+
+    /**
      * Sets the country property value. The country property
      * @param string|null $value Value to set for the country property.
     */
@@ -103,11 +171,35 @@ class InvoiceAddress implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the line1 property value. The line1 property
+     * @param string|null $value Value to set for the line1 property.
+    */
+    public function setLine1(?string $value): void {
+        $this->line1 = $value;
+    }
+
+    /**
+     * Sets the line2 property value. The line2 property
+     * @param string|null $value Value to set for the line2 property.
+    */
+    public function setLine2(?string $value): void {
+        $this->line2 = $value;
+    }
+
+    /**
      * Sets the postal_code property value. The postal_code property
      * @param string|null $value Value to set for the postal_code property.
     */
     public function setPostalCode(?string $value): void {
         $this->postal_code = $value;
+    }
+
+    /**
+     * Sets the state property value. The state property
+     * @param string|null $value Value to set for the state property.
+    */
+    public function setState(?string $value): void {
+        $this->state = $value;
     }
 
 }

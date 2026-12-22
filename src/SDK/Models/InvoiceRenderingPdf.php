@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class InvoiceCardOptions implements AdditionalDataHolder, Parsable 
+class InvoiceRenderingPdf implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -15,12 +15,12 @@ class InvoiceCardOptions implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $request_three_d_secure The request_three_d_secure property
+     * @var string|null $page_size The page_size property
     */
-    private ?string $request_three_d_secure = null;
+    private ?string $page_size = null;
     
     /**
-     * Instantiates a new InvoiceCardOptions and sets the default values.
+     * Instantiates a new InvoiceRenderingPdf and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -29,10 +29,10 @@ class InvoiceCardOptions implements AdditionalDataHolder, Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return InvoiceCardOptions
+     * @return InvoiceRenderingPdf
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoiceCardOptions {
-        return new InvoiceCardOptions();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoiceRenderingPdf {
+        return new InvoiceRenderingPdf();
     }
 
     /**
@@ -50,16 +50,16 @@ class InvoiceCardOptions implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'request_three_d_secure' => fn(ParseNode $n) => $o->setRequestThreeDSecure($n->getStringValue()),
+            'page_size' => fn(ParseNode $n) => $o->setPageSize($n->getStringValue()),
         ];
     }
 
     /**
-     * Gets the request_three_d_secure property value. The request_three_d_secure property
+     * Gets the page_size property value. The page_size property
      * @return string|null
     */
-    public function getRequestThreeDSecure(): ?string {
-        return $this->request_three_d_secure;
+    public function getPageSize(): ?string {
+        return $this->page_size;
     }
 
     /**
@@ -67,7 +67,7 @@ class InvoiceCardOptions implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeStringValue('request_three_d_secure', $this->getRequestThreeDSecure());
+        $writer->writeStringValue('page_size', $this->getPageSize());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -80,11 +80,11 @@ class InvoiceCardOptions implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the request_three_d_secure property value. The request_three_d_secure property
-     * @param string|null $value Value to set for the request_three_d_secure property.
+     * Sets the page_size property value. The page_size property
+     * @param string|null $value Value to set for the page_size property.
     */
-    public function setRequestThreeDSecure(?string $value): void {
-        $this->request_three_d_secure = $value;
+    public function setPageSize(?string $value): void {
+        $this->page_size = $value;
     }
 
 }

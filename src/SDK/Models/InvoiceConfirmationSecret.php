@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class InvoicePaymentMethodOptions implements AdditionalDataHolder, Parsable 
+class InvoiceConfirmationSecret implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -15,12 +15,17 @@ class InvoicePaymentMethodOptions implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var InvoiceCardOptions|null $card The card property
+     * @var string|null $client_secret The client_secret property
     */
-    private ?InvoiceCardOptions $card = null;
+    private ?string $client_secret = null;
     
     /**
-     * Instantiates a new InvoicePaymentMethodOptions and sets the default values.
+     * @var string|null $type The type property
+    */
+    private ?string $type = null;
+    
+    /**
+     * Instantiates a new InvoiceConfirmationSecret and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -29,10 +34,10 @@ class InvoicePaymentMethodOptions implements AdditionalDataHolder, Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return InvoicePaymentMethodOptions
+     * @return InvoiceConfirmationSecret
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoicePaymentMethodOptions {
-        return new InvoicePaymentMethodOptions();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoiceConfirmationSecret {
+        return new InvoiceConfirmationSecret();
     }
 
     /**
@@ -44,11 +49,11 @@ class InvoicePaymentMethodOptions implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the card property value. The card property
-     * @return InvoiceCardOptions|null
+     * Gets the client_secret property value. The client_secret property
+     * @return string|null
     */
-    public function getCard(): ?InvoiceCardOptions {
-        return $this->card;
+    public function getClientSecret(): ?string {
+        return $this->client_secret;
     }
 
     /**
@@ -58,8 +63,17 @@ class InvoicePaymentMethodOptions implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'card' => fn(ParseNode $n) => $o->setCard($n->getObjectValue([InvoiceCardOptions::class, 'createFromDiscriminatorValue'])),
+            'client_secret' => fn(ParseNode $n) => $o->setClientSecret($n->getStringValue()),
+            'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the type property value. The type property
+     * @return string|null
+    */
+    public function getType(): ?string {
+        return $this->type;
     }
 
     /**
@@ -67,7 +81,8 @@ class InvoicePaymentMethodOptions implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('card', $this->getCard());
+        $writer->writeStringValue('client_secret', $this->getClientSecret());
+        $writer->writeStringValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -80,11 +95,19 @@ class InvoicePaymentMethodOptions implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the card property value. The card property
-     * @param InvoiceCardOptions|null $value Value to set for the card property.
+     * Sets the client_secret property value. The client_secret property
+     * @param string|null $value Value to set for the client_secret property.
     */
-    public function setCard(?InvoiceCardOptions $value): void {
-        $this->card = $value;
+    public function setClientSecret(?string $value): void {
+        $this->client_secret = $value;
+    }
+
+    /**
+     * Sets the type property value. The type property
+     * @param string|null $value Value to set for the type property.
+    */
+    public function setType(?string $value): void {
+        $this->type = $value;
     }
 
 }

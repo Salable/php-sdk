@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class InvoiceParentSubscriptionMetadata implements AdditionalDataHolder, Parsable 
+class InvoiceThresholdReason implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -15,17 +15,17 @@ class InvoiceParentSubscriptionMetadata implements AdditionalDataHolder, Parsabl
     private ?array $additionalData = null;
     
     /**
-     * @var string|null $granteeId The granteeId property
+     * @var int|null $amount_gte The amount_gte property
     */
-    private ?string $granteeId = null;
+    private ?int $amount_gte = null;
     
     /**
-     * @var string|null $member The member property
+     * @var array<InvoiceThresholdItemReason>|null $item_reasons The item_reasons property
     */
-    private ?string $member = null;
+    private ?array $item_reasons = null;
     
     /**
-     * Instantiates a new InvoiceParentSubscriptionMetadata and sets the default values.
+     * Instantiates a new InvoiceThresholdReason and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -34,10 +34,10 @@ class InvoiceParentSubscriptionMetadata implements AdditionalDataHolder, Parsabl
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return InvoiceParentSubscriptionMetadata
+     * @return InvoiceThresholdReason
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoiceParentSubscriptionMetadata {
-        return new InvoiceParentSubscriptionMetadata();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): InvoiceThresholdReason {
+        return new InvoiceThresholdReason();
     }
 
     /**
@@ -49,31 +49,31 @@ class InvoiceParentSubscriptionMetadata implements AdditionalDataHolder, Parsabl
     }
 
     /**
+     * Gets the amount_gte property value. The amount_gte property
+     * @return int|null
+    */
+    public function getAmountGte(): ?int {
+        return $this->amount_gte;
+    }
+
+    /**
      * The deserialization information for the current model
      * @return array<string, callable(ParseNode): void>
     */
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'granteeId' => fn(ParseNode $n) => $o->setGranteeId($n->getStringValue()),
-            'member' => fn(ParseNode $n) => $o->setMember($n->getStringValue()),
+            'amount_gte' => fn(ParseNode $n) => $o->setAmountGte($n->getIntegerValue()),
+            'item_reasons' => fn(ParseNode $n) => $o->setItemReasons($n->getCollectionOfObjectValues([InvoiceThresholdItemReason::class, 'createFromDiscriminatorValue'])),
         ];
     }
 
     /**
-     * Gets the granteeId property value. The granteeId property
-     * @return string|null
+     * Gets the item_reasons property value. The item_reasons property
+     * @return array<InvoiceThresholdItemReason>|null
     */
-    public function getGranteeId(): ?string {
-        return $this->granteeId;
-    }
-
-    /**
-     * Gets the member property value. The member property
-     * @return string|null
-    */
-    public function getMember(): ?string {
-        return $this->member;
+    public function getItemReasons(): ?array {
+        return $this->item_reasons;
     }
 
     /**
@@ -81,8 +81,8 @@ class InvoiceParentSubscriptionMetadata implements AdditionalDataHolder, Parsabl
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeStringValue('granteeId', $this->getGranteeId());
-        $writer->writeStringValue('member', $this->getMember());
+        $writer->writeIntegerValue('amount_gte', $this->getAmountGte());
+        $writer->writeCollectionOfObjectValues('item_reasons', $this->getItemReasons());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -95,19 +95,19 @@ class InvoiceParentSubscriptionMetadata implements AdditionalDataHolder, Parsabl
     }
 
     /**
-     * Sets the granteeId property value. The granteeId property
-     * @param string|null $value Value to set for the granteeId property.
+     * Sets the amount_gte property value. The amount_gte property
+     * @param int|null $value Value to set for the amount_gte property.
     */
-    public function setGranteeId(?string $value): void {
-        $this->granteeId = $value;
+    public function setAmountGte(?int $value): void {
+        $this->amount_gte = $value;
     }
 
     /**
-     * Sets the member property value. The member property
-     * @param string|null $value Value to set for the member property.
+     * Sets the item_reasons property value. The item_reasons property
+     * @param array<InvoiceThresholdItemReason>|null $value Value to set for the item_reasons property.
     */
-    public function setMember(?string $value): void {
-        $this->member = $value;
+    public function setItemReasons(?array $value): void {
+        $this->item_reasons = $value;
     }
 
 }

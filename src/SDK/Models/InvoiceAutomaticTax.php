@@ -15,9 +15,29 @@ class InvoiceAutomaticTax implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var string|null $disabled_reason The disabled_reason property
+    */
+    private ?string $disabled_reason = null;
+    
+    /**
      * @var bool|null $enabled The enabled property
     */
     private ?bool $enabled = null;
+    
+    /**
+     * @var InvoiceTaxLiability|null $liability The liability property
+    */
+    private ?InvoiceTaxLiability $liability = null;
+    
+    /**
+     * @var string|null $provider The provider property
+    */
+    private ?string $provider = null;
+    
+    /**
+     * @var string|null $status The status property
+    */
+    private ?string $status = null;
     
     /**
      * Instantiates a new InvoiceAutomaticTax and sets the default values.
@@ -44,6 +64,14 @@ class InvoiceAutomaticTax implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the disabled_reason property value. The disabled_reason property
+     * @return string|null
+    */
+    public function getDisabledReason(): ?string {
+        return $this->disabled_reason;
+    }
+
+    /**
      * Gets the enabled property value. The enabled property
      * @return bool|null
     */
@@ -58,8 +86,36 @@ class InvoiceAutomaticTax implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'disabled_reason' => fn(ParseNode $n) => $o->setDisabledReason($n->getStringValue()),
             'enabled' => fn(ParseNode $n) => $o->setEnabled($n->getBooleanValue()),
+            'liability' => fn(ParseNode $n) => $o->setLiability($n->getObjectValue([InvoiceTaxLiability::class, 'createFromDiscriminatorValue'])),
+            'provider' => fn(ParseNode $n) => $o->setProvider($n->getStringValue()),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the liability property value. The liability property
+     * @return InvoiceTaxLiability|null
+    */
+    public function getLiability(): ?InvoiceTaxLiability {
+        return $this->liability;
+    }
+
+    /**
+     * Gets the provider property value. The provider property
+     * @return string|null
+    */
+    public function getProvider(): ?string {
+        return $this->provider;
+    }
+
+    /**
+     * Gets the status property value. The status property
+     * @return string|null
+    */
+    public function getStatus(): ?string {
+        return $this->status;
     }
 
     /**
@@ -67,7 +123,11 @@ class InvoiceAutomaticTax implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeStringValue('disabled_reason', $this->getDisabledReason());
         $writer->writeBooleanValue('enabled', $this->getEnabled());
+        $writer->writeObjectValue('liability', $this->getLiability());
+        $writer->writeStringValue('provider', $this->getProvider());
+        $writer->writeStringValue('status', $this->getStatus());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
 
@@ -80,11 +140,43 @@ class InvoiceAutomaticTax implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the disabled_reason property value. The disabled_reason property
+     * @param string|null $value Value to set for the disabled_reason property.
+    */
+    public function setDisabledReason(?string $value): void {
+        $this->disabled_reason = $value;
+    }
+
+    /**
      * Sets the enabled property value. The enabled property
      * @param bool|null $value Value to set for the enabled property.
     */
     public function setEnabled(?bool $value): void {
         $this->enabled = $value;
+    }
+
+    /**
+     * Sets the liability property value. The liability property
+     * @param InvoiceTaxLiability|null $value Value to set for the liability property.
+    */
+    public function setLiability(?InvoiceTaxLiability $value): void {
+        $this->liability = $value;
+    }
+
+    /**
+     * Sets the provider property value. The provider property
+     * @param string|null $value Value to set for the provider property.
+    */
+    public function setProvider(?string $value): void {
+        $this->provider = $value;
+    }
+
+    /**
+     * Sets the status property value. The status property
+     * @param string|null $value Value to set for the status property.
+    */
+    public function setStatus(?string $value): void {
+        $this->status = $value;
     }
 
 }

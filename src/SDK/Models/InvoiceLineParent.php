@@ -15,6 +15,11 @@ class InvoiceLineParent implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
+     * @var InvoiceLineInvoiceItemDetails|null $invoice_item_details The invoice_item_details property
+    */
+    private ?InvoiceLineInvoiceItemDetails $invoice_item_details = null;
+    
+    /**
      * @var InvoiceSubscriptionItemDetails|null $subscription_item_details The subscription_item_details property
     */
     private ?InvoiceSubscriptionItemDetails $subscription_item_details = null;
@@ -55,9 +60,18 @@ class InvoiceLineParent implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
+            'invoice_item_details' => fn(ParseNode $n) => $o->setInvoiceItemDetails($n->getObjectValue([InvoiceLineInvoiceItemDetails::class, 'createFromDiscriminatorValue'])),
             'subscription_item_details' => fn(ParseNode $n) => $o->setSubscriptionItemDetails($n->getObjectValue([InvoiceSubscriptionItemDetails::class, 'createFromDiscriminatorValue'])),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
+    }
+
+    /**
+     * Gets the invoice_item_details property value. The invoice_item_details property
+     * @return InvoiceLineInvoiceItemDetails|null
+    */
+    public function getInvoiceItemDetails(): ?InvoiceLineInvoiceItemDetails {
+        return $this->invoice_item_details;
     }
 
     /**
@@ -81,6 +95,7 @@ class InvoiceLineParent implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
+        $writer->writeObjectValue('invoice_item_details', $this->getInvoiceItemDetails());
         $writer->writeObjectValue('subscription_item_details', $this->getSubscriptionItemDetails());
         $writer->writeStringValue('type', $this->getType());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -92,6 +107,14 @@ class InvoiceLineParent implements AdditionalDataHolder, Parsable
     */
     public function setAdditionalData(?array $value): void {
         $this->additionalData = $value;
+    }
+
+    /**
+     * Sets the invoice_item_details property value. The invoice_item_details property
+     * @param InvoiceLineInvoiceItemDetails|null $value Value to set for the invoice_item_details property.
+    */
+    public function setInvoiceItemDetails(?InvoiceLineInvoiceItemDetails $value): void {
+        $this->invoice_item_details = $value;
     }
 
     /**
