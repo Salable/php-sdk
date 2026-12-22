@@ -1,3 +1,11 @@
+## [1.0.5](https://github.com/Salable/php-sdk/compare/v1.0.4...v1.0.5) (2026-12-22)
+
+
+### Bug Fixes
+
+* openapi spec updated ([99a1f9b](https://github.com/Salable/php-sdk/commit/99a1f9b5bc09e70b8bdd300ad21c6ca7a9d6c0cc))
+* remove prepare script and fix api versioning ([#10](https://github.com/Salable/php-sdk/issues/10)) ([60a3427](https://github.com/Salable/php-sdk/commit/60a34276a994f45e6b10a1615b2b14afb78c980f))
+
 ## [1.0.4](https://github.com/Salable/php-sdk/compare/v1.0.3...v1.0.4) (2026-12-21)
 
 
