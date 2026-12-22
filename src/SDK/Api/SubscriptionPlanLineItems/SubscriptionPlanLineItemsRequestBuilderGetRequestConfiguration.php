@@ -30,11 +30,11 @@ class SubscriptionPlanLineItemsRequestBuilderGetRequestConfiguration extends Bas
      * Instantiates a new SubscriptionPlanLineItemsRequestBuilderGetQueryParameters.
      * @param string|null $after Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
      * @param string|null $before Return records before this cursor for backwards pagination. Use the `previousCursor` from a previous response.
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param array<string>|null $subscriptionPlans Accepts a comma-separated list of up to 100 subscription plan IDs. Returns line items linked to any of the specified subscription plans.
      * @return SubscriptionPlanLineItemsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?int $limit = null, ?array $subscriptionPlans = null): SubscriptionPlanLineItemsRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?string $limit = null, ?array $subscriptionPlans = null): SubscriptionPlanLineItemsRequestBuilderGetQueryParameters {
         return new SubscriptionPlanLineItemsRequestBuilderGetQueryParameters($after, $before, $limit, $subscriptionPlans);
     }
 

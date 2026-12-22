@@ -33,12 +33,12 @@ class ProductsRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
      * @param string|null $before Return records before this cursor for backwards pagination. Use the `previousCursor` from a previous response.
      * @param array<GetExpandQueryParameterType>|null $expand Expand related resources inline. Accepts a comma-separated list. Supported values: `plans`, `settings`.
      * @param BooleanString|null $includeArchived When set to `true`, includes archived products in the results. Defaults to `false`.
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $search Filter products by name.
      * @param string|null $sort Sort results by a field and direction. Supported values: name:asc, name:desc, id:asc, id:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
      * @return ProductsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?BooleanString $includeArchived = null, ?int $limit = null, ?string $search = null, ?string $sort = null): ProductsRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?BooleanString $includeArchived = null, ?string $limit = null, ?string $search = null, ?string $sort = null): ProductsRequestBuilderGetQueryParameters {
         return new ProductsRequestBuilderGetQueryParameters($after, $before, $expand, $includeArchived, $limit, $search, $sort);
     }
 

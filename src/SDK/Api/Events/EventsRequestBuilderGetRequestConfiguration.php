@@ -30,12 +30,12 @@ class EventsRequestBuilderGetRequestConfiguration extends BaseRequestConfigurati
      * Instantiates a new EventsRequestBuilderGetQueryParameters.
      * @param string|null $after 
      * @param string|null $before 
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $sort Sort results by a field and direction. Supported values: id:asc, id:desc, type:asc, type:desc, createdAt:asc, createdAt:desc.
      * @param array<GetTypesQueryParameterType>|null $types 
      * @return EventsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?int $limit = null, ?string $sort = null, ?array $types = null): EventsRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?string $limit = null, ?string $sort = null, ?array $types = null): EventsRequestBuilderGetQueryParameters {
         return new EventsRequestBuilderGetQueryParameters($after, $before, $limit, $sort, $types);
     }
 

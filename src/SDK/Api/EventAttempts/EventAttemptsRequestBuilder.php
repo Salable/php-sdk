@@ -42,7 +42,6 @@ class EventAttemptsRequestBuilder extends BaseRequestBuilder
                 '400' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '401' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '403' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
-                '404' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '405' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '429' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],
                 '500' => [ErrorResponseBody::class, 'createFromDiscriminatorValue'],

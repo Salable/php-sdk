@@ -19,3 +19,8 @@ node_modules/
 # PHP tooling
 .phpunit.cache
 .php-cs-fixer.cache
+
+# OpenAPI descriptions downloaded by scripts/generate.sh
+specs/
+openapi.yaml
+pinned-specs/

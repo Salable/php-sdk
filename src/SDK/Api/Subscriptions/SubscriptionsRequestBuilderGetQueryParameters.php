@@ -28,9 +28,9 @@ class SubscriptionsRequestBuilderGetQueryParameters
     public ?string $id = null;
     
     /**
-     * @var int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @var string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
     */
-    public ?int $limit = null;
+    public ?string $limit = null;
     
     /**
      * @var string|null $owner Returns only subscriptions belonging to this owner ID or value.
@@ -88,7 +88,7 @@ class SubscriptionsRequestBuilderGetQueryParameters
      * @param string|null $before Return records before this cursor for backwards pagination. Use the `previousCursor` from a previous response.
      * @param array<GetExpandQueryParameterType>|null $expand Expand related resources inline. Accepts a comma-separated list. Supported values: `owner`, `subscriptionPlans`.
      * @param string|null $id Returns only the subscription with this exact ID.
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $owner Returns only subscriptions belonging to this owner ID or value.
      * @param array<string>|null $plans Accepts a comma-separated list of plan IDs. Returns subscriptions that include any of the specified plan IDs.
      * @param string|null $price Returns subscriptions that include a subscription plan line item linked to this price ID.
@@ -100,7 +100,7 @@ class SubscriptionsRequestBuilderGetQueryParameters
      * @param string|null $stripePrice Returns subscriptions that include a subscription plan line item with this Stripe price ID.
      * @param string|null $stripePriceId Deprecated: use `stripePrice` instead.
     */
-    public function __construct(?string $after = null, ?string $before = null, ?array $expand = null, ?string $id = null, ?int $limit = null, ?string $owner = null, ?array $plans = null, ?string $price = null, ?string $priceId = null, ?array $products = null, ?string $search = null, ?string $sort = null, ?string $status = null, ?string $stripePrice = null, ?string $stripePriceId = null) {
+    public function __construct(?string $after = null, ?string $before = null, ?array $expand = null, ?string $id = null, ?string $limit = null, ?string $owner = null, ?array $plans = null, ?string $price = null, ?string $priceId = null, ?array $products = null, ?string $search = null, ?string $sort = null, ?string $status = null, ?string $stripePrice = null, ?string $stripePriceId = null) {
         $this->after = $after;
         $this->before = $before;
         $this->expand = $expand?? [];

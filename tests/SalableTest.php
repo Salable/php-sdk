@@ -11,16 +11,24 @@ use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Psr7\Response;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 use ReflectionProperty;
 use Salable\ApiKeyAccessTokenProvider;
 use Salable\Salable;
+use Salable\SalableBase;
 use Salable\SDK\Api\Products\ProductsRequestBuilderGetQueryParameters;
 use Salable\SDK\Api\Products\ProductsRequestBuilderGetRequestConfiguration;
 use Salable\SDK\Models\ErrorResponseBody;
 use Salable\SDK\Models\GetProductListSchema;
 
+/**
+ * The hand-written tests use the v1 client. The imports above and API_VERSION are the
+ * only places that name a version.
+ */
 final class SalableTest extends TestCase
 {
+    private const API_VERSION = 'v1';
+
     public function testRejectsEmptyApiKey(): void
     {
         foreach (['', '   '] as $apiKey) {
@@ -72,13 +80,7 @@ final class SalableTest extends TestCase
         self::assertSame(5, $this->httpClient($salable)->getConfig('timeout'));
     }
 
-    public function testRejectsEmptyApiVersion(): void
-    {
-        $this->expectException(InvalidArgumentException::class);
-        new Salable('key', version: '  ');
-    }
-
-    public function testDefaultClientSendsPinnedVersion(): void
+    public function testClientSendsItsVersion(): void
     {
         $mock = new MockHandler([
             new Response(200, ['Content-Type' => 'application/json'], '{"data":[],"hasMore":false}'),
@@ -89,49 +91,9 @@ final class SalableTest extends TestCase
 
         $request = $mock->getLastRequest();
         self::assertNotNull($request);
-        self::assertSame(Salable::PINNED_API_VERSION, $salable->apiVersion);
-        self::assertSame(Salable::PINNED_API_VERSION, $request->getHeaderLine('version'));
+        self::assertSame(self::API_VERSION, $salable->apiVersion);
+        self::assertSame(self::API_VERSION, $request->getHeaderLine('version'));
         self::assertSame('Bearer secret-key', $request->getHeaderLine('Authorization'));
-    }
-
-    public function testVersionSendsChosenString(): void
-    {
-        $mock = new MockHandler([
-            new Response(200, ['Content-Type' => 'application/json'], '{"data":[],"hasMore":false}'),
-        ]);
-        $salable = new Salable('secret-key', version: 'v2', handler: $mock);
-
-        $salable->api->products()->get()->wait();
-
-        $request = $mock->getLastRequest();
-        self::assertNotNull($request);
-        self::assertSame('v2', $salable->apiVersion);
-        self::assertSame('v2', $request->getHeaderLine('version'));
-        self::assertSame('Bearer secret-key', $request->getHeaderLine('Authorization'));
-    }
-
-    public function testTwoClientsSendTheirOwnVersions(): void
-    {
-        $firstMock = new MockHandler([
-            new Response(200, ['Content-Type' => 'application/json'], '{"data":[],"hasMore":false}'),
-        ]);
-        $secondMock = new MockHandler([
-            new Response(200, ['Content-Type' => 'application/json'], '{"data":[],"hasMore":false}'),
-        ]);
-        $first = new Salable('first-key', handler: $firstMock);
-        $second = new Salable('second-key', version: 'v2', handler: $secondMock);
-
-        $first->api->products()->get()->wait();
-        $second->api->products()->get()->wait();
-
-        $firstRequest = $firstMock->getLastRequest();
-        $secondRequest = $secondMock->getLastRequest();
-        self::assertNotNull($firstRequest);
-        self::assertNotNull($secondRequest);
-        self::assertSame('v1', $firstRequest->getHeaderLine('version'));
-        self::assertSame('Bearer first-key', $firstRequest->getHeaderLine('Authorization'));
-        self::assertSame('v2', $secondRequest->getHeaderLine('version'));
-        self::assertSame('Bearer second-key', $secondRequest->getHeaderLine('Authorization'));
     }
 
     public function testCustomHttpClientSendsVersionHeader(): void
@@ -141,15 +103,57 @@ final class SalableTest extends TestCase
         ]);
         $custom = new Client(['handler' => $mock, 'timeout' => 5]);
         $handler = $custom->getConfig('handler');
-        $salable = new Salable('secret-key', version: 'v2', httpClient: $custom);
+        $salable = new Salable('secret-key', httpClient: $custom);
 
         $salable->api->products()->get()->wait();
 
         $request = $mock->getLastRequest();
         self::assertNotNull($request);
         self::assertSame($handler, $custom->getConfig('handler'));
-        self::assertSame('v2', $request->getHeaderLine('version'));
+        self::assertSame(self::API_VERSION, $request->getHeaderLine('version'));
         self::assertSame('Bearer secret-key', $request->getHeaderLine('Authorization'));
+    }
+
+    /**
+     * Covers every version in versions.json without naming one, so adding or removing a
+     * version needs no change here.
+     */
+    public function testEveryBuiltVersionHasAnEntryPointAndSendsItsOwnHeader(): void
+    {
+        $entry = new ReflectionClass('Salable\\Salable');
+        $versions = $entry->getConstant('API_VERSIONS');
+
+        self::assertIsArray($versions);
+        self::assertNotEmpty($versions);
+
+        foreach ($versions as $version) {
+            self::assertIsString($version);
+            $mock = new MockHandler([new Response(204)]);
+
+            // v1 is the plain client. Every later version is a factory on it.
+            if ($version === 'v1') {
+                $client = $entry->newInstance('secret-key', null, null, $mock);
+                $namespace = 'Salable\\SDK';
+            } else {
+                self::assertTrue($entry->hasMethod($version), sprintf('Salable::%s() is missing', $version));
+                $client = $entry->getMethod($version)->invoke(null, 'secret-key', null, null, $mock);
+                $namespace = 'Salable\\SDK\\' . strtoupper($version);
+            }
+
+            self::assertInstanceOf(SalableBase::class, $client);
+            self::assertSame($version, $client->apiVersion);
+            $api = (new ReflectionProperty($client, 'api'))->getValue($client);
+            self::assertIsObject($api);
+            self::assertSame($namespace . '\\Api\\ApiRequestBuilder', $api::class);
+
+            $http = $this->httpClient($client);
+            self::assertInstanceOf(Client::class, $http);
+            $http->request('GET', 'https://salable.app/api/products');
+
+            $request = $mock->getLastRequest();
+            self::assertNotNull($request);
+            self::assertSame($version, $request->getHeaderLine('version'));
+        }
     }
 
     public function testMultipartBodyUsesCarriageReturnLineFeeds(): void
@@ -199,7 +203,7 @@ final class SalableTest extends TestCase
         $products = $salable->api->products()->get(new ProductsRequestBuilderGetRequestConfiguration(
             queryParameters: new ProductsRequestBuilderGetQueryParameters(
                 after: 'cursor-from-previous-page',
-                limit: 20,
+                limit: '20',
             ),
         ))->wait();
 
@@ -248,9 +252,9 @@ final class SalableTest extends TestCase
         }
     }
 
-    private function httpClient(Salable $salable): mixed
+    private function httpClient(SalableBase $salable): mixed
     {
-        $property = new ReflectionProperty(Salable::class, 'httpClient');
+        $property = new ReflectionProperty(SalableBase::class, 'httpClient');
 
         return $property->getValue($salable);
     }

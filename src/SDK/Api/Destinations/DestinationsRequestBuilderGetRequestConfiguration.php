@@ -32,10 +32,10 @@ class DestinationsRequestBuilderGetRequestConfiguration extends BaseRequestConfi
      * @param string|null $before 
      * @param string|null $event Returns only destinations linked to this event ID.
      * @param string|null $eventId Deprecated: use `event` instead.
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @return DestinationsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?string $event = null, ?string $eventId = null, ?int $limit = null): DestinationsRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?string $event = null, ?string $eventId = null, ?string $limit = null): DestinationsRequestBuilderGetQueryParameters {
         return new DestinationsRequestBuilderGetQueryParameters($after, $before, $event, $eventId, $limit);
     }
 

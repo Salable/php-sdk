@@ -23,9 +23,9 @@ class CurrencyOptionsRequestBuilderGetQueryParameters
     public array $expand;
     
     /**
-     * @var int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @var string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
     */
-    public ?int $limit = null;
+    public ?string $limit = null;
     
     /**
      * @var string|null $price Returns only currency options linked to this price ID.
@@ -42,11 +42,11 @@ class CurrencyOptionsRequestBuilderGetQueryParameters
      * @param string|null $after 
      * @param string|null $before 
      * @param array<GetExpandQueryParameterType>|null $expand 
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param string|null $price Returns only currency options linked to this price ID.
      * @param string|null $priceId Deprecated: use `price` instead.
     */
-    public function __construct(?string $after = null, ?string $before = null, ?array $expand = null, ?int $limit = null, ?string $price = null, ?string $priceId = null) {
+    public function __construct(?string $after = null, ?string $before = null, ?array $expand = null, ?string $limit = null, ?string $price = null, ?string $priceId = null) {
         $this->after = $after;
         $this->before = $before;
         $this->expand = $expand?? [];

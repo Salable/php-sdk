@@ -31,7 +31,7 @@ class ReceiptsRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
      * @param string|null $after 
      * @param string|null $before 
      * @param array<GetExpandQueryParameterType>|null $expand 
-     * @param int|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+     * @param string|null $limit The number of records returned in a response. Value between 1 and 100. Defaults to 25.
      * @param array<string>|null $lineItems Filter by line item ID. Accepts a comma-separated list of line item IDs.
      * @param array<string>|null $owner Filter by owner ID. Accepts a comma-separated list of owner IDs.
      * @param string|null $search Search by receipt ID, owner ID or value, receipt item ID, or line item ID or name.
@@ -40,7 +40,7 @@ class ReceiptsRequestBuilderGetRequestConfiguration extends BaseRequestConfigura
      * @param string|null $subscriptionId Deprecated: use `subscription` instead.
      * @return ReceiptsRequestBuilderGetQueryParameters
     */
-    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?int $limit = null, ?array $lineItems = null, ?array $owner = null, ?string $search = null, ?string $sort = null, ?string $subscription = null, ?string $subscriptionId = null): ReceiptsRequestBuilderGetQueryParameters {
+    public static function createQueryParameters(?string $after = null, ?string $before = null, ?array $expand = null, ?string $limit = null, ?array $lineItems = null, ?array $owner = null, ?string $search = null, ?string $sort = null, ?string $subscription = null, ?string $subscriptionId = null): ReceiptsRequestBuilderGetQueryParameters {
         return new ReceiptsRequestBuilderGetQueryParameters($after, $before, $expand, $limit, $lineItems, $owner, $search, $sort, $subscription, $subscriptionId);
     }
 

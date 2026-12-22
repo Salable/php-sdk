@@ -1,8 +1,9 @@
 parameters:
     level: 6
     paths:
-        - src/Salable.php
-        - src/Serialization
-        - src/ApiKeyAccessTokenProvider.php
+        - src
         - tests
         - examples
+    excludePaths:
+        analyse:
+            - src/SDK
