@@ -9,9 +9,9 @@ use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 class CreateSubscriptionPortalRequestSchema implements Parsable 
 {
     /**
-     * @var PortalFeatures|null $features The portal features to enable for this session.
+     * @var SubscriptionPortalFeatures|null $features The portal features to enable for this session.
     */
-    private ?PortalFeatures $features = null;
+    private ?SubscriptionPortalFeatures $features = null;
     
     /**
      * @var string|null $returnUrl The URL to redirect customers to after they have finished managing their subscription in the portal.
@@ -29,9 +29,9 @@ class CreateSubscriptionPortalRequestSchema implements Parsable
 
     /**
      * Gets the features property value. The portal features to enable for this session.
-     * @return PortalFeatures|null
+     * @return SubscriptionPortalFeatures|null
     */
-    public function getFeatures(): ?PortalFeatures {
+    public function getFeatures(): ?SubscriptionPortalFeatures {
         return $this->features;
     }
 
@@ -42,7 +42,7 @@ class CreateSubscriptionPortalRequestSchema implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'features' => fn(ParseNode $n) => $o->setFeatures($n->getObjectValue([PortalFeatures::class, 'createFromDiscriminatorValue'])),
+            'features' => fn(ParseNode $n) => $o->setFeatures($n->getObjectValue([SubscriptionPortalFeatures::class, 'createFromDiscriminatorValue'])),
             'returnUrl' => fn(ParseNode $n) => $o->setReturnUrl($n->getStringValue()),
         ];
     }
@@ -66,9 +66,9 @@ class CreateSubscriptionPortalRequestSchema implements Parsable
 
     /**
      * Sets the features property value. The portal features to enable for this session.
-     * @param PortalFeatures|null $value Value to set for the features property.
+     * @param SubscriptionPortalFeatures|null $value Value to set for the features property.
     */
-    public function setFeatures(?PortalFeatures $value): void {
+    public function setFeatures(?SubscriptionPortalFeatures $value): void {
         $this->features = $value;
     }
 

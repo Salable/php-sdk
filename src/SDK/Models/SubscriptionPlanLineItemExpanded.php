@@ -70,6 +70,11 @@ class SubscriptionPlanLineItemExpanded implements AdditionalDataHolder, Parsable
     private ?string $subscriptionPlanId = null;
     
     /**
+     * @var string|null $type One of: metered, unit.
+    */
+    private ?string $type = null;
+    
+    /**
      * @var string|null $updatedAt The updatedAt property
     */
     private ?string $updatedAt = null;
@@ -137,6 +142,7 @@ class SubscriptionPlanLineItemExpanded implements AdditionalDataHolder, Parsable
             'stripeSubscriptionItemId' => fn(ParseNode $n) => $o->setStripeSubscriptionItemId($n->getStringValue()),
             'subscriptionPlan' => fn(ParseNode $n) => $o->setSubscriptionPlan($n->getObjectValue([LineItemSubscriptionPlan::class, 'createFromDiscriminatorValue'])),
             'subscriptionPlanId' => fn(ParseNode $n) => $o->setSubscriptionPlanId($n->getStringValue()),
+            'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
             'usageId' => fn(ParseNode $n) => $o->setUsageId($n->getStringValue()),
         ];
@@ -215,6 +221,14 @@ class SubscriptionPlanLineItemExpanded implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the type property value. One of: metered, unit.
+     * @return string|null
+    */
+    public function getType(): ?string {
+        return $this->type;
+    }
+
+    /**
      * Gets the updatedAt property value. The updatedAt property
      * @return string|null
     */
@@ -246,6 +260,7 @@ class SubscriptionPlanLineItemExpanded implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('stripeSubscriptionItemId', $this->getStripeSubscriptionItemId());
         $writer->writeObjectValue('subscriptionPlan', $this->getSubscriptionPlan());
         $writer->writeStringValue('subscriptionPlanId', $this->getSubscriptionPlanId());
+        $writer->writeStringValue('type', $this->getType());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeStringValue('usageId', $this->getUsageId());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -345,6 +360,14 @@ class SubscriptionPlanLineItemExpanded implements AdditionalDataHolder, Parsable
     */
     public function setSubscriptionPlanId(?string $value): void {
         $this->subscriptionPlanId = $value;
+    }
+
+    /**
+     * Sets the type property value. One of: metered, unit.
+     * @param string|null $value Value to set for the type property.
+    */
+    public function setType(?string $value): void {
+        $this->type = $value;
     }
 
     /**

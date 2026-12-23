@@ -20,9 +20,9 @@ class CheckedEntitlement implements AdditionalDataHolder, Parsable
     private ?string $expiryDate = null;
     
     /**
-     * @var CheckedEntitlement_type|null $type The type property
+     * @var string|null $type One of: entitlement, meter, token.
     */
-    private ?CheckedEntitlement_type $type = null;
+    private ?string $type = null;
     
     /**
      * @var string|null $value The value property
@@ -69,16 +69,16 @@ class CheckedEntitlement implements AdditionalDataHolder, Parsable
         $o = $this;
         return  [
             'expiryDate' => fn(ParseNode $n) => $o->setExpiryDate($n->getStringValue()),
-            'type' => fn(ParseNode $n) => $o->setType($n->getObjectValue([CheckedEntitlement_type::class, 'createFromDiscriminatorValue'])),
+            'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
             'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
         ];
     }
 
     /**
-     * Gets the type property value. The type property
-     * @return CheckedEntitlement_type|null
+     * Gets the type property value. One of: entitlement, meter, token.
+     * @return string|null
     */
-    public function getType(): ?CheckedEntitlement_type {
+    public function getType(): ?string {
         return $this->type;
     }
 
@@ -96,7 +96,7 @@ class CheckedEntitlement implements AdditionalDataHolder, Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('expiryDate', $this->getExpiryDate());
-        $writer->writeObjectValue('type', $this->getType());
+        $writer->writeStringValue('type', $this->getType());
         $writer->writeStringValue('value', $this->getValue());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -118,10 +118,10 @@ class CheckedEntitlement implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the type property value. The type property
-     * @param CheckedEntitlement_type|null $value Value to set for the type property.
+     * Sets the type property value. One of: entitlement, meter, token.
+     * @param string|null $value Value to set for the type property.
     */
-    public function setType(?CheckedEntitlement_type $value): void {
+    public function setType(?string $value): void {
         $this->type = $value;
     }
 

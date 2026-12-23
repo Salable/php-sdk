@@ -70,6 +70,11 @@ class SubscriptionPlanExpanded implements AdditionalDataHolder, Parsable
     private ?int $seats = null;
     
     /**
+     * @var string|null $status One of: active, inactive.
+    */
+    private ?string $status = null;
+    
+    /**
      * @var Subscription|null $subscription The subscription property
     */
     private ?Subscription $subscription = null;
@@ -147,6 +152,7 @@ class SubscriptionPlanExpanded implements AdditionalDataHolder, Parsable
             'plan' => fn(ParseNode $n) => $o->setPlan($n->getObjectValue([SubscriptionPlanWithEntitlements::class, 'createFromDiscriminatorValue'])),
             'planId' => fn(ParseNode $n) => $o->setPlanId($n->getStringValue()),
             'seats' => fn(ParseNode $n) => $o->setSeats($n->getIntegerValue()),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
             'subscription' => fn(ParseNode $n) => $o->setSubscription($n->getObjectValue([Subscription::class, 'createFromDiscriminatorValue'])),
             'subscriptionId' => fn(ParseNode $n) => $o->setSubscriptionId($n->getStringValue()),
             'subscriptionPlanLineItems' => fn(ParseNode $n) => $o->setSubscriptionPlanLineItems($n->getObjectValue([SubscriptionPlanUsageItemChildList::class, 'createFromDiscriminatorValue'])),
@@ -227,6 +233,14 @@ class SubscriptionPlanExpanded implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the status property value. One of: active, inactive.
+     * @return string|null
+    */
+    public function getStatus(): ?string {
+        return $this->status;
+    }
+
+    /**
      * Gets the subscription property value. The subscription property
      * @return Subscription|null
     */
@@ -274,6 +288,7 @@ class SubscriptionPlanExpanded implements AdditionalDataHolder, Parsable
         $writer->writeObjectValue('plan', $this->getPlan());
         $writer->writeStringValue('planId', $this->getPlanId());
         $writer->writeIntegerValue('seats', $this->getSeats());
+        $writer->writeStringValue('status', $this->getStatus());
         $writer->writeObjectValue('subscription', $this->getSubscription());
         $writer->writeStringValue('subscriptionId', $this->getSubscriptionId());
         $writer->writeObjectValue('subscriptionPlanLineItems', $this->getSubscriptionPlanLineItems());
@@ -375,6 +390,14 @@ class SubscriptionPlanExpanded implements AdditionalDataHolder, Parsable
     */
     public function setSeats(?int $value): void {
         $this->seats = $value;
+    }
+
+    /**
+     * Sets the status property value. One of: active, inactive.
+     * @param string|null $value Value to set for the status property.
+    */
+    public function setStatus(?string $value): void {
+        $this->status = $value;
     }
 
     /**

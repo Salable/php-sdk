@@ -19,9 +19,9 @@ class EventType implements Parsable
     private ?string $deletedAt = null;
     
     /**
-     * @var EventType_event|null $event The event property
+     * @var string|null $event One of: owner_updated, receipt_created, subscription_cancelled, subscription_created, subscription_updated, tokens_accrued, tokens_consumed, tokens_expired, tokens_overage, usage_finalised, usage_recorded.
     */
-    private ?EventType_event $event = null;
+    private ?string $event = null;
     
     /**
      * @var string|null $id The id property
@@ -69,10 +69,10 @@ class EventType implements Parsable
     }
 
     /**
-     * Gets the event property value. The event property
-     * @return EventType_event|null
+     * Gets the event property value. One of: owner_updated, receipt_created, subscription_cancelled, subscription_created, subscription_updated, tokens_accrued, tokens_consumed, tokens_expired, tokens_overage, usage_finalised, usage_recorded.
+     * @return string|null
     */
-    public function getEvent(): ?EventType_event {
+    public function getEvent(): ?string {
         return $this->event;
     }
 
@@ -85,7 +85,7 @@ class EventType implements Parsable
         return  [
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'deletedAt' => fn(ParseNode $n) => $o->setDeletedAt($n->getStringValue()),
-            'event' => fn(ParseNode $n) => $o->setEvent($n->getObjectValue([EventType_event::class, 'createFromDiscriminatorValue'])),
+            'event' => fn(ParseNode $n) => $o->setEvent($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
@@ -132,7 +132,7 @@ class EventType implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('deletedAt', $this->getDeletedAt());
-        $writer->writeObjectValue('event', $this->getEvent());
+        $writer->writeStringValue('event', $this->getEvent());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('organisation', $this->getOrganisation());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
@@ -156,10 +156,10 @@ class EventType implements Parsable
     }
 
     /**
-     * Sets the event property value. The event property
-     * @param EventType_event|null $value Value to set for the event property.
+     * Sets the event property value. One of: owner_updated, receipt_created, subscription_cancelled, subscription_created, subscription_updated, tokens_accrued, tokens_consumed, tokens_expired, tokens_overage, usage_finalised, usage_recorded.
+     * @param string|null $value Value to set for the event property.
     */
-    public function setEvent(?EventType_event $value): void {
+    public function setEvent(?string $value): void {
         $this->event = $value;
     }
 

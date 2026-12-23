@@ -34,9 +34,14 @@ class UsageRecordSummary implements Parsable
     private ?string $ownerId = null;
     
     /**
-     * @var UsageRecordSummary_recordedAt|null $recordedAt The recordedAt property
+     * @var string|null $recordedAt The recordedAt property
     */
-    private ?UsageRecordSummary_recordedAt $recordedAt = null;
+    private ?string $recordedAt = null;
+    
+    /**
+     * @var string|null $status One of: current, final, overage, recorded.
+    */
+    private ?string $status = null;
     
     /**
      * @var string|null $updatedAt The updatedAt property
@@ -85,7 +90,8 @@ class UsageRecordSummary implements Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
             'ownerId' => fn(ParseNode $n) => $o->setOwnerId($n->getStringValue()),
-            'recordedAt' => fn(ParseNode $n) => $o->setRecordedAt($n->getObjectValue([UsageRecordSummary_recordedAt::class, 'createFromDiscriminatorValue'])),
+            'recordedAt' => fn(ParseNode $n) => $o->setRecordedAt($n->getStringValue()),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
             'usageId' => fn(ParseNode $n) => $o->setUsageId($n->getStringValue()),
         ];
@@ -117,10 +123,18 @@ class UsageRecordSummary implements Parsable
 
     /**
      * Gets the recordedAt property value. The recordedAt property
-     * @return UsageRecordSummary_recordedAt|null
+     * @return string|null
     */
-    public function getRecordedAt(): ?UsageRecordSummary_recordedAt {
+    public function getRecordedAt(): ?string {
         return $this->recordedAt;
+    }
+
+    /**
+     * Gets the status property value. One of: current, final, overage, recorded.
+     * @return string|null
+    */
+    public function getStatus(): ?string {
+        return $this->status;
     }
 
     /**
@@ -149,7 +163,8 @@ class UsageRecordSummary implements Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('organisation', $this->getOrganisation());
         $writer->writeStringValue('ownerId', $this->getOwnerId());
-        $writer->writeObjectValue('recordedAt', $this->getRecordedAt());
+        $writer->writeStringValue('recordedAt', $this->getRecordedAt());
+        $writer->writeStringValue('status', $this->getStatus());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeStringValue('usageId', $this->getUsageId());
     }
@@ -196,10 +211,18 @@ class UsageRecordSummary implements Parsable
 
     /**
      * Sets the recordedAt property value. The recordedAt property
-     * @param UsageRecordSummary_recordedAt|null $value Value to set for the recordedAt property.
+     * @param string|null $value Value to set for the recordedAt property.
     */
-    public function setRecordedAt(?UsageRecordSummary_recordedAt $value): void {
+    public function setRecordedAt(?string $value): void {
         $this->recordedAt = $value;
+    }
+
+    /**
+     * Sets the status property value. One of: current, final, overage, recorded.
+     * @param string|null $value Value to set for the status property.
+    */
+    public function setStatus(?string $value): void {
+        $this->status = $value;
     }
 
     /**

@@ -59,6 +59,11 @@ class EventAttempt implements Parsable
     private ?int $sentCount = null;
     
     /**
+     * @var string|null $status One of: error, pending, success.
+    */
+    private ?string $status = null;
+    
+    /**
      * @var string|null $updatedAt The updatedAt property
     */
     private ?string $updatedAt = null;
@@ -113,6 +118,7 @@ class EventAttempt implements Parsable
             'responseReceived' => fn(ParseNode $n) => $o->setResponseReceived($n->getBooleanValue()),
             'scheduledAt' => fn(ParseNode $n) => $o->setScheduledAt($n->getStringValue()),
             'sentCount' => fn(ParseNode $n) => $o->setSentCount($n->getIntegerValue()),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
     }
@@ -174,6 +180,14 @@ class EventAttempt implements Parsable
     }
 
     /**
+     * Gets the status property value. One of: error, pending, success.
+     * @return string|null
+    */
+    public function getStatus(): ?string {
+        return $this->status;
+    }
+
+    /**
      * Gets the updatedAt property value. The updatedAt property
      * @return string|null
     */
@@ -196,6 +210,7 @@ class EventAttempt implements Parsable
         $writer->writeBooleanValue('responseReceived', $this->getResponseReceived());
         $writer->writeStringValue('scheduledAt', $this->getScheduledAt());
         $writer->writeIntegerValue('sentCount', $this->getSentCount());
+        $writer->writeStringValue('status', $this->getStatus());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
     }
 
@@ -277,6 +292,14 @@ class EventAttempt implements Parsable
     */
     public function setSentCount(?int $value): void {
         $this->sentCount = $value;
+    }
+
+    /**
+     * Sets the status property value. One of: error, pending, success.
+     * @param string|null $value Value to set for the status property.
+    */
+    public function setStatus(?string $value): void {
+        $this->status = $value;
     }
 
     /**

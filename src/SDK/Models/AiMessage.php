@@ -39,9 +39,9 @@ class AiMessage implements Parsable
     private ?string $role = null;
     
     /**
-     * @var AiMessage_status|null $status The status property
+     * @var string|null $status One of: pending, responded.
     */
-    private ?AiMessage_status $status = null;
+    private ?string $status = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -89,7 +89,7 @@ class AiMessage implements Parsable
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
             'role' => fn(ParseNode $n) => $o->setRole($n->getStringValue()),
-            'status' => fn(ParseNode $n) => $o->setStatus($n->getObjectValue([AiMessage_status::class, 'createFromDiscriminatorValue'])),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
         ];
     }
 
@@ -118,10 +118,10 @@ class AiMessage implements Parsable
     }
 
     /**
-     * Gets the status property value. The status property
-     * @return AiMessage_status|null
+     * Gets the status property value. One of: pending, responded.
+     * @return string|null
     */
-    public function getStatus(): ?AiMessage_status {
+    public function getStatus(): ?string {
         return $this->status;
     }
 
@@ -136,7 +136,7 @@ class AiMessage implements Parsable
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('organisation', $this->getOrganisation());
         $writer->writeStringValue('role', $this->getRole());
-        $writer->writeObjectValue('status', $this->getStatus());
+        $writer->writeStringValue('status', $this->getStatus());
     }
 
     /**
@@ -188,10 +188,10 @@ class AiMessage implements Parsable
     }
 
     /**
-     * Sets the status property value. The status property
-     * @param AiMessage_status|null $value Value to set for the status property.
+     * Sets the status property value. One of: pending, responded.
+     * @param string|null $value Value to set for the status property.
     */
-    public function setStatus(?AiMessage_status $value): void {
+    public function setStatus(?string $value): void {
         $this->status = $value;
     }
 

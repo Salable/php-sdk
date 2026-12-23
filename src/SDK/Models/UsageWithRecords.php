@@ -25,9 +25,9 @@ class UsageWithRecords implements AdditionalDataHolder, Parsable
     private ?string $id = null;
     
     /**
-     * @var UsageWithRecords_inactiveAt|null $inactiveAt The inactiveAt property
+     * @var string|null $inactiveAt The inactiveAt property
     */
-    private ?UsageWithRecords_inactiveAt $inactiveAt = null;
+    private ?string $inactiveAt = null;
     
     /**
      * @var string|null $meterSlug The meterSlug property
@@ -50,9 +50,9 @@ class UsageWithRecords implements AdditionalDataHolder, Parsable
     private ?UsageRecordChildList $records = null;
     
     /**
-     * @var UsageWithRecords_stripeSubscriptionItemId|null $stripeSubscriptionItemId The stripeSubscriptionItemId property
+     * @var string|null $stripeSubscriptionItemId The stripeSubscriptionItemId property
     */
-    private ?UsageWithRecords_stripeSubscriptionItemId $stripeSubscriptionItemId = null;
+    private ?string $stripeSubscriptionItemId = null;
     
     /**
      * @var string|null $updatedAt The updatedAt property
@@ -100,12 +100,12 @@ class UsageWithRecords implements AdditionalDataHolder, Parsable
         return  [
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'inactiveAt' => fn(ParseNode $n) => $o->setInactiveAt($n->getObjectValue([UsageWithRecords_inactiveAt::class, 'createFromDiscriminatorValue'])),
+            'inactiveAt' => fn(ParseNode $n) => $o->setInactiveAt($n->getStringValue()),
             'meterSlug' => fn(ParseNode $n) => $o->setMeterSlug($n->getStringValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
             'ownerId' => fn(ParseNode $n) => $o->setOwnerId($n->getStringValue()),
             'records' => fn(ParseNode $n) => $o->setRecords($n->getObjectValue([UsageRecordChildList::class, 'createFromDiscriminatorValue'])),
-            'stripeSubscriptionItemId' => fn(ParseNode $n) => $o->setStripeSubscriptionItemId($n->getObjectValue([UsageWithRecords_stripeSubscriptionItemId::class, 'createFromDiscriminatorValue'])),
+            'stripeSubscriptionItemId' => fn(ParseNode $n) => $o->setStripeSubscriptionItemId($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
     }
@@ -120,9 +120,9 @@ class UsageWithRecords implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the inactiveAt property value. The inactiveAt property
-     * @return UsageWithRecords_inactiveAt|null
+     * @return string|null
     */
-    public function getInactiveAt(): ?UsageWithRecords_inactiveAt {
+    public function getInactiveAt(): ?string {
         return $this->inactiveAt;
     }
 
@@ -160,9 +160,9 @@ class UsageWithRecords implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the stripeSubscriptionItemId property value. The stripeSubscriptionItemId property
-     * @return UsageWithRecords_stripeSubscriptionItemId|null
+     * @return string|null
     */
-    public function getStripeSubscriptionItemId(): ?UsageWithRecords_stripeSubscriptionItemId {
+    public function getStripeSubscriptionItemId(): ?string {
         return $this->stripeSubscriptionItemId;
     }
 
@@ -181,12 +181,12 @@ class UsageWithRecords implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeObjectValue('inactiveAt', $this->getInactiveAt());
+        $writer->writeStringValue('inactiveAt', $this->getInactiveAt());
         $writer->writeStringValue('meterSlug', $this->getMeterSlug());
         $writer->writeStringValue('organisation', $this->getOrganisation());
         $writer->writeStringValue('ownerId', $this->getOwnerId());
         $writer->writeObjectValue('records', $this->getRecords());
-        $writer->writeObjectValue('stripeSubscriptionItemId', $this->getStripeSubscriptionItemId());
+        $writer->writeStringValue('stripeSubscriptionItemId', $this->getStripeSubscriptionItemId());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -217,9 +217,9 @@ class UsageWithRecords implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the inactiveAt property value. The inactiveAt property
-     * @param UsageWithRecords_inactiveAt|null $value Value to set for the inactiveAt property.
+     * @param string|null $value Value to set for the inactiveAt property.
     */
-    public function setInactiveAt(?UsageWithRecords_inactiveAt $value): void {
+    public function setInactiveAt(?string $value): void {
         $this->inactiveAt = $value;
     }
 
@@ -257,9 +257,9 @@ class UsageWithRecords implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the stripeSubscriptionItemId property value. The stripeSubscriptionItemId property
-     * @param UsageWithRecords_stripeSubscriptionItemId|null $value Value to set for the stripeSubscriptionItemId property.
+     * @param string|null $value Value to set for the stripeSubscriptionItemId property.
     */
-    public function setStripeSubscriptionItemId(?UsageWithRecords_stripeSubscriptionItemId $value): void {
+    public function setStripeSubscriptionItemId(?string $value): void {
         $this->stripeSubscriptionItemId = $value;
     }
 

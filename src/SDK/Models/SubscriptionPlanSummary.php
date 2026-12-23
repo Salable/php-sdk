@@ -15,9 +15,9 @@ class SubscriptionPlanSummary implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * @var SubscriptionPlanSummary_archivedAt|null $archivedAt The archivedAt property
+     * @var string|null $archivedAt The archivedAt property
     */
-    private ?SubscriptionPlanSummary_archivedAt $archivedAt = null;
+    private ?string $archivedAt = null;
     
     /**
      * @var string|null $createdAt The createdAt property
@@ -60,14 +60,14 @@ class SubscriptionPlanSummary implements AdditionalDataHolder, Parsable
     private ?TierTag $tierTag = null;
     
     /**
-     * @var SubscriptionPlanSummary_tierTagId|null $tierTagId The tierTagId property
+     * @var string|null $tierTagId The tierTagId property
     */
-    private ?SubscriptionPlanSummary_tierTagId $tierTagId = null;
+    private ?string $tierTagId = null;
     
     /**
-     * @var SubscriptionPlanSummary_trialPeriodDays|null $trialPeriodDays The trialPeriodDays property
+     * @var int|null $trialPeriodDays The trialPeriodDays property
     */
-    private ?SubscriptionPlanSummary_trialPeriodDays $trialPeriodDays = null;
+    private ?int $trialPeriodDays = null;
     
     /**
      * @var string|null $updatedAt The updatedAt property
@@ -100,9 +100,9 @@ class SubscriptionPlanSummary implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the archivedAt property value. The archivedAt property
-     * @return SubscriptionPlanSummary_archivedAt|null
+     * @return string|null
     */
-    public function getArchivedAt(): ?SubscriptionPlanSummary_archivedAt {
+    public function getArchivedAt(): ?string {
         return $this->archivedAt;
     }
 
@@ -121,7 +121,7 @@ class SubscriptionPlanSummary implements AdditionalDataHolder, Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'archivedAt' => fn(ParseNode $n) => $o->setArchivedAt($n->getObjectValue([SubscriptionPlanSummary_archivedAt::class, 'createFromDiscriminatorValue'])),
+            'archivedAt' => fn(ParseNode $n) => $o->setArchivedAt($n->getStringValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'isActive' => fn(ParseNode $n) => $o->setIsActive($n->getBooleanValue()),
@@ -130,8 +130,8 @@ class SubscriptionPlanSummary implements AdditionalDataHolder, Parsable
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
             'productId' => fn(ParseNode $n) => $o->setProductId($n->getStringValue()),
             'tierTag' => fn(ParseNode $n) => $o->setTierTag($n->getObjectValue([TierTag::class, 'createFromDiscriminatorValue'])),
-            'tierTagId' => fn(ParseNode $n) => $o->setTierTagId($n->getObjectValue([SubscriptionPlanSummary_tierTagId::class, 'createFromDiscriminatorValue'])),
-            'trialPeriodDays' => fn(ParseNode $n) => $o->setTrialPeriodDays($n->getObjectValue([SubscriptionPlanSummary_trialPeriodDays::class, 'createFromDiscriminatorValue'])),
+            'tierTagId' => fn(ParseNode $n) => $o->setTierTagId($n->getStringValue()),
+            'trialPeriodDays' => fn(ParseNode $n) => $o->setTrialPeriodDays($n->getIntegerValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
     }
@@ -194,17 +194,17 @@ class SubscriptionPlanSummary implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the tierTagId property value. The tierTagId property
-     * @return SubscriptionPlanSummary_tierTagId|null
+     * @return string|null
     */
-    public function getTierTagId(): ?SubscriptionPlanSummary_tierTagId {
+    public function getTierTagId(): ?string {
         return $this->tierTagId;
     }
 
     /**
      * Gets the trialPeriodDays property value. The trialPeriodDays property
-     * @return SubscriptionPlanSummary_trialPeriodDays|null
+     * @return int|null
     */
-    public function getTrialPeriodDays(): ?SubscriptionPlanSummary_trialPeriodDays {
+    public function getTrialPeriodDays(): ?int {
         return $this->trialPeriodDays;
     }
 
@@ -221,7 +221,7 @@ class SubscriptionPlanSummary implements AdditionalDataHolder, Parsable
      * @param SerializationWriter $writer Serialization writer to use to serialize this model
     */
     public function serialize(SerializationWriter $writer): void {
-        $writer->writeObjectValue('archivedAt', $this->getArchivedAt());
+        $writer->writeStringValue('archivedAt', $this->getArchivedAt());
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeBooleanValue('isActive', $this->getIsActive());
@@ -230,8 +230,8 @@ class SubscriptionPlanSummary implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('organisation', $this->getOrganisation());
         $writer->writeStringValue('productId', $this->getProductId());
         $writer->writeObjectValue('tierTag', $this->getTierTag());
-        $writer->writeObjectValue('tierTagId', $this->getTierTagId());
-        $writer->writeObjectValue('trialPeriodDays', $this->getTrialPeriodDays());
+        $writer->writeStringValue('tierTagId', $this->getTierTagId());
+        $writer->writeIntegerValue('trialPeriodDays', $this->getTrialPeriodDays());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
     }
@@ -246,9 +246,9 @@ class SubscriptionPlanSummary implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the archivedAt property value. The archivedAt property
-     * @param SubscriptionPlanSummary_archivedAt|null $value Value to set for the archivedAt property.
+     * @param string|null $value Value to set for the archivedAt property.
     */
-    public function setArchivedAt(?SubscriptionPlanSummary_archivedAt $value): void {
+    public function setArchivedAt(?string $value): void {
         $this->archivedAt = $value;
     }
 
@@ -318,17 +318,17 @@ class SubscriptionPlanSummary implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the tierTagId property value. The tierTagId property
-     * @param SubscriptionPlanSummary_tierTagId|null $value Value to set for the tierTagId property.
+     * @param string|null $value Value to set for the tierTagId property.
     */
-    public function setTierTagId(?SubscriptionPlanSummary_tierTagId $value): void {
+    public function setTierTagId(?string $value): void {
         $this->tierTagId = $value;
     }
 
     /**
      * Sets the trialPeriodDays property value. The trialPeriodDays property
-     * @param SubscriptionPlanSummary_trialPeriodDays|null $value Value to set for the trialPeriodDays property.
+     * @param int|null $value Value to set for the trialPeriodDays property.
     */
-    public function setTrialPeriodDays(?SubscriptionPlanSummary_trialPeriodDays $value): void {
+    public function setTrialPeriodDays(?int $value): void {
         $this->trialPeriodDays = $value;
     }
 

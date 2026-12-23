@@ -2,14 +2,20 @@
 
 namespace Salable\SDK\Models;
 
+use Microsoft\Kiota\Abstractions\Serialization\AdditionalDataHolder;
 use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class PlanChildList implements Parsable 
+class CurrencyOptionTierChildList implements AdditionalDataHolder, Parsable 
 {
     /**
-     * @var array<Plan>|null $data The data property
+     * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+    */
+    private ?array $additionalData = null;
+    
+    /**
+     * @var array<Tier>|null $data The data property
     */
     private ?array $data = null;
     
@@ -29,17 +35,32 @@ class PlanChildList implements Parsable
     private ?string $type = null;
     
     /**
+     * Instantiates a new CurrencyOptionTierChildList and sets the default values.
+    */
+    public function __construct() {
+        $this->setAdditionalData([]);
+    }
+
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return PlanChildList
+     * @return CurrencyOptionTierChildList
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): PlanChildList {
-        return new PlanChildList();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): CurrencyOptionTierChildList {
+        return new CurrencyOptionTierChildList();
+    }
+
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return array<string, mixed>|null
+    */
+    public function getAdditionalData(): ?array {
+        return $this->additionalData;
     }
 
     /**
      * Gets the data property value. The data property
-     * @return array<Plan>|null
+     * @return array<Tier>|null
     */
     public function getData(): ?array {
         return $this->data;
@@ -52,7 +73,7 @@ class PlanChildList implements Parsable
     public function getFieldDeserializers(): array {
         $o = $this;
         return  [
-            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([Plan::class, 'createFromDiscriminatorValue'])),
+            'data' => fn(ParseNode $n) => $o->setData($n->getCollectionOfObjectValues([Tier::class, 'createFromDiscriminatorValue'])),
             'hasMore' => fn(ParseNode $n) => $o->setHasMore($n->getBooleanValue()),
             'path' => fn(ParseNode $n) => $o->setPath($n->getStringValue()),
             'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
@@ -92,11 +113,20 @@ class PlanChildList implements Parsable
         $writer->writeBooleanValue('hasMore', $this->getHasMore());
         $writer->writeStringValue('path', $this->getPath());
         $writer->writeStringValue('type', $this->getType());
+        $writer->writeAdditionalData($this->getAdditionalData());
+    }
+
+    /**
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param array<string,mixed> $value Value to set for the AdditionalData property.
+    */
+    public function setAdditionalData(?array $value): void {
+        $this->additionalData = $value;
     }
 
     /**
      * Sets the data property value. The data property
-     * @param array<Plan>|null $value Value to set for the data property.
+     * @param array<Tier>|null $value Value to set for the data property.
     */
     public function setData(?array $value): void {
         $this->data = $value;

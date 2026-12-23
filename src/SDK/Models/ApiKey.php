@@ -24,9 +24,9 @@ class ApiKey implements Parsable
     private ?string $organisation = null;
     
     /**
-     * @var ApiKey_type|null $type The type property
+     * @var string|null $type One of: publishable, restricted, secret.
     */
-    private ?ApiKey_type $type = null;
+    private ?string $type = null;
     
     /**
      * @var string|null $updatedAt The updatedAt property
@@ -65,7 +65,7 @@ class ApiKey implements Parsable
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
-            'type' => fn(ParseNode $n) => $o->setType($n->getObjectValue([ApiKey_type::class, 'createFromDiscriminatorValue'])),
+            'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
             'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
         ];
@@ -88,10 +88,10 @@ class ApiKey implements Parsable
     }
 
     /**
-     * Gets the type property value. The type property
-     * @return ApiKey_type|null
+     * Gets the type property value. One of: publishable, restricted, secret.
+     * @return string|null
     */
-    public function getType(): ?ApiKey_type {
+    public function getType(): ?string {
         return $this->type;
     }
 
@@ -119,7 +119,7 @@ class ApiKey implements Parsable
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('organisation', $this->getOrganisation());
-        $writer->writeObjectValue('type', $this->getType());
+        $writer->writeStringValue('type', $this->getType());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeStringValue('value', $this->getValue());
     }
@@ -149,10 +149,10 @@ class ApiKey implements Parsable
     }
 
     /**
-     * Sets the type property value. The type property
-     * @param ApiKey_type|null $value Value to set for the type property.
+     * Sets the type property value. One of: publishable, restricted, secret.
+     * @param string|null $value Value to set for the type property.
     */
-    public function setType(?ApiKey_type $value): void {
+    public function setType(?string $value): void {
         $this->type = $value;
     }
 

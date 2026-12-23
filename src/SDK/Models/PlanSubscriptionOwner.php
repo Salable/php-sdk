@@ -14,9 +14,9 @@ class PlanSubscriptionOwner implements Parsable
     private ?string $createdAt = null;
     
     /**
-     * @var PlanSubscriptionOwner_emailAddress|null $emailAddress The emailAddress property
+     * @var string|null $emailAddress The emailAddress property
     */
-    private ?PlanSubscriptionOwner_emailAddress $emailAddress = null;
+    private ?string $emailAddress = null;
     
     /**
      * @var string|null $id The id property
@@ -24,9 +24,9 @@ class PlanSubscriptionOwner implements Parsable
     private ?string $id = null;
     
     /**
-     * @var PlanSubscriptionOwner_name|null $name The name property
+     * @var string|null $name The name property
     */
-    private ?PlanSubscriptionOwner_name $name = null;
+    private ?string $name = null;
     
     /**
      * @var string|null $organisation The organisation property
@@ -34,9 +34,9 @@ class PlanSubscriptionOwner implements Parsable
     private ?string $organisation = null;
     
     /**
-     * @var PlanSubscriptionOwner_stripeCustomerId|null $stripeCustomerId The stripeCustomerId property
+     * @var string|null $stripeCustomerId The stripeCustomerId property
     */
-    private ?PlanSubscriptionOwner_stripeCustomerId $stripeCustomerId = null;
+    private ?string $stripeCustomerId = null;
     
     /**
      * @var string|null $updatedAt The updatedAt property
@@ -67,9 +67,9 @@ class PlanSubscriptionOwner implements Parsable
 
     /**
      * Gets the emailAddress property value. The emailAddress property
-     * @return PlanSubscriptionOwner_emailAddress|null
+     * @return string|null
     */
-    public function getEmailAddress(): ?PlanSubscriptionOwner_emailAddress {
+    public function getEmailAddress(): ?string {
         return $this->emailAddress;
     }
 
@@ -81,11 +81,11 @@ class PlanSubscriptionOwner implements Parsable
         $o = $this;
         return  [
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
-            'emailAddress' => fn(ParseNode $n) => $o->setEmailAddress($n->getObjectValue([PlanSubscriptionOwner_emailAddress::class, 'createFromDiscriminatorValue'])),
+            'emailAddress' => fn(ParseNode $n) => $o->setEmailAddress($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
-            'name' => fn(ParseNode $n) => $o->setName($n->getObjectValue([PlanSubscriptionOwner_name::class, 'createFromDiscriminatorValue'])),
+            'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
-            'stripeCustomerId' => fn(ParseNode $n) => $o->setStripeCustomerId($n->getObjectValue([PlanSubscriptionOwner_stripeCustomerId::class, 'createFromDiscriminatorValue'])),
+            'stripeCustomerId' => fn(ParseNode $n) => $o->setStripeCustomerId($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
             'value' => fn(ParseNode $n) => $o->setValue($n->getStringValue()),
         ];
@@ -101,9 +101,9 @@ class PlanSubscriptionOwner implements Parsable
 
     /**
      * Gets the name property value. The name property
-     * @return PlanSubscriptionOwner_name|null
+     * @return string|null
     */
-    public function getName(): ?PlanSubscriptionOwner_name {
+    public function getName(): ?string {
         return $this->name;
     }
 
@@ -117,9 +117,9 @@ class PlanSubscriptionOwner implements Parsable
 
     /**
      * Gets the stripeCustomerId property value. The stripeCustomerId property
-     * @return PlanSubscriptionOwner_stripeCustomerId|null
+     * @return string|null
     */
-    public function getStripeCustomerId(): ?PlanSubscriptionOwner_stripeCustomerId {
+    public function getStripeCustomerId(): ?string {
         return $this->stripeCustomerId;
     }
 
@@ -145,11 +145,11 @@ class PlanSubscriptionOwner implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
-        $writer->writeObjectValue('emailAddress', $this->getEmailAddress());
+        $writer->writeStringValue('emailAddress', $this->getEmailAddress());
         $writer->writeStringValue('id', $this->getId());
-        $writer->writeObjectValue('name', $this->getName());
+        $writer->writeStringValue('name', $this->getName());
         $writer->writeStringValue('organisation', $this->getOrganisation());
-        $writer->writeObjectValue('stripeCustomerId', $this->getStripeCustomerId());
+        $writer->writeStringValue('stripeCustomerId', $this->getStripeCustomerId());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeStringValue('value', $this->getValue());
     }
@@ -164,9 +164,9 @@ class PlanSubscriptionOwner implements Parsable
 
     /**
      * Sets the emailAddress property value. The emailAddress property
-     * @param PlanSubscriptionOwner_emailAddress|null $value Value to set for the emailAddress property.
+     * @param string|null $value Value to set for the emailAddress property.
     */
-    public function setEmailAddress(?PlanSubscriptionOwner_emailAddress $value): void {
+    public function setEmailAddress(?string $value): void {
         $this->emailAddress = $value;
     }
 
@@ -180,9 +180,9 @@ class PlanSubscriptionOwner implements Parsable
 
     /**
      * Sets the name property value. The name property
-     * @param PlanSubscriptionOwner_name|null $value Value to set for the name property.
+     * @param string|null $value Value to set for the name property.
     */
-    public function setName(?PlanSubscriptionOwner_name $value): void {
+    public function setName(?string $value): void {
         $this->name = $value;
     }
 
@@ -196,9 +196,9 @@ class PlanSubscriptionOwner implements Parsable
 
     /**
      * Sets the stripeCustomerId property value. The stripeCustomerId property
-     * @param PlanSubscriptionOwner_stripeCustomerId|null $value Value to set for the stripeCustomerId property.
+     * @param string|null $value Value to set for the stripeCustomerId property.
     */
-    public function setStripeCustomerId(?PlanSubscriptionOwner_stripeCustomerId $value): void {
+    public function setStripeCustomerId(?string $value): void {
         $this->stripeCustomerId = $value;
     }
 

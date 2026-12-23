@@ -14,9 +14,9 @@ class PaymentIntegration implements Parsable
     private ?string $accountId = null;
     
     /**
-     * @var PaymentIntegration_accountType|null $accountType The accountType property
+     * @var string|null $accountType One of: oauth, standard.
     */
-    private ?PaymentIntegration_accountType $accountType = null;
+    private ?string $accountType = null;
     
     /**
      * @var string|null $country The country property
@@ -39,9 +39,9 @@ class PaymentIntegration implements Parsable
     private ?string $organisation = null;
     
     /**
-     * @var PaymentIntegration_status|null $status The status property
+     * @var string|null $status One of: active, cancelled, pending.
     */
-    private ?PaymentIntegration_status $status = null;
+    private ?string $status = null;
     
     /**
      * @var string|null $updatedAt The updatedAt property
@@ -66,10 +66,10 @@ class PaymentIntegration implements Parsable
     }
 
     /**
-     * Gets the accountType property value. The accountType property
-     * @return PaymentIntegration_accountType|null
+     * Gets the accountType property value. One of: oauth, standard.
+     * @return string|null
     */
-    public function getAccountType(): ?PaymentIntegration_accountType {
+    public function getAccountType(): ?string {
         return $this->accountType;
     }
 
@@ -97,12 +97,12 @@ class PaymentIntegration implements Parsable
         $o = $this;
         return  [
             'accountId' => fn(ParseNode $n) => $o->setAccountId($n->getStringValue()),
-            'accountType' => fn(ParseNode $n) => $o->setAccountType($n->getObjectValue([PaymentIntegration_accountType::class, 'createFromDiscriminatorValue'])),
+            'accountType' => fn(ParseNode $n) => $o->setAccountType($n->getStringValue()),
             'country' => fn(ParseNode $n) => $o->setCountry($n->getStringValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
-            'status' => fn(ParseNode $n) => $o->setStatus($n->getObjectValue([PaymentIntegration_status::class, 'createFromDiscriminatorValue'])),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
     }
@@ -124,10 +124,10 @@ class PaymentIntegration implements Parsable
     }
 
     /**
-     * Gets the status property value. The status property
-     * @return PaymentIntegration_status|null
+     * Gets the status property value. One of: active, cancelled, pending.
+     * @return string|null
     */
-    public function getStatus(): ?PaymentIntegration_status {
+    public function getStatus(): ?string {
         return $this->status;
     }
 
@@ -145,12 +145,12 @@ class PaymentIntegration implements Parsable
     */
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('accountId', $this->getAccountId());
-        $writer->writeObjectValue('accountType', $this->getAccountType());
+        $writer->writeStringValue('accountType', $this->getAccountType());
         $writer->writeStringValue('country', $this->getCountry());
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('organisation', $this->getOrganisation());
-        $writer->writeObjectValue('status', $this->getStatus());
+        $writer->writeStringValue('status', $this->getStatus());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
     }
 
@@ -163,10 +163,10 @@ class PaymentIntegration implements Parsable
     }
 
     /**
-     * Sets the accountType property value. The accountType property
-     * @param PaymentIntegration_accountType|null $value Value to set for the accountType property.
+     * Sets the accountType property value. One of: oauth, standard.
+     * @param string|null $value Value to set for the accountType property.
     */
-    public function setAccountType(?PaymentIntegration_accountType $value): void {
+    public function setAccountType(?string $value): void {
         $this->accountType = $value;
     }
 
@@ -203,10 +203,10 @@ class PaymentIntegration implements Parsable
     }
 
     /**
-     * Sets the status property value. The status property
-     * @param PaymentIntegration_status|null $value Value to set for the status property.
+     * Sets the status property value. One of: active, cancelled, pending.
+     * @param string|null $value Value to set for the status property.
     */
-    public function setStatus(?PaymentIntegration_status $value): void {
+    public function setStatus(?string $value): void {
         $this->status = $value;
     }
 

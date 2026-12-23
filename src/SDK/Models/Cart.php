@@ -24,6 +24,11 @@ class Cart implements Parsable
     private ?string $id = null;
     
     /**
+     * @var string|null $interval One of: day, month, week, year.
+    */
+    private ?string $interval = null;
+    
+    /**
      * @var int|null $intervalCount The intervalCount property
     */
     private ?int $intervalCount = null;
@@ -37,6 +42,11 @@ class Cart implements Parsable
      * @var string|null $ownerId The ownerId property
     */
     private ?string $ownerId = null;
+    
+    /**
+     * @var string|null $status One of: abandoned, active, complete.
+    */
+    private ?string $status = null;
     
     /**
      * @var string|null $updatedAt The updatedAt property
@@ -78,9 +88,11 @@ class Cart implements Parsable
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'currency' => fn(ParseNode $n) => $o->setCurrency($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'interval' => fn(ParseNode $n) => $o->setInterval($n->getStringValue()),
             'intervalCount' => fn(ParseNode $n) => $o->setIntervalCount($n->getIntegerValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
             'ownerId' => fn(ParseNode $n) => $o->setOwnerId($n->getStringValue()),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
     }
@@ -91,6 +103,14 @@ class Cart implements Parsable
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the interval property value. One of: day, month, week, year.
+     * @return string|null
+    */
+    public function getInterval(): ?string {
+        return $this->interval;
     }
 
     /**
@@ -118,6 +138,14 @@ class Cart implements Parsable
     }
 
     /**
+     * Gets the status property value. One of: abandoned, active, complete.
+     * @return string|null
+    */
+    public function getStatus(): ?string {
+        return $this->status;
+    }
+
+    /**
      * Gets the updatedAt property value. The updatedAt property
      * @return string|null
     */
@@ -133,9 +161,11 @@ class Cart implements Parsable
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('currency', $this->getCurrency());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeStringValue('interval', $this->getInterval());
         $writer->writeIntegerValue('intervalCount', $this->getIntervalCount());
         $writer->writeStringValue('organisation', $this->getOrganisation());
         $writer->writeStringValue('ownerId', $this->getOwnerId());
+        $writer->writeStringValue('status', $this->getStatus());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
     }
 
@@ -164,6 +194,14 @@ class Cart implements Parsable
     }
 
     /**
+     * Sets the interval property value. One of: day, month, week, year.
+     * @param string|null $value Value to set for the interval property.
+    */
+    public function setInterval(?string $value): void {
+        $this->interval = $value;
+    }
+
+    /**
      * Sets the intervalCount property value. The intervalCount property
      * @param int|null $value Value to set for the intervalCount property.
     */
@@ -185,6 +223,14 @@ class Cart implements Parsable
     */
     public function setOwnerId(?string $value): void {
         $this->ownerId = $value;
+    }
+
+    /**
+     * Sets the status property value. One of: abandoned, active, complete.
+     * @param string|null $value Value to set for the status property.
+    */
+    public function setStatus(?string $value): void {
+        $this->status = $value;
     }
 
     /**

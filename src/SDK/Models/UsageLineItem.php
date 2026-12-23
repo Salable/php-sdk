@@ -25,6 +25,11 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     private ?string $archivedAt = null;
     
     /**
+     * @var string|null $billingScheme One of: fixed, flat_rate, per_unit, tiered.
+    */
+    private ?string $billingScheme = null;
+    
+    /**
      * @var string|null $createdAt The createdAt property
     */
     private ?string $createdAt = null;
@@ -33,6 +38,11 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
      * @var string|null $id The id property
     */
     private ?string $id = null;
+    
+    /**
+     * @var string|null $intervalType One of: one_off, recurring.
+    */
+    private ?string $intervalType = null;
     
     /**
      * @var bool|null $isActive The isActive property
@@ -85,9 +95,9 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     private ?string $planId = null;
     
     /**
-     * @var UsageLineItem_priceType|null $priceType The priceType property
+     * @var string|null $priceType One of: flat_rate, metered, per_seat, token.
     */
-    private ?UsageLineItem_priceType $priceType = null;
+    private ?string $priceType = null;
     
     /**
      * @var string|null $slug The slug property
@@ -98,6 +108,11 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
      * @var string|null $stripeProductId The stripeProductId property
     */
     private ?string $stripeProductId = null;
+    
+    /**
+     * @var string|null $tiersMode One of: graduated, volume.
+    */
+    private ?string $tiersMode = null;
     
     /**
      * @var Token|null $token The token property
@@ -118,6 +133,11 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
      * @var int|null $tokenQuantity The tokenQuantity property
     */
     private ?int $tokenQuantity = null;
+    
+    /**
+     * @var string|null $tokenResetBehaviour One of: accumulate, reset.
+    */
+    private ?string $tokenResetBehaviour = null;
     
     /**
      * @var string|null $unitLabel The unitLabel property
@@ -170,6 +190,14 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the billingScheme property value. One of: fixed, flat_rate, per_unit, tiered.
+     * @return string|null
+    */
+    public function getBillingScheme(): ?string {
+        return $this->billingScheme;
+    }
+
+    /**
      * Gets the createdAt property value. The createdAt property
      * @return string|null
     */
@@ -186,8 +214,10 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
         return  [
             'allowChangingQuantity' => fn(ParseNode $n) => $o->setAllowChangingQuantity($n->getBooleanValue()),
             'archivedAt' => fn(ParseNode $n) => $o->setArchivedAt($n->getStringValue()),
+            'billingScheme' => fn(ParseNode $n) => $o->setBillingScheme($n->getStringValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'intervalType' => fn(ParseNode $n) => $o->setIntervalType($n->getStringValue()),
             'isActive' => fn(ParseNode $n) => $o->setIsActive($n->getBooleanValue()),
             'isUnlimited' => fn(ParseNode $n) => $o->setIsUnlimited($n->getBooleanValue()),
             'maxQuantity' => fn(ParseNode $n) => $o->setMaxQuantity($n->getIntegerValue()),
@@ -198,13 +228,15 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
             'nickname' => fn(ParseNode $n) => $o->setNickname($n->getStringValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
             'planId' => fn(ParseNode $n) => $o->setPlanId($n->getStringValue()),
-            'priceType' => fn(ParseNode $n) => $o->setPriceType($n->getObjectValue([UsageLineItem_priceType::class, 'createFromDiscriminatorValue'])),
+            'priceType' => fn(ParseNode $n) => $o->setPriceType($n->getStringValue()),
             'slug' => fn(ParseNode $n) => $o->setSlug($n->getStringValue()),
             'stripeProductId' => fn(ParseNode $n) => $o->setStripeProductId($n->getStringValue()),
+            'tiersMode' => fn(ParseNode $n) => $o->setTiersMode($n->getStringValue()),
             'token' => fn(ParseNode $n) => $o->setToken($n->getObjectValue([Token::class, 'createFromDiscriminatorValue'])),
             'tokenExpiryDays' => fn(ParseNode $n) => $o->setTokenExpiryDays($n->getIntegerValue()),
             'tokenId' => fn(ParseNode $n) => $o->setTokenId($n->getStringValue()),
             'tokenQuantity' => fn(ParseNode $n) => $o->setTokenQuantity($n->getIntegerValue()),
+            'tokenResetBehaviour' => fn(ParseNode $n) => $o->setTokenResetBehaviour($n->getStringValue()),
             'unitLabel' => fn(ParseNode $n) => $o->setUnitLabel($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
@@ -216,6 +248,14 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the intervalType property value. One of: one_off, recurring.
+     * @return string|null
+    */
+    public function getIntervalType(): ?string {
+        return $this->intervalType;
     }
 
     /**
@@ -299,10 +339,10 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Gets the priceType property value. The priceType property
-     * @return UsageLineItem_priceType|null
+     * Gets the priceType property value. One of: flat_rate, metered, per_seat, token.
+     * @return string|null
     */
-    public function getPriceType(): ?UsageLineItem_priceType {
+    public function getPriceType(): ?string {
         return $this->priceType;
     }
 
@@ -320,6 +360,14 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     */
     public function getStripeProductId(): ?string {
         return $this->stripeProductId;
+    }
+
+    /**
+     * Gets the tiersMode property value. One of: graduated, volume.
+     * @return string|null
+    */
+    public function getTiersMode(): ?string {
+        return $this->tiersMode;
     }
 
     /**
@@ -355,6 +403,14 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Gets the tokenResetBehaviour property value. One of: accumulate, reset.
+     * @return string|null
+    */
+    public function getTokenResetBehaviour(): ?string {
+        return $this->tokenResetBehaviour;
+    }
+
+    /**
      * Gets the unitLabel property value. The unitLabel property
      * @return string|null
     */
@@ -377,8 +433,10 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeBooleanValue('allowChangingQuantity', $this->getAllowChangingQuantity());
         $writer->writeStringValue('archivedAt', $this->getArchivedAt());
+        $writer->writeStringValue('billingScheme', $this->getBillingScheme());
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeStringValue('intervalType', $this->getIntervalType());
         $writer->writeBooleanValue('isActive', $this->getIsActive());
         $writer->writeBooleanValue('isUnlimited', $this->getIsUnlimited());
         $writer->writeIntegerValue('maxQuantity', $this->getMaxQuantity());
@@ -389,13 +447,15 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
         $writer->writeStringValue('nickname', $this->getNickname());
         $writer->writeStringValue('organisation', $this->getOrganisation());
         $writer->writeStringValue('planId', $this->getPlanId());
-        $writer->writeObjectValue('priceType', $this->getPriceType());
+        $writer->writeStringValue('priceType', $this->getPriceType());
         $writer->writeStringValue('slug', $this->getSlug());
         $writer->writeStringValue('stripeProductId', $this->getStripeProductId());
+        $writer->writeStringValue('tiersMode', $this->getTiersMode());
         $writer->writeObjectValue('token', $this->getToken());
         $writer->writeIntegerValue('tokenExpiryDays', $this->getTokenExpiryDays());
         $writer->writeStringValue('tokenId', $this->getTokenId());
         $writer->writeIntegerValue('tokenQuantity', $this->getTokenQuantity());
+        $writer->writeStringValue('tokenResetBehaviour', $this->getTokenResetBehaviour());
         $writer->writeStringValue('unitLabel', $this->getUnitLabel());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeAdditionalData($this->getAdditionalData());
@@ -426,6 +486,14 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
+     * Sets the billingScheme property value. One of: fixed, flat_rate, per_unit, tiered.
+     * @param string|null $value Value to set for the billingScheme property.
+    */
+    public function setBillingScheme(?string $value): void {
+        $this->billingScheme = $value;
+    }
+
+    /**
      * Sets the createdAt property value. The createdAt property
      * @param string|null $value Value to set for the createdAt property.
     */
@@ -439,6 +507,14 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the intervalType property value. One of: one_off, recurring.
+     * @param string|null $value Value to set for the intervalType property.
+    */
+    public function setIntervalType(?string $value): void {
+        $this->intervalType = $value;
     }
 
     /**
@@ -522,10 +598,10 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     }
 
     /**
-     * Sets the priceType property value. The priceType property
-     * @param UsageLineItem_priceType|null $value Value to set for the priceType property.
+     * Sets the priceType property value. One of: flat_rate, metered, per_seat, token.
+     * @param string|null $value Value to set for the priceType property.
     */
-    public function setPriceType(?UsageLineItem_priceType $value): void {
+    public function setPriceType(?string $value): void {
         $this->priceType = $value;
     }
 
@@ -543,6 +619,14 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     */
     public function setStripeProductId(?string $value): void {
         $this->stripeProductId = $value;
+    }
+
+    /**
+     * Sets the tiersMode property value. One of: graduated, volume.
+     * @param string|null $value Value to set for the tiersMode property.
+    */
+    public function setTiersMode(?string $value): void {
+        $this->tiersMode = $value;
     }
 
     /**
@@ -575,6 +659,14 @@ class UsageLineItem implements AdditionalDataHolder, Parsable
     */
     public function setTokenQuantity(?int $value): void {
         $this->tokenQuantity = $value;
+    }
+
+    /**
+     * Sets the tokenResetBehaviour property value. One of: accumulate, reset.
+     * @param string|null $value Value to set for the tokenResetBehaviour property.
+    */
+    public function setTokenResetBehaviour(?string $value): void {
+        $this->tokenResetBehaviour = $value;
     }
 
     /**

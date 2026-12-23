@@ -45,9 +45,9 @@ class ProductExpanded implements AdditionalDataHolder, Parsable
     private ?string $organisation = null;
     
     /**
-     * @var PlanChildList|null $plans The plans property
+     * @var ProductExpandedPlanChildList|null $plans The plans property
     */
-    private ?PlanChildList $plans = null;
+    private ?ProductExpandedPlanChildList $plans = null;
     
     /**
      * @var ProductSetting|null $settings The settings property
@@ -112,7 +112,7 @@ class ProductExpanded implements AdditionalDataHolder, Parsable
             'isActive' => fn(ParseNode $n) => $o->setIsActive($n->getBooleanValue()),
             'name' => fn(ParseNode $n) => $o->setName($n->getStringValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
-            'plans' => fn(ParseNode $n) => $o->setPlans($n->getObjectValue([PlanChildList::class, 'createFromDiscriminatorValue'])),
+            'plans' => fn(ParseNode $n) => $o->setPlans($n->getObjectValue([ProductExpandedPlanChildList::class, 'createFromDiscriminatorValue'])),
             'settings' => fn(ParseNode $n) => $o->setSettings($n->getObjectValue([ProductSetting::class, 'createFromDiscriminatorValue'])),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
@@ -152,9 +152,9 @@ class ProductExpanded implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the plans property value. The plans property
-     * @return PlanChildList|null
+     * @return ProductExpandedPlanChildList|null
     */
-    public function getPlans(): ?PlanChildList {
+    public function getPlans(): ?ProductExpandedPlanChildList {
         return $this->plans;
     }
 
@@ -249,9 +249,9 @@ class ProductExpanded implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the plans property value. The plans property
-     * @param PlanChildList|null $value Value to set for the plans property.
+     * @param ProductExpandedPlanChildList|null $value Value to set for the plans property.
     */
-    public function setPlans(?PlanChildList $value): void {
+    public function setPlans(?ProductExpandedPlanChildList $value): void {
         $this->plans = $value;
     }
 

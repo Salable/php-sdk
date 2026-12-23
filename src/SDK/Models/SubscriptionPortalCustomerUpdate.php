@@ -6,7 +6,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class PortalCustomerUpdate implements Parsable 
+class SubscriptionPortalCustomerUpdate implements Parsable 
 {
     /**
      * @var array<CustomerUpdateField>|null $allowedUpdates The customer fields that can be updated. Accepted values: `name`, `email`, `address`, `phone`, `shipping`.
@@ -21,10 +21,10 @@ class PortalCustomerUpdate implements Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return PortalCustomerUpdate
+     * @return SubscriptionPortalCustomerUpdate
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): PortalCustomerUpdate {
-        return new PortalCustomerUpdate();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): SubscriptionPortalCustomerUpdate {
+        return new SubscriptionPortalCustomerUpdate();
     }
 
     /**

@@ -45,9 +45,9 @@ class CurrencyOptionWithTiers implements AdditionalDataHolder, Parsable
     private ?string $priceId = null;
     
     /**
-     * @var TierChildList|null $tiers The tiers property
+     * @var CurrencyOptionTierChildList|null $tiers The tiers property
     */
-    private ?TierChildList $tiers = null;
+    private ?CurrencyOptionTierChildList $tiers = null;
     
     /**
      * @var float|null $unitAmount The unitAmount property
@@ -112,7 +112,7 @@ class CurrencyOptionWithTiers implements AdditionalDataHolder, Parsable
             'isDefault' => fn(ParseNode $n) => $o->setIsDefault($n->getBooleanValue()),
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
             'priceId' => fn(ParseNode $n) => $o->setPriceId($n->getStringValue()),
-            'tiers' => fn(ParseNode $n) => $o->setTiers($n->getObjectValue([TierChildList::class, 'createFromDiscriminatorValue'])),
+            'tiers' => fn(ParseNode $n) => $o->setTiers($n->getObjectValue([CurrencyOptionTierChildList::class, 'createFromDiscriminatorValue'])),
             'unitAmount' => fn(ParseNode $n) => $o->setUnitAmount($n->getFloatValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
@@ -152,9 +152,9 @@ class CurrencyOptionWithTiers implements AdditionalDataHolder, Parsable
 
     /**
      * Gets the tiers property value. The tiers property
-     * @return TierChildList|null
+     * @return CurrencyOptionTierChildList|null
     */
-    public function getTiers(): ?TierChildList {
+    public function getTiers(): ?CurrencyOptionTierChildList {
         return $this->tiers;
     }
 
@@ -249,9 +249,9 @@ class CurrencyOptionWithTiers implements AdditionalDataHolder, Parsable
 
     /**
      * Sets the tiers property value. The tiers property
-     * @param TierChildList|null $value Value to set for the tiers property.
+     * @param CurrencyOptionTierChildList|null $value Value to set for the tiers property.
     */
-    public function setTiers(?TierChildList $value): void {
+    public function setTiers(?CurrencyOptionTierChildList $value): void {
         $this->tiers = $value;
     }
 

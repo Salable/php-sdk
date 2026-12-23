@@ -39,6 +39,11 @@ class UsageRecord implements Parsable
     private ?string $recordedAt = null;
     
     /**
+     * @var string|null $status One of: current, final, overage, recorded.
+    */
+    private ?string $status = null;
+    
+    /**
      * @var string|null $updatedAt The updatedAt property
     */
     private ?string $updatedAt = null;
@@ -86,6 +91,7 @@ class UsageRecord implements Parsable
             'organisation' => fn(ParseNode $n) => $o->setOrganisation($n->getStringValue()),
             'ownerId' => fn(ParseNode $n) => $o->setOwnerId($n->getStringValue()),
             'recordedAt' => fn(ParseNode $n) => $o->setRecordedAt($n->getStringValue()),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
             'usageId' => fn(ParseNode $n) => $o->setUsageId($n->getStringValue()),
         ];
@@ -124,6 +130,14 @@ class UsageRecord implements Parsable
     }
 
     /**
+     * Gets the status property value. One of: current, final, overage, recorded.
+     * @return string|null
+    */
+    public function getStatus(): ?string {
+        return $this->status;
+    }
+
+    /**
      * Gets the updatedAt property value. The updatedAt property
      * @return string|null
     */
@@ -150,6 +164,7 @@ class UsageRecord implements Parsable
         $writer->writeStringValue('organisation', $this->getOrganisation());
         $writer->writeStringValue('ownerId', $this->getOwnerId());
         $writer->writeStringValue('recordedAt', $this->getRecordedAt());
+        $writer->writeStringValue('status', $this->getStatus());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
         $writer->writeStringValue('usageId', $this->getUsageId());
     }
@@ -200,6 +215,14 @@ class UsageRecord implements Parsable
     */
     public function setRecordedAt(?string $value): void {
         $this->recordedAt = $value;
+    }
+
+    /**
+     * Sets the status property value. One of: current, final, overage, recorded.
+     * @param string|null $value Value to set for the status property.
+    */
+    public function setStatus(?string $value): void {
+        $this->status = $value;
     }
 
     /**

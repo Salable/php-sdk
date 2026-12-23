@@ -19,9 +19,9 @@ class CartBatchActionItem implements Parsable
     private ?string $reason = null;
     
     /**
-     * @var CartBatchActionItem_status|null $status The status property
+     * @var string|null $status One of: failed, skipped, succeeded.
     */
-    private ?CartBatchActionItem_status $status = null;
+    private ?string $status = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -41,7 +41,7 @@ class CartBatchActionItem implements Parsable
         return  [
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'reason' => fn(ParseNode $n) => $o->setReason($n->getStringValue()),
-            'status' => fn(ParseNode $n) => $o->setStatus($n->getObjectValue([CartBatchActionItem_status::class, 'createFromDiscriminatorValue'])),
+            'status' => fn(ParseNode $n) => $o->setStatus($n->getStringValue()),
         ];
     }
 
@@ -62,10 +62,10 @@ class CartBatchActionItem implements Parsable
     }
 
     /**
-     * Gets the status property value. The status property
-     * @return CartBatchActionItem_status|null
+     * Gets the status property value. One of: failed, skipped, succeeded.
+     * @return string|null
     */
-    public function getStatus(): ?CartBatchActionItem_status {
+    public function getStatus(): ?string {
         return $this->status;
     }
 
@@ -76,7 +76,7 @@ class CartBatchActionItem implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('reason', $this->getReason());
-        $writer->writeObjectValue('status', $this->getStatus());
+        $writer->writeStringValue('status', $this->getStatus());
     }
 
     /**
@@ -96,10 +96,10 @@ class CartBatchActionItem implements Parsable
     }
 
     /**
-     * Sets the status property value. The status property
-     * @param CartBatchActionItem_status|null $value Value to set for the status property.
+     * Sets the status property value. One of: failed, skipped, succeeded.
+     * @param string|null $value Value to set for the status property.
     */
-    public function setStatus(?CartBatchActionItem_status $value): void {
+    public function setStatus(?string $value): void {
         $this->status = $value;
     }
 

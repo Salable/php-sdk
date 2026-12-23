@@ -7,7 +7,7 @@ use Microsoft\Kiota\Abstractions\Serialization\Parsable;
 use Microsoft\Kiota\Abstractions\Serialization\ParseNode;
 use Microsoft\Kiota\Abstractions\Serialization\SerializationWriter;
 
-class Metadata implements AdditionalDataHolder, Parsable 
+class SubscriptionCreateMetadata implements AdditionalDataHolder, Parsable 
 {
     /**
      * @var array<string, mixed>|null $additionalData Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -15,7 +15,7 @@ class Metadata implements AdditionalDataHolder, Parsable
     private ?array $additionalData = null;
     
     /**
-     * Instantiates a new Metadata and sets the default values.
+     * Instantiates a new SubscriptionCreateMetadata and sets the default values.
     */
     public function __construct() {
         $this->setAdditionalData([]);
@@ -24,10 +24,10 @@ class Metadata implements AdditionalDataHolder, Parsable
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param ParseNode $parseNode The parse node to use to read the discriminator value and create the object
-     * @return Metadata
+     * @return SubscriptionCreateMetadata
     */
-    public static function createFromDiscriminatorValue(ParseNode $parseNode): Metadata {
-        return new Metadata();
+    public static function createFromDiscriminatorValue(ParseNode $parseNode): SubscriptionCreateMetadata {
+        return new SubscriptionCreateMetadata();
     }
 
     /**

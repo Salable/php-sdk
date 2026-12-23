@@ -19,9 +19,9 @@ class TokenBalanceSource implements Parsable
     private ?string $itemId = null;
     
     /**
-     * @var TokenBalanceSource_type|null $type The type property
+     * @var string|null $type One of: receipt, subscription_plan.
     */
-    private ?TokenBalanceSource_type $type = null;
+    private ?string $type = null;
     
     /**
      * Creates a new instance of the appropriate class based on discriminator value
@@ -41,7 +41,7 @@ class TokenBalanceSource implements Parsable
         return  [
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
             'itemId' => fn(ParseNode $n) => $o->setItemId($n->getStringValue()),
-            'type' => fn(ParseNode $n) => $o->setType($n->getObjectValue([TokenBalanceSource_type::class, 'createFromDiscriminatorValue'])),
+            'type' => fn(ParseNode $n) => $o->setType($n->getStringValue()),
         ];
     }
 
@@ -62,10 +62,10 @@ class TokenBalanceSource implements Parsable
     }
 
     /**
-     * Gets the type property value. The type property
-     * @return TokenBalanceSource_type|null
+     * Gets the type property value. One of: receipt, subscription_plan.
+     * @return string|null
     */
-    public function getType(): ?TokenBalanceSource_type {
+    public function getType(): ?string {
         return $this->type;
     }
 
@@ -76,7 +76,7 @@ class TokenBalanceSource implements Parsable
     public function serialize(SerializationWriter $writer): void {
         $writer->writeStringValue('id', $this->getId());
         $writer->writeStringValue('itemId', $this->getItemId());
-        $writer->writeObjectValue('type', $this->getType());
+        $writer->writeStringValue('type', $this->getType());
     }
 
     /**
@@ -96,10 +96,10 @@ class TokenBalanceSource implements Parsable
     }
 
     /**
-     * Sets the type property value. The type property
-     * @param TokenBalanceSource_type|null $value Value to set for the type property.
+     * Sets the type property value. One of: receipt, subscription_plan.
+     * @param string|null $value Value to set for the type property.
     */
-    public function setType(?TokenBalanceSource_type $value): void {
+    public function setType(?string $value): void {
         $this->type = $value;
     }
 

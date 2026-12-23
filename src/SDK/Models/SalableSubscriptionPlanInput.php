@@ -14,9 +14,9 @@ class SalableSubscriptionPlanInput implements Parsable
     private ?string $grantee = null;
     
     /**
-     * @var Metadata|null $metadata Per-line-item quantity overrides, keyed by line item slug. Only applicable to non-metered line items with a maxQuantity more than 1.
+     * @var SubscriptionCreateMetadata|null $metadata Per-line-item quantity overrides, keyed by line item slug. Only applicable to non-metered line items with a maxQuantity more than 1.
     */
-    private ?Metadata $metadata = null;
+    private ?SubscriptionCreateMetadata $metadata = null;
     
     /**
      * @var string|null $planId The ID of the plan to subscribe to.
@@ -40,7 +40,7 @@ class SalableSubscriptionPlanInput implements Parsable
         $o = $this;
         return  [
             'grantee' => fn(ParseNode $n) => $o->setGrantee($n->getStringValue()),
-            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([Metadata::class, 'createFromDiscriminatorValue'])),
+            'metadata' => fn(ParseNode $n) => $o->setMetadata($n->getObjectValue([SubscriptionCreateMetadata::class, 'createFromDiscriminatorValue'])),
             'planId' => fn(ParseNode $n) => $o->setPlanId($n->getStringValue()),
         ];
     }
@@ -55,9 +55,9 @@ class SalableSubscriptionPlanInput implements Parsable
 
     /**
      * Gets the metadata property value. Per-line-item quantity overrides, keyed by line item slug. Only applicable to non-metered line items with a maxQuantity more than 1.
-     * @return Metadata|null
+     * @return SubscriptionCreateMetadata|null
     */
-    public function getMetadata(): ?Metadata {
+    public function getMetadata(): ?SubscriptionCreateMetadata {
         return $this->metadata;
     }
 
@@ -89,9 +89,9 @@ class SalableSubscriptionPlanInput implements Parsable
 
     /**
      * Sets the metadata property value. Per-line-item quantity overrides, keyed by line item slug. Only applicable to non-metered line items with a maxQuantity more than 1.
-     * @param Metadata|null $value Value to set for the metadata property.
+     * @param SubscriptionCreateMetadata|null $value Value to set for the metadata property.
     */
-    public function setMetadata(?Metadata $value): void {
+    public function setMetadata(?SubscriptionCreateMetadata $value): void {
         $this->metadata = $value;
     }
 

@@ -39,6 +39,11 @@ class Subscription implements Parsable
     private ?string $id = null;
     
     /**
+     * @var string|null $interval One of: day, month, week, year.
+    */
+    private ?string $interval = null;
+    
+    /**
      * @var int|null $intervalCount The intervalCount property
     */
     private ?int $intervalCount = null;
@@ -145,6 +150,7 @@ class Subscription implements Parsable
             'currencyShortCode' => fn(ParseNode $n) => $o->setCurrencyShortCode($n->getStringValue()),
             'customerId' => fn(ParseNode $n) => $o->setCustomerId($n->getStringValue()),
             'id' => fn(ParseNode $n) => $o->setId($n->getStringValue()),
+            'interval' => fn(ParseNode $n) => $o->setInterval($n->getStringValue()),
             'intervalCount' => fn(ParseNode $n) => $o->setIntervalCount($n->getIntegerValue()),
             'isPerpetual' => fn(ParseNode $n) => $o->setIsPerpetual($n->getBooleanValue()),
             'isSalableOnly' => fn(ParseNode $n) => $o->setIsSalableOnly($n->getBooleanValue()),
@@ -163,6 +169,14 @@ class Subscription implements Parsable
     */
     public function getId(): ?string {
         return $this->id;
+    }
+
+    /**
+     * Gets the interval property value. One of: day, month, week, year.
+     * @return string|null
+    */
+    public function getInterval(): ?string {
+        return $this->interval;
     }
 
     /**
@@ -248,6 +262,7 @@ class Subscription implements Parsable
         $writer->writeStringValue('currencyShortCode', $this->getCurrencyShortCode());
         $writer->writeStringValue('customerId', $this->getCustomerId());
         $writer->writeStringValue('id', $this->getId());
+        $writer->writeStringValue('interval', $this->getInterval());
         $writer->writeIntegerValue('intervalCount', $this->getIntervalCount());
         $writer->writeBooleanValue('isPerpetual', $this->getIsPerpetual());
         $writer->writeBooleanValue('isSalableOnly', $this->getIsSalableOnly());
@@ -305,6 +320,14 @@ class Subscription implements Parsable
     */
     public function setId(?string $value): void {
         $this->id = $value;
+    }
+
+    /**
+     * Sets the interval property value. One of: day, month, week, year.
+     * @param string|null $value Value to set for the interval property.
+    */
+    public function setInterval(?string $value): void {
+        $this->interval = $value;
     }
 
     /**

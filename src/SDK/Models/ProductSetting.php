@@ -24,6 +24,11 @@ class ProductSetting implements Parsable
     private ?string $cancelUrl = null;
     
     /**
+     * @var string|null $cardPrefillPreference One of: always, choice, none.
+    */
+    private ?string $cardPrefillPreference = null;
+    
+    /**
      * @var bool|null $collectBillingAddress The collectBillingAddress property
     */
     private ?bool $collectBillingAddress = null;
@@ -64,9 +69,9 @@ class ProductSetting implements Parsable
     private ?string $successUrl = null;
     
     /**
-     * @var ProductSetting_trialCardBehaviour|null $trialCardBehaviour The trialCardBehaviour property
+     * @var string|null $trialCardBehaviour One of: always, if_required.
     */
-    private ?ProductSetting_trialCardBehaviour $trialCardBehaviour = null;
+    private ?string $trialCardBehaviour = null;
     
     /**
      * @var string|null $updatedAt The updatedAt property
@@ -107,6 +112,14 @@ class ProductSetting implements Parsable
     }
 
     /**
+     * Gets the cardPrefillPreference property value. One of: always, choice, none.
+     * @return string|null
+    */
+    public function getCardPrefillPreference(): ?string {
+        return $this->cardPrefillPreference;
+    }
+
+    /**
      * Gets the collectBillingAddress property value. The collectBillingAddress property
      * @return bool|null
     */
@@ -140,6 +153,7 @@ class ProductSetting implements Parsable
             'allowPromoCodes' => fn(ParseNode $n) => $o->setAllowPromoCodes($n->getBooleanValue()),
             'automaticTax' => fn(ParseNode $n) => $o->setAutomaticTax($n->getBooleanValue()),
             'cancelUrl' => fn(ParseNode $n) => $o->setCancelUrl($n->getStringValue()),
+            'cardPrefillPreference' => fn(ParseNode $n) => $o->setCardPrefillPreference($n->getStringValue()),
             'collectBillingAddress' => fn(ParseNode $n) => $o->setCollectBillingAddress($n->getBooleanValue()),
             'collectShippingAddress' => fn(ParseNode $n) => $o->setCollectShippingAddress($n->getBooleanValue()),
             'createdAt' => fn(ParseNode $n) => $o->setCreatedAt($n->getStringValue()),
@@ -148,7 +162,7 @@ class ProductSetting implements Parsable
             'pastDueEntitlements' => fn(ParseNode $n) => $o->setPastDueEntitlements($n->getBooleanValue()),
             'productId' => fn(ParseNode $n) => $o->setProductId($n->getStringValue()),
             'successUrl' => fn(ParseNode $n) => $o->setSuccessUrl($n->getStringValue()),
-            'trialCardBehaviour' => fn(ParseNode $n) => $o->setTrialCardBehaviour($n->getObjectValue([ProductSetting_trialCardBehaviour::class, 'createFromDiscriminatorValue'])),
+            'trialCardBehaviour' => fn(ParseNode $n) => $o->setTrialCardBehaviour($n->getStringValue()),
             'updatedAt' => fn(ParseNode $n) => $o->setUpdatedAt($n->getStringValue()),
         ];
     }
@@ -194,10 +208,10 @@ class ProductSetting implements Parsable
     }
 
     /**
-     * Gets the trialCardBehaviour property value. The trialCardBehaviour property
-     * @return ProductSetting_trialCardBehaviour|null
+     * Gets the trialCardBehaviour property value. One of: always, if_required.
+     * @return string|null
     */
-    public function getTrialCardBehaviour(): ?ProductSetting_trialCardBehaviour {
+    public function getTrialCardBehaviour(): ?string {
         return $this->trialCardBehaviour;
     }
 
@@ -217,6 +231,7 @@ class ProductSetting implements Parsable
         $writer->writeBooleanValue('allowPromoCodes', $this->getAllowPromoCodes());
         $writer->writeBooleanValue('automaticTax', $this->getAutomaticTax());
         $writer->writeStringValue('cancelUrl', $this->getCancelUrl());
+        $writer->writeStringValue('cardPrefillPreference', $this->getCardPrefillPreference());
         $writer->writeBooleanValue('collectBillingAddress', $this->getCollectBillingAddress());
         $writer->writeBooleanValue('collectShippingAddress', $this->getCollectShippingAddress());
         $writer->writeStringValue('createdAt', $this->getCreatedAt());
@@ -225,7 +240,7 @@ class ProductSetting implements Parsable
         $writer->writeBooleanValue('pastDueEntitlements', $this->getPastDueEntitlements());
         $writer->writeStringValue('productId', $this->getProductId());
         $writer->writeStringValue('successUrl', $this->getSuccessUrl());
-        $writer->writeObjectValue('trialCardBehaviour', $this->getTrialCardBehaviour());
+        $writer->writeStringValue('trialCardBehaviour', $this->getTrialCardBehaviour());
         $writer->writeStringValue('updatedAt', $this->getUpdatedAt());
     }
 
@@ -251,6 +266,14 @@ class ProductSetting implements Parsable
     */
     public function setCancelUrl(?string $value): void {
         $this->cancelUrl = $value;
+    }
+
+    /**
+     * Sets the cardPrefillPreference property value. One of: always, choice, none.
+     * @param string|null $value Value to set for the cardPrefillPreference property.
+    */
+    public function setCardPrefillPreference(?string $value): void {
+        $this->cardPrefillPreference = $value;
     }
 
     /**
@@ -318,10 +341,10 @@ class ProductSetting implements Parsable
     }
 
     /**
-     * Sets the trialCardBehaviour property value. The trialCardBehaviour property
-     * @param ProductSetting_trialCardBehaviour|null $value Value to set for the trialCardBehaviour property.
+     * Sets the trialCardBehaviour property value. One of: always, if_required.
+     * @param string|null $value Value to set for the trialCardBehaviour property.
     */
-    public function setTrialCardBehaviour(?ProductSetting_trialCardBehaviour $value): void {
+    public function setTrialCardBehaviour(?string $value): void {
         $this->trialCardBehaviour = $value;
     }
 
